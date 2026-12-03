@@ -26,10 +26,18 @@ Build succeeded.
     0 Error(s)
 ```
 
-The current tree was cloned from the local repository into a clean temporary directory at commit
-`b428f54` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `73/73` tests
-passed. This proves the committed tree is self-contained and that nothing required is untracked.
-The handover bundle was regenerated at the same commit and verified with `git bundle verify`.
+The current tree was cloned from the local repository into a clean temporary directory
+(`D:\DawatiForensics\working\clean-clone-phase3`) at commit `66f31e5` and built and tested
+there: `Build succeeded, 0 warnings, 0 errors`, and `93/93` tests passed. All five non-shipping
+tools (`PblInventory`, `DwSpec`, `ObjectDisposition`, `PdfDiagnostics`, `PdfExtract`) built with
+0 errors in the clone, and `ObjectDisposition` regenerated `docs/PB-OBJECT-DISPOSITION.csv`
+byte-identically (SHA-256 `D3DC9A35…FE6ED1`). This proves the committed tree is self-contained
+and that nothing required is untracked.
+
+That check caught a real gap: the first clean-clone run failed because
+`tools/ObjectDisposition/disposition-rules.csv` was excluded by the global `*.csv` ignore rule.
+The exception was added and the rules committed (`66f31e5`) before this successful run. The
+handover bundle is regenerated at the same commit and verified with `git bundle verify`.
 
 ## Automated tests
 
