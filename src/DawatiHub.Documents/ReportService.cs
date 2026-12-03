@@ -31,39 +31,46 @@ public sealed record LabelPreset(
 
 public static class LabelPresets
 {
-    /// <summary>The only label stock the legacy object defined absolutely.</summary>
+    /// <summary>
+    /// The arrangement the legacy label DataWindow actually printed: a 5.5 x 1.0 inch block,
+    /// six down and one across, on the 5267 label paper type (US Letter sheet).
+    /// The stock's own 4 x 20 grid is available separately as a catalogue preset.
+    /// </summary>
     public static readonly LabelPreset Laser5267 = new(
         "laser-5267",
-        "Laser Address 0.50 x 1.75 (5267)",
+        "Laser Address 0.50 x 1.75 (5267) — legacy 6-up block",
         new PageSetup(PaperSize.LaserAddress5267, PageOrientation.Portrait, 10, 10, 10, 10),
         139.7,
         25.4,
         1,
         6);
 
-    public static readonly LabelPreset A4ThreeByEight = new(
-        "a4-3x8",
-        "A4 3 x 8",
-        PageSetup.A4Portrait,
-        63,
-        33,
-        3,
-        8,
-        2,
-        2);
+    /// <summary>
+    /// Every sheet-fed stock decoded from the legacy <c>pblab60.ini</c>. Two A4 definitions are
+    /// geometrically defective in the legacy file (L7164, L7656); they stay in the catalogue as
+    /// evidence but are deliberately excluded here.
+    /// </summary>
+    public static IReadOnlyList<LabelPreset> FromLegacyStocks { get; } = LabelStockCatalog.Valid
+        .Select(stock => new LabelPreset(
+            stock.Key,
+            $"{stock.Name} ({stock.Columns}x{stock.Rows}, {stock.WidthMm:0.##}x{stock.HeightMm:0.##} mm)",
+            new PageSetup(
+                stock.SheetPaper!,
+                PageOrientation.Portrait,
+                stock.MarginTop,
+                stock.MarginRight,
+                stock.MarginBottom,
+                stock.MarginLeft),
+            stock.WidthMm,
+            stock.HeightMm,
+            stock.Columns,
+            stock.Rows,
+            stock.GutterXMm,
+            stock.GutterYMm))
+        .ToArray();
 
-    public static readonly LabelPreset A4TwoBySeven = new(
-        "a4-2x7",
-        "A4 2 x 7",
-        PageSetup.A4Portrait,
-        99,
-        38,
-        2,
-        7,
-        2,
-        2);
-
-    public static IReadOnlyList<LabelPreset> All { get; } = new[] { Laser5267, A4ThreeByEight, A4TwoBySeven };
+    public static IReadOnlyList<LabelPreset> All { get; } =
+        new[] { Laser5267 }.Concat(FromLegacyStocks).ToArray();
 
     public static LabelPreset ByKey(string? key)
         => All.FirstOrDefault(p => string.Equals(p.Key, key, StringComparison.OrdinalIgnoreCase)) ?? Laser5267;

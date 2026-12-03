@@ -267,6 +267,88 @@ public sealed class DocumentTests
     }
 
     [Fact]
+    public void Label_stock_catalogue_preserves_every_legacy_definition()
+    {
+        // pblab60.ini contains 97 stock sections plus the [labels] index.
+        Assert.Equal(97, LabelStockCatalog.All.Count);
+
+        // Decoded geometry: 20 stocks sum to exactly A4 and 39 to exactly US Letter.
+        Assert.Equal(20, LabelStockCatalog.All.Count(s => s.IsA4));
+        Assert.Equal(39, LabelStockCatalog.All.Count(s => s.IsLetter));
+
+        // Continuous tractor-feed stock is preserved but cannot be a page preset.
+        Assert.Equal(36, LabelStockCatalog.Continuous.Count);
+        Assert.All(LabelStockCatalog.Valid, s => Assert.True(s.IsA4 || s.IsLetter));
+    }
+
+    [Fact]
+    public void Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them()
+    {
+        var defective = LabelStockCatalog.DefectiveA4.Select(s => s.Name).OrderBy(n => n).ToArray();
+
+        Assert.Equal(2, defective.Length);
+        Assert.Contains(defective, n => n.Contains("L7164", StringComparison.Ordinal));
+        Assert.Contains(defective, n => n.Contains("L7656", StringComparison.Ordinal));
+
+        // L7164 is 1.2 mm short of A4 height, L7656 is 50 mm too wide: both are legacy defects.
+        var l7164 = LabelStockCatalog.All.Single(s => s.Name.Contains("L7164", StringComparison.Ordinal));
+        Assert.Equal(210, l7164.SheetWMm, 1);
+        Assert.Equal(295.8, l7164.SheetHMm, 1);
+
+        var l7656 = LabelStockCatalog.All.Single(s => s.Name.Contains("L7656", StringComparison.Ordinal));
+        Assert.True(l7656.SheetWMm > 210, "L7656 must be recorded as wider than A4");
+
+        // A defective stock must not reach the preset list the UI offers.
+        Assert.DoesNotContain(LabelPresets.All, p => p.Key == l7164.Key);
+        Assert.DoesNotContain(LabelPresets.All, p => p.Key == l7656.Key);
+    }
+
+    [Fact]
+    public void Every_legacy_label_preset_fits_its_declared_sheet()
+    {
+        foreach (var preset in LabelPresets.All)
+        {
+            var usedWidth = preset.Page.MarginLeftMm + preset.Page.MarginRightMm
+                + preset.Columns * preset.CellWidthMm + (preset.Columns - 1) * preset.GutterXMm;
+            var usedHeight = preset.Page.MarginTopMm + preset.Page.MarginBottomMm
+                + preset.Rows * preset.CellHeightMm + (preset.Rows - 1) * preset.GutterYMm;
+
+            Assert.True(usedWidth <= preset.Page.WidthMm + 0.5,
+                $"{preset.DisplayName} needs {usedWidth:0.##} mm width on a {preset.Page.WidthMm:0.##} mm sheet");
+            Assert.True(usedHeight <= preset.Page.HeightMm + 0.5,
+                $"{preset.DisplayName} needs {usedHeight:0.##} mm height on a {preset.Page.HeightMm:0.##} mm sheet");
+        }
+    }
+
+    [Fact]
+    public void The_5267_stock_keeps_the_legacy_ini_geometry_and_the_legacy_block_is_separate()
+    {
+        var stock = LabelStockCatalog.Find("Laser Address 0.50 x 1.75 5267")!;
+
+        Assert.Equal(4, stock.Columns);
+        Assert.Equal(20, stock.Rows);
+        Assert.Equal(44.45, stock.WidthMm, 2);
+        Assert.Equal(12.7, stock.HeightMm, 2);
+        Assert.Equal(7.95, stock.GutterXMm, 2);
+        Assert.True(stock.IsLetter);
+        Assert.Equal(215.9, stock.SheetWMm, 1);
+        Assert.Equal(279.4, stock.SheetHMm, 1);
+
+        // The DataWindow printed a 6-up 5.5 x 1.0 inch block on this paper; that block and the
+        // stock's own 4 x 20 grid are two different things and both are preserved.
+        var legacyBlock = LabelPresets.ByKey("laser-5267");
+        Assert.Equal(1, legacyBlock.Columns);
+        Assert.Equal(6, legacyBlock.Rows);
+        Assert.Equal(139.7, legacyBlock.CellWidthMm, 2);
+        Assert.Equal(25.4, legacyBlock.CellHeightMm, 2);
+
+        var stockPreset = LabelPresets.ByKey(stock.Key);
+        Assert.Equal(4, stockPreset.Columns);
+        Assert.Equal(20, stockPreset.Rows);
+        Assert.Equal(215.9, stockPreset.Page.WidthMm, 1);
+    }
+
+    [Fact]
     public async Task Pdf_page_box_is_exactly_A4_in_points()
     {
         var exporter = new EdgePdfExporter();
