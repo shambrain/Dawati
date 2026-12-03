@@ -27,22 +27,27 @@ Build succeeded.
 ```
 
 The published branch was additionally cloned from the handover bundle into a clean directory and
-built there: `Build succeeded, 0 warnings, 0 errors`, and `51/51` tests passed again. This proves
-the bundle is a complete, self-contained deliverable and that nothing required was left untracked.
+built there at commit `c0fcddc`: `Build succeeded, 0 warnings, 0 errors`, and `51/51` tests
+passed. That proves the bundle at that commit was a complete, self-contained deliverable. The
+current tree has since grown to 71 tests; a fresh clean clone of the current tree is recorded
+below, and the handover bundle must be regenerated before the next delivery.
 
 ## Automated tests
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 51, Skipped: 0, Total: 51
+Passed!  - Failed: 0, Passed: 71, Skipped: 0, Total: 71
 ```
 
-51 tests, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary files
-only — no real record is used by the suite.
+71 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
+files only — no real record is used by the suite.
+
+Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction cases),
+`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 19.
 
 ### What the suite proves
 
-**Domain (`DomainTests`, 17)**
+**Domain (`DomainTests`, 15 methods)**
 - Arabic search folding for alef/hamza, ta marbuta, alef maqsura, diacritics, tatweel; Latin and
   mixed text untouched; source string never mutated.
 - `ComposeFullName` reproduces `trim(name_1) + " " + … + trim(name_5)` exactly, including
@@ -55,6 +60,8 @@ only — no real record is used by the suite.
   and non-positive/non-integral values without looping.
 - Renumber plan is deterministic `1..N` in current serial order.
 - `FormatSerial` has no trailing `.0`.
+- `DetectDirection` implements UAX#9 P2/P3 over 15 cases (Arabic, Latin, mixed, digits-only,
+  date, parenthesised Arabic-Indic digits, tatweel, empty) and never mutates the input.
 
 **Store (`StoreTests`, 15)**
 - Category/family/name round trip with exact Arabic strings (including trailing spaces).
@@ -77,18 +84,24 @@ only — no real record is used by the suite.
 - Legacy date parser accepts the unload form and ISO dates.
 - The `import.complete` audit entry records counts and no names.
 
-**Documents (`DocumentTests`, 14)**
+**Documents (`DocumentTests`, 19)**
 - HTML contains `dir="rtl"`, `unicode-bidi: plaintext`, physical mm page size, the logical
   Arabic string and no bidi control characters; content is HTML-escaped.
-- A landscape page is emitted as `size: 297mm 210mm`.
+- A landscape page is emitted as `size: 297mm 210mm` with the recovered
+  `padding:2.44mm 2.79mm 2.44mm 5.08mm` (top / right / bottom / left).
+- `Legacy_report_margins_keep_the_recovered_left_right_top_bottom_order` pins all three legacy
+  page setups against the recovered L/R/T/B values, so the earlier transposition cannot return.
 - DOCX contains `BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips (A4), the
   exact logical Arabic string, and a landscape section for the main list.
 - Main list has one page per selected family and is explicit when nothing is selected.
 - Missing-number report lists interior gaps and a trailing gap caused by duplicates.
 - Label report uses the exact 5267 geometry (139.7 × 25.4 mm, 6 rows × 1 column) and is anchored
   to the physical page edge so Arabic and English print at the same position.
-- The real PDF is produced by Edge, starts with `%PDF`, and its `/MediaBox` is 595.28 × 841.89 pt
-  (= 210 × 297 mm), i.e. a true A4 page and not Letter.
+- All **97** legacy label stocks decode from `pblab60.ini` (20 exact A4, 39 exact Letter,
+  36 continuous, 2 defective A4); every preset fits its declared sheet; the two defective stocks
+  are never offered; the 5267 stock's own 4 × 20 grid and the legacy 6 × 1 block are both kept.
+- The real PDF is produced by Edge, starts with `%PDF`, and its `/MediaBox` is within 1.5 pt of
+  595.28 × 841.89 pt (= 210 × 297 mm), i.e. a true A4 page and not Letter.
 - The PDF text layer is measured and found to use Arabic presentation forms — a documented
   limitation pinned by a test so an improvement is noticed (`docs/PDF-ENGINE-DECISION.md`).
 
@@ -123,11 +136,15 @@ string comparison, so trailing spaces and exact bytes matter.
 
 | Artifact | Size | Pages / shape | Verified how |
 |---|---|---|---|
-| `main-list.pdf` | 109,751 B | 6 sections, 297 × 210 mm | opened in Edge, screenshot; geometry asserted in tests |
+| `main-list-v2.pdf` | 109,761 B | 6 pages, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
+| `index-v2.pdf` | 81,113 B | 1 page, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
 | `index.docx` | 23,454 B | — | opens with OpenXML SDK; structure asserted in tests |
-| `labels-5267.pdf` | 240,629 B | 13 sheets, 215.9 × 279.4 mm | screenshot shows 6 correct RTL labels per sheet |
-| `envelope.pdf` | 140,538 B | 74 sections, 229 × 162 mm | opened in Edge |
-| `missing-numbers.pdf` | 49,055 B | 1 section, A4 | opened in Edge |
+| `labels-v2.pdf` | 240,629 B | 13 pages, 215.9 × 279.4 mm | `/MediaBox` exact; 5267 geometry test |
+| `envelope-v2.pdf` | 140,538 B | 74 pages, 228.94 × 161.88 mm | `/MediaBox` measured |
+| `missing-numbers-v2.pdf` | 49,047 B | 1 page, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
+
+The `-v2` files were regenerated after the margin transposition fix. Page sizes are analysed in
+`docs/PRINT-PARITY-REPORT.md`.
 
 Paths: `D:\DawatiForensics\working\exports\`. Kept outside the repository because they contain
 real names.
@@ -136,12 +153,14 @@ real names.
 
 Screenshots in `D:\DawatiForensics\working\ui-evidence\`:
 `main-ar-home.png`, `main-en-settings.png`, `names-ar.png`, `documents-ar.png`,
-`pdf-main-list.png`, `pdf-labels.png`.
+`pdf-main-list.png`, `pdf-labels.png`, `names-en-bidi2.png`, `names-ar-bidi2.png`.
 
 Verified from them and from UI Automation:
 - Arabic mode is a true RTL layout: title right-aligned, tabs ordered right-to-left, Arabic
   labels, Arabic tab names reported to UIA.
 - English mode is LTR with the same data; Arabic values stay correct.
+- Content-aware direction: Arabic names are right-aligned in the English grid and Latin names are
+  left-aligned in the Arabic grid, with no word reversed (see `docs/RTL-UI-AUDIT.md`).
 - Real counts appear: 4 categories, 797 families, 14,342 names, 74 selected.
 - The Documents tab offers preview, PDF export and editable Word export with an Arabic report
   picker and a category filter.

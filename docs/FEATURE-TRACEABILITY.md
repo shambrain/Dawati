@@ -64,6 +64,11 @@ Legend: **PASS** = implemented and covered by an automated test or a produced ar
 **PARTIAL** = implemented but one required proof (calibration, owner review, UI automation)
 is still missing; **OPEN** = not implemented.
 
+> This table is the short status summary. The detailed, evidence-linked matrix — including
+> measured print geometry, the RTL audit and the explicit missing-feature list — is in
+> `docs/FEATURE-PARITY-MATRIX.md`, `docs/PRINT-PARITY-REPORT.md`,
+> `docs/RTL-UI-AUDIT.md` and `docs/MISSING-FEATURES.md`.
+
 | # | Legacy behavior | DawatiHub implementation | Evidence | Status |
 |---|---|---|---|---|
 | 1 | Main launch/menu | `MainWindow` with 9 tabs, guided Home text, persistent language switch | `ui-evidence/main-ar-home.png`, `main-en-settings.png` | PARTIAL (no keyboard-only test yet) |
@@ -80,11 +85,11 @@ is still missing; **OPEN** = not implemented.
 | 12 | Delete cascade on subcategory | Archive with impact preview, cascade removed, refusal while names exist | `StoreTests.Family_archive_is_refused…`, `Category_archive_keeps_every_related_row` | PASS |
 | 13 | Main list | `ReportService` MainList, A4 landscape, one page per selected family | `main-list.pdf` (6 pages, 297×210 mm), `DocumentTests.Main_list_*` | PASS |
 | 14 | Index | `ReportService` Index | `index.docx` produced (23,454 bytes) | PARTIAL (no golden parity check) |
-| 15 | Label output | `LabelPreset.Laser5267` 139.7 × 25.4 mm, 6×1 | `DocumentTests.Label_report_uses_the_exact_5267_stock_geometry`, `labels-5267.pdf` | PARTIAL (needs calibration sheet) |
-| 16 | Label variants (`w_label2_new`, `1x7`, `1x8`, `2x7`) | only the 5267 preset reconstructed | — | OPEN |
-| 17 | Envelope | C5 229×162 mm, 74 pages, configurable page size in the model | `envelope.pdf` | PARTIAL (A4-vs-23×16 conflict unresolved) |
+| 15 | Label output | `LabelPreset.Laser5267` 139.7 × 25.4 mm, 6×1 | `DocumentTests.Label_report_uses_the_exact_5267_stock_geometry`, `labels-v2.pdf` | PARTIAL (needs calibration sheet) |
+| 16 | Label variants (`w_label2_new`, `1x7`, `1x8`, `2x7`) | only the 5267 block reconstructed; all 97 stock geometries available as presets | `Label_stock_catalogue_preserves_every_legacy_definition` | OPEN (variant content layouts) |
+| 17 | Envelope | C5 229×162 mm, 74 pages, configurable page size in the model | `envelope-v2.pdf` | PARTIAL (A4-vs-23×16 conflict unresolved) |
 | 18 | Print preview/zoom | WebView2 `PreviewWindow` renders the exact print HTML | preview path in `PreviewWindow.xaml.cs` | PARTIAL (no zoom/page navigation test) |
-| 19 | Label-stock INI | one preset only | `ReportService.LabelPresets` | OPEN |
+| 19 | Label-stock INI | all 97 stocks decoded to `LabelStockCatalog`; 2 defective stocks excluded from presets | `Label_stock_catalogue_preserves_every_legacy_definition`, `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them` | PASS (geometry) / BLOCKED (calibration) |
 | 20 | A4 paper code | mm-based `PageSetup`, `@page size` and `w:pgSz` assertions | `DocumentTests.Html_renderer_uses_physical_millimetres…`, DOCX page-size test | PASS |
 | 21 | Arabic fonts / RTL flags | WPF RTL whole-window, `unicode-bidi: plaintext` per run, DOCX `BiDi`/`RTL` runs | `DocumentTests` RTL/PDF/DOCX assertions, screenshots | PARTIAL: DOCX/HTML store the exact logical string (asserted); **PDF search/copy is not faithful** — Edge writes Arabic presentation forms into the PDF text layer (`docs/PDF-ENGINE-DECISION.md`) |
 | 22 | ODBC/SQLCA transactions | SQLite transactions, foreign keys on, integrity checks | `StoreTests.Integrity_check_passes…`, backup/restore | PASS |

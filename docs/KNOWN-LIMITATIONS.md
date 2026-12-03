@@ -32,11 +32,17 @@ default and keeps the page size configurable, so both can be printed without a c
 
 ## 4. Label stocks and calibration — **PARTIAL**
 
-Only the "Laser Address 0.50 × 1.75 5267" stock (139.7 × 25.4 mm cells, 6 rows × 1 column) is
-reconstructed from the legacy object geometry. The other legacy label windows
-(`w_label2_new`, the 1×7, 1×8 and 2×7 variants) are **not** implemented. Printer-specific
-offsets and a calibration sheet are not implemented; the geometry is exact, the placement on a
-real printer is unverified.
+All **97** stocks in `pblab60.ini` are now decoded into `LabelStockCatalog` and offered as
+geometry presets (20 exact A4, 39 exact US Letter, 36 continuous pin-fed, 2 defective A4
+definitions kept as evidence and never offered). The absolute `5267` block (139.7 × 25.4 mm
+cells, 6 rows × 1 column) is reconstructed exactly. What is still missing:
+
+- the **content layouts** of the other legacy label windows (`w_label2_new`, the 1×7, 1×8 and
+  2×7 variants, `dw_labelx2`, `dwr_label2x8`);
+- printer-specific offsets and a physical calibration sheet.
+
+The geometry is exact; placement on a real printer is unverified. See
+`docs/PRINT-PARITY-REPORT.md`.
 
 ## 5. Audit detail is stored in English — **KNOWN GAP**
 
@@ -89,16 +95,14 @@ test.
 The PDF uses whatever Arabic font Edge resolves. Whether that font may be embedded/distributed
 with the product has not been reviewed. A bundled, licensed Arabic font is the safe end state.
 
-## 13. Remote delivery of the source — **BLOCKED**
+## 13. Remote delivery of the source — **RESOLVED (branch on origin)**
 
-The feature branch exists locally with three clean commits. Pushing to
-`https://github.com/shambrain/Dawati` requires an authenticated GitHub session:
+`git ls-remote` shows `refs/heads/work/dawatihub-modernization` at the local branch tip on
+`origin`, and the branch has upstream tracking. Earlier attempts failed because no authenticated
+session existed; that is historical, not the current state.
 
-- Git Credential Manager is configured (`credential.helper = manager`) and starts a **device-code
-  browser sign-in**, which a human must complete;
-- two attempts ended with `User canceled device code authentication` / `could not read Username`,
-  because no session exists and nobody completed the flow;
-- no PAT is present in the environment or the Windows credential store.
+A verified Git bundle and exact push commands remain in `D:\DawatiForensics\working\handover\`
+as a fallback. Nothing was force-pushed and no remote ref was rewritten.
 
-Nothing was force-pushed and no remote ref was changed. A verified Git bundle and the exact
-push commands are in `D:\DawatiForensics\working\handover\`.
+The repository is **public**, so only synthetic fixtures and documentation are committed. Real
+records, database files, exports, binaries and credentials remain outside Git.

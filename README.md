@@ -16,7 +16,7 @@ The working replacement now lives in this repository as **`DawatiHub.sln`**:
 | `src/DawatiHub.Documents` | Document model, HTML + DOCX renderers, Edge PDF exporter, report builders |
 | `src/DawatiHub.Desktop` | WPF shell (`net10.0-windows`), Arabic/English UI, WebView2 preview |
 | `src/DawatiHub.Migration` | Non-shipping CLI: `import`, `stats`, `verify`, `reconcile`, `export` |
-| `tests/DawatiHub.Tests` | xUnit suite (49 tests over synthetic fixtures) |
+| `tests/DawatiHub.Tests` | xUnit suite (71 tests over synthetic fixtures) |
 
 ```powershell
 dotnet build DawatiHub.sln
@@ -32,12 +32,17 @@ Architecture decisions and evidence: `docs/adr/0001-wpf-desktop-shell.md`,
 `docs/adr/0004-previewable-renumber.md`, `docs/PDF-ENGINE-DECISION.md`,
 `docs/DAWATIHUB-ARCHITECTURE.md`, `docs/MIGRATION-REPORT.md`,
 `docs/TEST-EVIDENCE.md`, `docs/KNOWN-LIMITATIONS.md`.
+Detailed parity and audit records: `docs/FEATURE-PARITY-MATRIX.md`,
+`docs/MISSING-FEATURES.md`, `docs/LEGACY-BEHAVIOUR-REFERENCE.md`,
+`docs/PRINT-PARITY-REPORT.md`, `docs/RTL-UI-AUDIT.md`, `docs/ENVIRONMENT-REPORT.md`.
 The Avalonia preference below is superseded by ADR 0001 (WPF on .NET 10).
 
 > Current known gaps that block a "finished" claim: the Arabic **PDF text layer is not
 > search/copy-faithful** (Edge writes presentation forms; DOCX/HTML are faithful), Word
-> visual review, envelope paper size, label calibration and the source-snapshot choice.
-> See `docs/KNOWN-LIMITATIONS.md` before promising production readiness.
+> visual review, envelope paper size, physical label calibration, the source-snapshot choice,
+> label-variant content layouts and packaging. The 97 legacy label stocks are decoded and
+> offered as presets. See `docs/MISSING-FEATURES.md` and `docs/KNOWN-LIMITATIONS.md` before
+> promising production readiness.
 
 
 
