@@ -66,6 +66,69 @@ public sealed record TableBlock(
 
 public sealed record LabelCell(string Primary, string? Secondary = null);
 
+public enum FixedTextAlign
+{
+    Left,
+    Right,
+    Center
+}
+
+/// <summary>
+/// Presentation direction for a fixed text box. <see cref="Auto"/> delegates to the Unicode
+/// Bidirectional Algorithm's first-strong-character rule, which is what a mixed Arabic/English
+/// name needs; the stored string is never reordered.
+/// </summary>
+public enum FixedTextDirection
+{
+    Auto,
+    LeftToRight,
+    RightToLeft
+}
+
+/// <summary>Why a fixed text box exists. Tests use this to reconcile records, not text contents.</summary>
+public enum FixedTextRole
+{
+    PageHeader,
+    GroupHeader,
+    DetailName,
+    DetailNumber,
+    PageFooter,
+    Annotation
+}
+
+/// <summary>
+/// One absolutely positioned text object on a fixed page. Coordinates are physical millimetres
+/// from the top-left of the paper, not from the content area, so a recovered DataWindow band can
+/// be placed without re-deriving it from headings, paragraphs or a table.
+/// </summary>
+public sealed record FixedText(
+    string Text,
+    double LeftMm,
+    double TopMm,
+    double WidthMm,
+    double HeightMm,
+    string FontFamily,
+    double FontSizePt,
+    bool Bold,
+    FixedTextAlign Align,
+    FixedTextDirection Direction,
+    FixedTextRole Role,
+    string? LegacyObject = null);
+
+public sealed record FixedPage(IReadOnlyList<FixedText> Items);
+
+/// <summary>
+/// A fixed, pre-paginated report. Each page is rendered at the physical paper size; no browser
+/// or Word flow decides where a band or row lands.
+/// </summary>
+public sealed record FixedPagesBlock(
+    IReadOnlyList<FixedPage> Pages,
+    int RecordCount,
+    IReadOnlyList<string>? Warnings = null) : DocumentBlock
+{
+    public IReadOnlyList<string> WarningList => Warnings ?? Array.Empty<string>();
+}
+
 public sealed record LabelGridBlock(
     IReadOnlyList<LabelCell> Cells,
     int Columns,

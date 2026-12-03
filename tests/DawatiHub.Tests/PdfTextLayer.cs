@@ -62,6 +62,11 @@ internal static class PdfTextLayer
     }
 
     /// <summary>True when the document declares a page of the given physical size in points.</summary>
+    public static int PageCount(byte[] pdf)
+        => System.Text.RegularExpressions.Regex.Matches(
+            Encoding.Latin1.GetString(pdf),
+            @"/Type\s*/Page\b").Count;
+
     public static bool HasMediaBox(byte[] pdf, double widthPt, double heightPt, double tolerancePt = 1.5)
     {
         var latin = Encoding.Latin1.GetString(pdf);

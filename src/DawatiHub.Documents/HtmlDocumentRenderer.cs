@@ -39,11 +39,32 @@ public sealed class HtmlDocumentRenderer
         sb.Append(".label-primary { font-size: 11pt; unicode-bidi: plaintext; }\n");
         sb.Append(".label-secondary { font-size: 8pt; color: #444; unicode-bidi: plaintext; }\n");
         sb.Append(".envelope-name { font-size: 20pt; text-align: center; margin-top: 30mm; unicode-bidi: plaintext; }\n");
+        // Fixed pages place recovered DataWindow objects by physical millimetres. The page has no
+        // padding: each item already carries its paper-relative left/top. white-space:pre keeps
+        // the five literal spaces in the legacy name expression and never rewraps a row.
+        sb.Append(".fixed-page { padding: 0; background: #fff; }\n");
+        sb.Append(".fixed-text { position: absolute; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; line-height: 1.35; unicode-bidi: plaintext; white-space: pre; color: #000; }\n");
+        sb.Append(".fixed-text > span { display: block; width: 100%; }\n");
         sb.Append("</style>\n</head>\n<body>\n");
 
-        for (var index = 0; index < model.Sections.Count; index++)
+        foreach (var section in model.Sections)
         {
-            var section = model.Sections[index];
+            if (section.Blocks.Count == 1 && section.Blocks[0] is FixedPagesBlock fixedPages)
+            {
+                foreach (var page in fixedPages.Pages)
+                {
+                    RenderFixedPage(sb, model.Page, page);
+                }
+
+                continue;
+            }
+
+            if (section.Blocks.Any(b => b is FixedPagesBlock))
+            {
+                throw new InvalidOperationException(
+                    "a fixed-page block cannot share a section with flowing blocks");
+            }
+
             sb.Append("<section class=\"page\" style=\"width:").Append(Mm(model.Page.WidthMm))
               .Append("mm;height:").Append(Mm(model.Page.HeightMm))
               .Append("mm;padding:").Append(Mm(model.Page.MarginTopMm)).Append("mm ")
@@ -192,6 +213,52 @@ public sealed class HtmlDocumentRenderer
 
         sb.Append("</table>\n");
     }
+
+    private static void RenderFixedPage(StringBuilder sb, PageSetup page, FixedPage fixedPage)
+    {
+        sb.Append("<section class=\"page fixed-page\" style=\"width:").Append(Mm(page.WidthMm))
+          .Append("mm;height:").Append(Mm(page.HeightMm)).Append("mm;\">\n");
+
+        foreach (var item in fixedPage.Items)
+        {
+            var direction = item.Direction switch
+            {
+                FixedTextDirection.LeftToRight => "ltr",
+                FixedTextDirection.RightToLeft => "rtl",
+                _ => "auto"
+            };
+
+            var align = item.Align switch
+            {
+                FixedTextAlign.Left => "left",
+                FixedTextAlign.Right => "right",
+                _ => "center"
+            };
+
+            sb.Append("<div class=\"fixed-text\" dir=\"").Append(direction).Append("\" style=\"left:")
+              .Append(Mm(item.LeftMm)).Append("mm;top:").Append(Mm(item.TopMm))
+              .Append("mm;width:").Append(Mm(item.WidthMm)).Append("mm;height:").Append(Mm(item.HeightMm))
+              .Append("mm;font-family:").Append(CssFontFamily(item.FontFamily))
+              .Append(";font-size:").Append(item.FontSizePt.ToString("0.###", CultureInfo.InvariantCulture))
+              .Append("pt;font-weight:").Append(item.Bold ? "700" : "400")
+              .Append(";text-align:").Append(align).Append(";\"><span>")
+              .Append(Escape(item.Text)).Append("</span></div>\n");
+        }
+
+        sb.Append("</section>\n");
+    }
+
+    /// <summary>
+    /// Keeps the recovered face first and names real installed fallbacks. The legacy
+    /// <c>Arial (Arabic)</c> is a face alias, not a separately installed family; Arial is the
+    /// documented fallback. Segoe UI is deliberately not used for print objects.
+    /// </summary>
+    private static string CssFontFamily(string family) => family switch
+    {
+        LegacyMainListLayout.ArialArabic => "'Arial (Arabic)', Arial, sans-serif",
+        LegacyMainListLayout.SimplifiedArabic => "'Simplified Arabic', Arial, sans-serif",
+        _ => "'" + family.Replace("'", string.Empty, StringComparison.Ordinal) + "', Arial, sans-serif"
+    };
 
     private static string Mm(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 

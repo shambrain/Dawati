@@ -160,7 +160,7 @@ public sealed class AppServices
         await store.InitializeAsync();
 
         var clock = new SystemClock();
-        var reports = new ReportService(store);
+        var reports = new ReportService(store, clock);
         var documents = new DocumentExportService(
             new HtmlDocumentRenderer(),
             new DocxDocumentRenderer(),

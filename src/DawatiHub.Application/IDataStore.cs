@@ -58,6 +58,14 @@ public interface IDataStore
     Task<int> CountSelectedAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<NameSearchResult>> GetSelectedAsync(int limit = 2000, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Every selected, non-archived name in the legacy main-list order
+    /// (<c>subcatg.sn, name.ctg, name.s_ctg, name.full_name</c>), read in pages so a large
+    /// selection cannot be silently truncated. <paramref name="pageSize"/> is exposed for tests
+    /// of the paging loop; production callers use the default.
+    /// </summary>
+    Task<IReadOnlyList<NameSearchResult>> GetAllSelectedAsync(int pageSize = 2000, CancellationToken cancellationToken = default);
+
     // Serial renumbering
     Task ApplyRenumberAsync(string categoryId, RenumberBatch batch, CancellationToken cancellationToken = default);
     Task<RenumberBatch?> GetLastRenumberBatchAsync(CancellationToken cancellationToken = default);

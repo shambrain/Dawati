@@ -67,8 +67,106 @@ public sealed class DocxDocumentRenderer
             case LabelGridBlock grid:
                 body.AppendChild(CreateLabelGrid(grid));
                 break;
+
+            case FixedPagesBlock fixedPages:
+                AppendFixedPages(body, fixedPages);
+                break;
         }
     }
+
+    /// <summary>
+    /// Places every recovered object in a page-anchored Word frame. This keeps the editable
+    /// document at the original physical coordinates instead of rebuilding the report as a
+    /// flowing table. Frame dimensions are exact; text overflow is reported by the layout builder.
+    /// </summary>
+    private static void AppendFixedPages(Body body, FixedPagesBlock block)
+    {
+        for (var pageIndex = 0; pageIndex < block.Pages.Count; pageIndex++)
+        {
+            var page = block.Pages[pageIndex];
+            for (var itemIndex = 0; itemIndex < page.Items.Count; itemIndex++)
+            {
+                body.AppendChild(FixedParagraph(
+                    page.Items[itemIndex],
+                    pageBreakBefore: pageIndex > 0 && itemIndex == 0));
+            }
+        }
+    }
+
+    private static Paragraph FixedParagraph(FixedText item, bool pageBreakBefore)
+    {
+        var font = LegacyMainListLayout.ResolveFont(item.FontFamily);
+        var halfPoints = (int)Math.Round(item.FontSizePt * 2, MidpointRounding.AwayFromZero);
+        var widthTwips = Twips(item.WidthMm);
+        var heightTwips = Twips(item.HeightMm);
+
+        var frame = new FrameProperties
+        {
+            Width = widthTwips.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            Height = (uint)heightTwips,
+            X = Twips(item.LeftMm).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            Y = Twips(item.TopMm).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            HorizontalPosition = HorizontalAnchorValues.Page,
+            VerticalPosition = VerticalAnchorValues.Page,
+            Wrap = TextWrappingValues.None,
+            HeightType = HeightRuleValues.Exact
+        };
+
+        var properties = new ParagraphProperties();
+        if (pageBreakBefore)
+        {
+            properties.AppendChild(new PageBreakBefore());
+        }
+
+        properties.AppendChild(frame);
+
+        if (item.Direction == FixedTextDirection.RightToLeft)
+        {
+            properties.AppendChild(new BiDi());
+        }
+
+        // Word frames align text to the top. The recovered DataWindow centres a single line in
+        // its object height, so add half of the remaining leading as before-spacing.
+        var lineTwips = item.FontSizePt * 1.35 * 20;
+        var before = Math.Max(0, (heightTwips - lineTwips) / 2);
+        properties.AppendChild(new SpacingBetweenLines
+        {
+            Before = ((int)before).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            After = "0",
+            Line = "240",
+            LineRule = LineSpacingRuleValues.Auto
+        });
+
+        properties.AppendChild(new Justification
+        {
+            Val = item.Align switch
+            {
+                FixedTextAlign.Left => JustificationValues.Left,
+                FixedTextAlign.Right => JustificationValues.Right,
+                _ => JustificationValues.Center
+            }
+        });
+
+        var runProperties = new RunProperties(
+            new RunFonts { Ascii = font, HighAnsi = font, ComplexScript = font },
+            new Bold { Val = OnOffValue.FromBoolean(item.Bold) },
+            new BoldComplexScript { Val = OnOffValue.FromBoolean(item.Bold) },
+            new FontSize { Val = halfPoints.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+            new FontSizeComplexScript { Val = halfPoints.ToString(System.Globalization.CultureInfo.InvariantCulture) });
+
+        if (item.Direction == FixedTextDirection.RightToLeft)
+        {
+            runProperties.AppendChild(new RightToLeftText());
+            runProperties.AppendChild(new Languages { Bidi = "ar-SA" });
+        }
+
+        return new Paragraph(
+            properties,
+            new Run(runProperties, new Text(item.Text) { Space = SpaceProcessingModeValues.Preserve }));
+    }
+
+    private static int Twips(double millimetres) =>
+        (int)Math.Round(millimetres * TwipsPerMm, MidpointRounding.AwayFromZero);
 
     private static Paragraph PageBreak()
         => new(new Run(new Break { Type = BreakValues.Page }));

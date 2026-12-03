@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using DawatiHub.Application;
 using DawatiHub.Domain;
 
@@ -171,8 +171,10 @@ internal static class ReportText
     public const string None = "لا يوجد";
 }
 
-public sealed class ReportService(IDataStore store)
+public sealed class ReportService(IDataStore store, IClock? clock = null)
 {
+    private readonly IClock _clock = clock ?? new SystemClock();
+
     public async Task<DocumentModel> BuildAsync(ReportRequest request, CancellationToken cancellationToken = default)
     {
         return request.Type switch
@@ -188,65 +190,64 @@ public sealed class ReportService(IDataStore store)
 
     private async Task<DocumentModel> BuildMainListAsync(string? categoryId, CancellationToken ct)
     {
-        var selected = await store.GetSelectedAsync(5000, ct);
-        var filtered = selected
+        // The legacy retrieve is WHERE name.mark = '1' ORDER BY subcatg.sn, name.ctg,
+        // name.s_ctg, name.full_name. The store reads every selected row in pages; there is
+        // deliberately no 5,000-row ceiling here.
+        var selected = (await store.GetAllSelectedAsync(cancellationToken: ct))
             .Where(s => categoryId is null || s.Category.Id == categoryId)
-            .GroupBy(s => s.Family.Id)
-            .Select(g => new
-            {
-                Category = g.First().Category,
-                Family = g.First().Family,
-                Names = g.Select(x => x.Name).OrderBy(n => n.FullName, StringComparer.Ordinal).ToList()
-            })
-            .OrderBy(x => x.Category.Code, StringComparer.Ordinal)
-            .ThenBy(x => x.Family.Serial)
-            .ThenBy(x => x.Family.Code, StringComparer.Ordinal)
             .ToList();
 
-        var sections = new List<DocumentSection>();
-
-        if (filtered.Count == 0)
+        if (selected.Count == 0)
         {
-            sections.Add(new DocumentSection(new DocumentBlock[]
-            {
-                new HeadingBlock(ReportText.MainListTitle),
-                new ParagraphBlock(ReportText.NoSelection)
-            }));
-        }
-        else
-        {
-            foreach (var group in filtered)
-            {
-                var rows = group.Names
-                    .Select((name, index) => (IReadOnlyList<string>)new[]
-                    {
-                        (index + 1).ToString(CultureInfo.InvariantCulture),
-                        NameFormatting.ComposePrintLine(name)
-                    })
-                    .ToList();
-
-                var blocks = new List<DocumentBlock>
+            return new DocumentModel(
+                ReportText.MainListTitle,
+                PageSetup.LegacyMainList,
+                new[]
                 {
-                    new HeadingBlock($"{ReportText.MainListTitle} — {group.Family.Code}"),
-                    new ParagraphBlock(
-                        $"{ReportText.Category}: {group.Category.Code}    " +
-                        $"{ReportText.Serial}: {ArabicText.FormatSerial(group.Family.Serial)}    " +
-                        $"{ReportText.IntroducedOn}: {FormatDate(group.Family.IntroducedOn)}"),
-                    new ParagraphBlock(
-                        $"{ReportText.IntroducedBy}: {group.Family.IntroducedBy ?? "-"}    " +
-                        $"{ReportText.RecommendedBy}: {group.Family.RecommendedBy ?? "-"}",
-                        Secondary: true),
-                    new TableBlock(
-                        new[] { ReportText.Number, ReportText.Name },
-                        rows,
-                        new[] { 12d, 240d })
-                };
-
-                sections.Add(new DocumentSection(blocks));
-            }
+                    new DocumentSection(new DocumentBlock[]
+                    {
+                        new HeadingBlock(ReportText.MainListTitle),
+                        new ParagraphBlock(ReportText.NoSelection)
+                    })
+                });
         }
 
-        return new DocumentModel(ReportText.MainListTitle, PageSetup.LegacyMainList, sections);
+        var families = selected
+            .GroupBy(s => s.Family.Id)
+            .Select(g =>
+            {
+                var first = g.First();
+                return new LegacyMainListFamily(
+                    first.Category.Code,
+                    first.Family.Code,
+                    first.Family.Serial,
+                    first.Family.IntroducedBy,
+                    first.Family.RecommendedBy,
+                    first.Family.IntroducedOn,
+                    g.Select(x => x.Name)
+                        .OrderBy(n => n.FullName, StringComparer.Ordinal)
+                        .ThenBy(n => n.Id, StringComparer.Ordinal)
+                        .ToList(),
+                    first.Family.Id);
+            })
+            .OrderBy(f => f.Serial)
+            .ThenBy(f => f.CategoryCode, StringComparer.Ordinal)
+            .ThenBy(f => f.FamilyCode, StringComparer.Ordinal)
+            .ThenBy(f => f.FamilyId, StringComparer.Ordinal)
+            .ToList();
+
+        var block = LegacyMainListLayout.Build(families, _clock.Today);
+        if (block.RecordCount != selected.Count)
+        {
+            throw new InvalidOperationException(
+                $"main-list reconciliation failed: {block.RecordCount} printed occurrences for " +
+                $"{selected.Count} selected rows");
+        }
+
+        return new DocumentModel(
+            ReportText.MainListTitle,
+            PageSetup.LegacyMainList,
+            new[] { new DocumentSection(new DocumentBlock[] { block }) });
     }
 
     private async Task<DocumentModel> BuildIndexAsync(string? categoryId, CancellationToken ct)
@@ -292,7 +293,7 @@ public sealed class ReportService(IDataStore store)
     {
         var preset = LabelPresets.ByKey(presetKey);
         var design = LabelDesigns.ByKey(designKey);
-        var selected = (await store.GetSelectedAsync(5000, ct))
+        var selected = (await store.GetAllSelectedAsync(cancellationToken: ct))
             .Where(s => categoryId is null || s.Category.Id == categoryId)
             .OrderBy(s => s.Category.Code, StringComparer.Ordinal)
             .ThenBy(s => s.Family.Serial)
@@ -328,7 +329,7 @@ public sealed class ReportService(IDataStore store)
 
     private async Task<DocumentModel> BuildEnvelopeAsync(string? categoryId, CancellationToken ct)
     {
-        var selected = (await store.GetSelectedAsync(5000, ct))
+        var selected = (await store.GetAllSelectedAsync(cancellationToken: ct))
             .Where(s => categoryId is null || s.Category.Id == categoryId)
             .OrderBy(s => s.Category.Code, StringComparer.Ordinal)
             .ThenBy(s => s.Family.Serial)

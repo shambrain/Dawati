@@ -590,6 +590,57 @@ public sealed class SqliteDataStore : IDataStore
         return result;
     }
 
+    public async Task<IReadOnlyList<NameSearchResult>> GetAllSelectedAsync(
+        int pageSize = 2000,
+        CancellationToken cancellationToken = default)
+    {
+        if (pageSize <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(pageSize));
+        }
+
+        await using var connection = CreateConnection();
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken);
+
+        var total = await ScalarLongAsync(
+            connection,
+            "SELECT COUNT(*) FROM names WHERE is_selected = 1 AND is_archived = 0;",
+            cancellationToken,
+            transaction);
+
+        var result = new List<NameSearchResult>((int)Math.Min(total, int.MaxValue));
+        for (var offset = 0; offset < total; offset += pageSize)
+        {
+            await using var command = connection.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = """
+                SELECT n.id, n.family_id, n.full_name, n.part1, n.part2, n.part3, n.part4, n.part5,
+                       n.honorific_prefix, n.honorific_suffix, n.search_key, n.is_selected, n.is_archived,
+                       n.created_at, n.updated_at, n.legacy_key,
+                       f.id, f.category_id, f.code, f.search_key, f.serial, f.introduced_by, f.recommended_by,
+                       f.introduced_on, f.is_archived, f.created_at, f.updated_at, f.legacy_key,
+                       c.id, c.code, c.name, c.search_key, c.is_archived, c.created_at, c.updated_at
+                FROM names n
+                JOIN families f ON f.id = n.family_id
+                JOIN categories c ON c.id = f.category_id
+                WHERE n.is_selected = 1 AND n.is_archived = 0
+                ORDER BY f.serial, c.code, f.code, n.full_name, n.id
+                LIMIT $limit OFFSET $offset;
+                """;
+            command.Parameters.AddWithValue("$limit", pageSize);
+            command.Parameters.AddWithValue("$offset", offset);
+
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                result.Add(new NameSearchResult(ReadName(reader, 0), ReadFamily(reader, 16), ReadCategory(reader, 28)));
+            }
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return result;
+    }
+
     // ------------------------------------------------------------------ renumbering
 
     public async Task ApplyRenumberAsync(string categoryId, RenumberBatch batch, CancellationToken cancellationToken = default)
@@ -779,6 +830,18 @@ public sealed class SqliteDataStore : IDataStore
     private static async Task<long> ScalarLongAsync(SqliteConnection connection, string sql, CancellationToken cancellationToken)
     {
         await using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        return await ScalarLongAsync(command, cancellationToken);
+    }
+
+    private static async Task<long> ScalarLongAsync(
+        SqliteConnection connection,
+        string sql,
+        CancellationToken cancellationToken,
+        SqliteTransaction transaction)
+    {
+        await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = sql;
         return await ScalarLongAsync(command, cancellationToken);
     }
