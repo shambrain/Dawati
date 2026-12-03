@@ -34,15 +34,17 @@ public static class Program
         var markdownPath = Path.GetFullPath(args[1]);
         var jsonPath = args.Length > 2 ? Path.GetFullPath(args[2]) : null;
 
-        using var stream = File.OpenRead(specPath);
+        var specBytes = File.ReadAllBytes(specPath);
+        var specHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(specBytes));
+        using var stream = new MemoryStream(specBytes);
         using var document = JsonDocument.Parse(stream);
         var documents = document.RootElement.GetProperty("documents").EnumerateArray().ToList();
 
         var markdown = new StringBuilder();
         markdown.AppendLine("# Legacy print reference catalogue");
         markdown.AppendLine();
-        markdown.AppendLine("**Generated from:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).");
-        markdown.AppendLine("**Generated at:** " + DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture));
+        markdown.AppendLine($"**Source:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).");
+        markdown.AppendLine($"**Source SHA-256:** `{specHash}`");
         markdown.AppendLine();
         markdown.AppendLine("Coordinates remain in PowerBuilder units: `units=0` is 1/1000 inch, `units=2` is");
         markdown.AppendLine("0.001 inch. They are **not** re-estimated from screenshots. Font faces, sizes, weights,");
@@ -180,8 +182,8 @@ public static class Program
                 jsonPath,
                 JsonSerializer.Serialize(new
                 {
-                    source = specPath,
-                    generatedAtUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+                    source = "docs/PB-DATAWINDOW-SPEC.json",
+                    sourceSha256 = specHash,
                     reportDataWindows = ReportDataWindows,
                     documents
                 }, new JsonSerializerOptions { WriteIndented = true }),

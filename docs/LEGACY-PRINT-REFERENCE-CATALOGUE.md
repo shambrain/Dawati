@@ -1,7 +1,7 @@
 # Legacy print reference catalogue
 
-**Generated from:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).
-**Generated at:** 2026-12-03T11:28:47.5123821Z
+**Source:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).
+**Source SHA-256:** `8BF7C157FE0506606A90D43EBB45449F3F2A1AA3B83D50D87DE1A8A9B44BFA49`
 
 Coordinates remain in PowerBuilder units: `units=0` is 1/1000 inch, `units=2` is
 0.001 inch. They are **not** re-estimated from screenshots. Font faces, sizes, weights,

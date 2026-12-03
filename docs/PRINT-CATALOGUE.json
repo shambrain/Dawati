@@ -1,6 +1,6 @@
 {
-  "source": "C:\\Users\\User\\Documents\\Github\\Dawati\\docs\\PB-DATAWINDOW-SPEC.json",
-  "generatedAtUtc": "2026-12-03T11:28:47.5183969Z",
+  "source": "docs/PB-DATAWINDOW-SPEC.json",
+  "sourceSha256": "8BF7C157FE0506606A90D43EBB45449F3F2A1AA3B83D50D87DE1A8A9B44BFA49",
   "reportDataWindows": [
     "dwr_mainlist",
     "dwr_index",
