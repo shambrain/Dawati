@@ -1,0 +1,52 @@
+stem,object_kind,disposition,modern_equivalent,evidence,note
+dw_autosno_change,DataWindow,REIMPLEMENTED,SerialService + MainWindow numbering tab,StoreTests.Renumber_*,Preview apply and undo replace the legacy modal renumber
+dw_ctg_select,DataWindow,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
+dw_delete_name,DataWindow,REIMPLEMENTED-EXTENDED,NameService.SetArchivedAsync,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Legacy hard delete replaced by archive with impact preview
+dw_label2x7,DataWindow,BLOCKED-OWNER,None,Intake: w_label2x7 is dead code,No menu item sends LABEL2x7; do not revive without owner confirmation
+dw_labelx2,DataWindow,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
+dw_missing_sno,DataWindow,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
+dw_name,DataWindow,REIMPLEMENTED,NameRecord + NameService,DomainTests.ComposeFullName_* and StoreTests name round-trip,Five parts plus mr full_name and last_word preserved
+dw_name_help,DataWindow,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
+dw_select_category,DataWindow,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
+dw_selection_category,DataWindow,REIMPLEMENTED,SelectionService.SelectCategoryAsync,StoreTests.Selection_by_family_selects_only_that_family,Category-level mark
+dw_selection_name,DataWindow,REIMPLEMENTED,SelectionService range and per-name select,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Name-level mark
+dw_selection_subcategory,DataWindow,REIMPLEMENTED,SelectionService.SelectFamilyAsync,StoreTests.Selection_by_family_selects_only_that_family,Family-level mark
+dw_subcat_only,DataWindow,REIMPLEMENTED,Selection tab family filter,StoreTests.Selection_by_family_selects_only_that_family,Family picker inside selection
+dwr_envelope1,DataWindow,REIMPLEMENTED,ReportService.BuildEnvelopeAsync,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Paper size A4-vs-C5 remains an owner decision
+dwr_index,DataWindow,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
+dwr_label1,DataWindow,REIMPLEMENTED,LabelPresets.Laser5267,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Only self-describing legacy label object
+dwr_label1x7,DataWindow,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
+dwr_label2,DataWindow,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
+dwr_label2_new,DataWindow,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
+dwr_label2x8,DataWindow,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
+dwr_mainlist,DataWindow,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
+f_dberror,Function,REIMPLEMENTED-EXTENDED,ValidationCodes + localized messages,StoreTests.Audit_records_the_operations_without_storing_record_contents,Structured log file still missing
+m_main,Menu,REIMPLEMENTED,MainWindow nine tabs + language switch,FEATURE-PARITY-MATRIX rows 1-19,Legacy Arabic main menu
+m_prn,Menu,REIMPLEMENTED,PreviewWindow toolbar,FEATURE-PARITY-MATRIX row 19,Print and print setup actions
+m_prn_anc,Menu,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
+maincategory,DataWindow,REIMPLEMENTED,CategoryService,StoreTests.Duplicate_category_code_is_rejected,Category maintenance grid
+marriage,Application,NOT-APPLICABLE,App.xaml and App.xaml.cs,PDF-ENGINE-DECISION and PHASE-2A security review,Legacy bootstrap and embedded credential deliberately retired
+marriage_pr,Project,NOT-APPLICABLE,DawatiHub.sln,ARCHITECTURE-AND-STACK,PowerBuilder project file has no runtime behaviour
+subcat_help,DataWindow,REIMPLEMENTED,FamilyService search and family grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy family lookup list
+subcategory,DataWindow,REIMPLEMENTED,FamilyService,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Family maintenance grid; legacy typo not reproduced
+w_autosno_change,Window,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
+w_envelope1,Window,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
+w_index,Window,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
+w_label1,Window,REIMPLEMENTED,Documents tab 5267 label action,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Absolute stock rebuilt
+w_label1x7,Window,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
+w_label1x8,Window,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
+w_label2,Window,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
+w_label2_new,Window,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
+w_label2x7,Window,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
+w_label3,Window,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
+w_main,Window,REIMPLEMENTED,MainWindow,FEATURE-PARITY-MATRIX row 1,Legacy MDI frame replaced by tabs
+w_maincat,Window,REIMPLEMENTED,Categories tab,StoreTests.Duplicate_category_code_is_rejected,Category maintenance
+w_mainlist,Window,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
+w_missing_no_list,Window,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
+w_namedetail,Window,REIMPLEMENTED,Names tab,StoreTests.Duplicate_full_name_in_the_same_family_is_rejected_but_allowed_in_another,Five-part name editor with full-name diff
+w_print,Window,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
+w_print_anc,Window,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Zoom and navigation toolbar
+w_selection_category,Window,REIMPLEMENTED,Selection tab,StoreTests.Selection_by_family_selects_only_that_family,Stage one of selection
+w_selection_name,Window,REIMPLEMENTED,Selection tab,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Stage three of selection
+w_selection_subcategory,Window,REIMPLEMENTED,Selection tab,StoreTests.Selection_by_family_selects_only_that_family,Stage two of selection
+w_subcat,Window,REIMPLEMENTED,Families tab,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Family maintenance with archive policy
