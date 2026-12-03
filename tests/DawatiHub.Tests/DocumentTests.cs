@@ -246,6 +246,30 @@ public sealed class DocumentTests
     }
 
     [Fact]
+    public async Task Label_report_paginates_six_per_page_for_the_5267_block()
+    {
+        await using var test = await TestStore.CreateAsync();
+        var category = await test.CreateCategoryAsync();
+        var family = await test.CreateFamilyAsync(category.Id, "عائلة", 1);
+        for (var i = 1; i <= 7; i++)
+        {
+            await test.CreateNameAsync(family.Id, $"اسم {i}", $"اسم{i}");
+        }
+
+        await test.Selection.SelectFamilyAsync(family.Id, true);
+
+        var reports = new ReportService(test.Store);
+        var model = await reports.BuildAsync(new ReportRequest(ReportType.Labels, null, "laser-5267"));
+
+        Assert.Equal(2, model.Sections.Count);
+
+        var first = Assert.IsType<LabelGridBlock>(model.Sections[0].Blocks.Single());
+        var second = Assert.IsType<LabelGridBlock>(model.Sections[1].Blocks.Single());
+        Assert.Equal(6, first.Cells.Count);
+        Assert.Single(second.Cells);
+    }
+
+    [Fact]
     public async Task Envelope_report_uses_the_legacy_single_print_line()
     {
         await using var test = await TestStore.CreateAsync();

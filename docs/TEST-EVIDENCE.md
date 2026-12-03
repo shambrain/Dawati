@@ -27,23 +27,23 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory at commit
-`301919a` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `72/72` tests
+`301919a` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `73/73` tests
 passed. This proves the committed tree is self-contained and that nothing required is untracked.
 The handover bundle was regenerated at the same commit and cloned and tested separately
-(`72/72`).
+(`73/73`).
 
 ## Automated tests
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 72, Skipped: 0, Total: 72
+Passed!  - Failed: 0, Passed: 73, Skipped: 0, Total: 73
 ```
 
-72 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
+73 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction cases),
-`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 20.
+`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21.
 
 ### What the suite proves
 
@@ -100,6 +100,7 @@ Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction
 - Label and envelope reports emit the legacy single print line
   `trim(mr) + ' ' + trim(full_name) + '     ' + trim(last_word)`, including the five literal
   spaces, instead of splitting the trailing honorific onto a second line.
+- The 5267 label sheet paginates six cells per page (7 selected names → 6 + 1).
 - All **97** legacy label stocks decode from `pblab60.ini` (20 exact A4, 39 exact Letter,
   36 continuous, 2 defective A4); every preset fits its declared sheet; the two defective stocks
   are never offered; the 5267 stock's own 4 × 20 grid and the legacy 6 × 1 block are both kept.
