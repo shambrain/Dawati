@@ -141,7 +141,7 @@ parity: a definition match still is not a printed-page match.
 | Visual match to an actual legacy printout | **BLOCKED** — no original print sample exists on this machine |
 | Physical printer placement / offsets | **BLOCKED** — needs hardware and a calibration sheet |
 | Envelope paper actually used (A4 vs C5) | **UNKNOWN** — owner decision |
-| Label variants other than the 5267 block | **OPEN** — 8 live variants; content layouts not rebuilt |
+| Label variants other than the 5267 block | **PARTIAL** — one-line designs for 1x7/2/2new implemented with recovered fonts; `dw_labelx2`/`w_label3` owner-blocked; 2 dead windows remain blocked |
 | PDF Arabic search/copy | **FAIL** (Edge, 0/25 names findable) / **measured alternative** (Word DOCX → PDF: base letters, 19/19 names in visual order) |
 
 The comparison package is `docs/print-comparison/`: procedure, matrix and artifact manifest. Its

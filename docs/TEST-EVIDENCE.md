@@ -27,13 +27,14 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory
-(`D:\DawatiForensics\working\clean-clone-phase4.1`) at commit `1a81e80` and built and tested
-there: `Build succeeded, 0 warnings, 0 errors`, and `100/100` tests passed. All seven
+(`D:\DawatiForensics\working\clean-clone-phase5-final`) at commit `f3ccbc9` and built and tested
+there: `Build succeeded, 0 warnings, 0 errors`, and `102/102` tests passed. All eight
 non-shipping tools (`PblInventory`, `DwSpec`, `ObjectDisposition`, `PdfDiagnostics`, `PdfExtract`,
-`SyntheticData`, `WpfUiSpike`) built with 0 errors in the clone, `ObjectDisposition` regenerated
-`docs/PB-OBJECT-DISPOSITION.csv` byte-identically (SHA-256 `D3DC9A35…FE6ED1`), and
-`SyntheticData` produced the expected 3 categories / 10 families / 23 names. This proves the
-committed tree is self-contained and that nothing required is untracked.
+`SyntheticData`, `WpfUiSpike`, `PrintCatalogue`) built with 0 errors. `ObjectDisposition`
+regenerated `docs/PB-OBJECT-DISPOSITION.csv` byte-identically (SHA-256 `D3DC9A35…FE6ED1`),
+`PrintCatalogue` regenerated both catalogue files byte-identically, and `SyntheticData` produced
+the expected 3 categories / 10 families / 23 names. This proves the committed tree is
+self-contained and that nothing required is untracked.
 
 The earlier Phase 3 check caught a real gap: the first clean-clone run failed because
 `tools/ObjectDisposition/disposition-rules.csv` was excluded by the global `*.csv` ignore rule.
@@ -59,8 +60,8 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 
 - all 297 inventory rows have exactly one disposition; 103 root / 91 backup / 103 newmariiage;
   51 stems;
-- only the two dead-code windows and their DataWindows are `BLOCKED-OWNER`, and the OPEN set is
-  exactly the eight live label variants;
+- `BLOCKED-OWNER` is the two dead-code windows and their DataWindows plus `dw_labelx2`/`w_label3`;
+  the OPEN set is empty;
 - every print DataWindow declares A4 (paper 9) except the absolute 5267 stock;
 - the envelope is the sole portrait report;
 - recovered margins equal `PageSetup.Legacy*` in millimetres;
