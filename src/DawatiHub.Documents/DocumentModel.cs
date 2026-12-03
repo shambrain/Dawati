@@ -36,11 +36,18 @@ public sealed record PageSetup(
     public static PageSetup A4Portrait => new(PaperSize.A4, PageOrientation.Portrait, 12, 12, 12, 12);
     public static PageSetup A4Landscape => new(PaperSize.A4, PageOrientation.Landscape, 10, 10, 10, 10);
 
-    /// <summary>Legacy main list: A4 landscape with the recovered 200/110/96/96 geometry.</summary>
-    public static PageSetup LegacyMainList => new(PaperSize.A4, PageOrientation.Landscape, 5.08, 2.79, 2.44, 2.44);
+    /// <summary>
+    /// Legacy main list: A4 landscape with the recovered 200/110/96/96 geometry, in the legacy
+    /// order <b>L / R / T / B</b> (1/1000 in). The constructor order is
+    /// top, right, bottom, left, so the values are re-ordered here deliberately.
+    /// </summary>
+    public static PageSetup LegacyMainList => new(PaperSize.A4, PageOrientation.Landscape, 2.44, 2.79, 2.44, 5.08);
 
-    /// <summary>Legacy index: A4 landscape with the recovered 400/110/96/96 geometry.</summary>
-    public static PageSetup LegacyIndex => new(PaperSize.A4, PageOrientation.Landscape, 10.16, 2.79, 2.44, 2.44);
+    /// <summary>Legacy index: A4 landscape with the recovered 400/110/96/96 geometry (L / R / T / B).</summary>
+    public static PageSetup LegacyIndex => new(PaperSize.A4, PageOrientation.Landscape, 2.44, 2.79, 2.44, 10.16);
+
+    /// <summary>Legacy missing-serial report: A4 landscape with 110/110/96/96 geometry (L / R / T / B).</summary>
+    public static PageSetup LegacyMissingNumbers => new(PaperSize.A4, PageOrientation.Landscape, 2.44, 2.79, 2.44, 2.79);
 
     /// <summary>Legacy envelope default: C5 (the menu's 23x16), landscape.</summary>
     public static PageSetup C5 => new(PaperSize.C5Envelope, PageOrientation.Landscape, 10, 10, 10, 10);

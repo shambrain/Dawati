@@ -333,7 +333,7 @@ public sealed class ReportService(IDataStore store)
                 new[] { 45d, 25d, 25d, 95d, 40d, 30d })
         };
 
-        var page = new PageSetup(PaperSize.A4, PageOrientation.Landscape, 2.79, 2.79, 2.44, 2.44);
+        var page = PageSetup.LegacyMissingNumbers;
         return new DocumentModel(ReportText.MissingTitle, page, new[] { new DocumentSection(blocks) });
     }
 

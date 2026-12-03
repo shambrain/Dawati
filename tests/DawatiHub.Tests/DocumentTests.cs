@@ -49,7 +49,32 @@ public sealed class DocumentTests
         var html = new HtmlDocumentRenderer().Render(model);
 
         Assert.Contains("size: 297mm 210mm", html);
-        Assert.Contains("padding:5.08mm 2.79mm 2.44mm 2.44mm", html);
+        Assert.Contains("padding:2.44mm 2.79mm 2.44mm 5.08mm", html);
+    }
+
+    [Fact]
+    public void Legacy_report_margins_keep_the_recovered_left_right_top_bottom_order()
+    {
+        // Recovered print properties are recorded as L / R / T / B in 1/1000 inch
+        // (docs/intake/POWERBUILDER-RECOVERY.md section 5). PageSetup stores
+        // top, right, bottom, left, so this test pins the re-ordering explicitly.
+        var main = PageSetup.LegacyMainList;
+        Assert.Equal(2.44, main.MarginTopMm, 2);    // 96
+        Assert.Equal(2.79, main.MarginRightMm, 2);  // 110
+        Assert.Equal(2.44, main.MarginBottomMm, 2); // 96
+        Assert.Equal(5.08, main.MarginLeftMm, 2);   // 200
+
+        var index = PageSetup.LegacyIndex;
+        Assert.Equal(2.44, index.MarginTopMm, 2);    // 96
+        Assert.Equal(2.79, index.MarginRightMm, 2);  // 110
+        Assert.Equal(2.44, index.MarginBottomMm, 2); // 96
+        Assert.Equal(10.16, index.MarginLeftMm, 2);  // 400
+
+        var missing = PageSetup.LegacyMissingNumbers;
+        Assert.Equal(2.44, missing.MarginTopMm, 2);    // 96
+        Assert.Equal(2.79, missing.MarginRightMm, 2);  // 110
+        Assert.Equal(2.44, missing.MarginBottomMm, 2); // 96
+        Assert.Equal(2.79, missing.MarginLeftMm, 2);   // 110
     }
 
     [Fact]
