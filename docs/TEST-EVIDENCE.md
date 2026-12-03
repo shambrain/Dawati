@@ -27,7 +27,7 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory at commit
-`d7ed2f5` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `71/71` tests
+`d7ed2f5` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `72/72` tests
 passed. This proves the committed tree is self-contained and that nothing required is untracked.
 (The earlier handover bundle at `c0fcddc` proved 51/51; the bundle must be regenerated for the
 next delivery.)
@@ -36,14 +36,14 @@ next delivery.)
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 71, Skipped: 0, Total: 71
+Passed!  - Failed: 0, Passed: 72, Skipped: 0, Total: 72
 ```
 
-71 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
+72 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction cases),
-`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 19.
+`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 20.
 
 ### What the suite proves
 
@@ -97,6 +97,9 @@ Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction
 - Missing-number report lists interior gaps and a trailing gap caused by duplicates.
 - Label report uses the exact 5267 geometry (139.7 × 25.4 mm, 6 rows × 1 column) and is anchored
   to the physical page edge so Arabic and English print at the same position.
+- Label and envelope reports emit the legacy single print line
+  `trim(mr) + ' ' + trim(full_name) + '     ' + trim(last_word)`, including the five literal
+  spaces, instead of splitting the trailing honorific onto a second line.
 - All **97** legacy label stocks decode from `pblab60.ini` (20 exact A4, 39 exact Letter,
   36 continuous, 2 defective A4); every preset fits its declared sheet; the two defective stocks
   are never offered; the 5267 stock's own 4 × 20 grid and the legacy 6 × 1 block are both kept.
@@ -139,8 +142,8 @@ string comparison, so trailing spaces and exact bytes matter.
 | `main-list-v2.pdf` | 109,761 B | 6 pages, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
 | `index-v2.pdf` | 81,113 B | 1 page, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
 | `index.docx` | 23,454 B | — | opens with OpenXML SDK; structure asserted in tests |
-| `labels-v2.pdf` | 240,629 B | 13 pages, 215.9 × 279.4 mm | `/MediaBox` exact; 5267 geometry test |
-| `envelope-v2.pdf` | 140,538 B | 74 pages, 228.94 × 161.88 mm | `/MediaBox` measured |
+| `labels-v2.pdf` | 223,391 B | 13 pages, 215.9 × 279.4 mm | `/MediaBox` exact; 5267 geometry test |
+| `envelope-v2.pdf` | 99,834 B | 74 pages, 228.94 × 161.88 mm | `/MediaBox` measured |
 | `missing-numbers-v2.pdf` | 49,047 B | 1 page, 297.01 × 209.89 mm | `/MediaBox` measured; margin test |
 
 The `-v2` files were regenerated after the margin transposition fix. Page sizes are analysed in

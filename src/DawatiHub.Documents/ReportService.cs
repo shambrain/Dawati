@@ -231,9 +231,7 @@ public sealed class ReportService(IDataStore store)
             .ToList();
 
         var cells = selected
-            .Select(s => new LabelCell(
-                $"{s.Name.HonorificPrefix.Trim()} {s.Name.FullName.Trim()}".Trim(),
-                s.Name.HonorificSuffix.Trim()))
+            .Select(s => new LabelCell(NameFormatting.ComposePrintLine(s.Name)))
             .ToList();
 
         var sections = new List<DocumentSection>();
@@ -281,9 +279,9 @@ public sealed class ReportService(IDataStore store)
                 sections.Add(new DocumentSection(new DocumentBlock[]
                 {
                     new SpacerBlock(40),
-                    new ParagraphBlock($"{item.Name.HonorificPrefix.Trim()} {item.Name.FullName.Trim()}".Trim()),
-                    new ParagraphBlock(item.Name.HonorificSuffix.Trim(), Secondary: true),
-                    new ParagraphBlock($"{item.Family.Code} — {item.Category.Code}", Secondary: true)
+                    // The legacy envelope prints the same single line as the label DataWindow:
+                    // trim(mr) + ' ' + trim(full_name) + '     ' + trim(last_word).
+                    new ParagraphBlock(NameFormatting.ComposePrintLine(item.Name))
                 }));
             }
         }

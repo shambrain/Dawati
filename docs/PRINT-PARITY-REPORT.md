@@ -83,6 +83,7 @@ than only the model.
 | Label grid anchored to physical page edge, not RTL inline start | `Label_grid_is_anchored_to_the_physical_page_edge_not_the_rtl_inline_start` | pass |
 | All 97 stock geometries fit their declared sheet | `Every_legacy_label_preset_fits_its_declared_sheet` | pass |
 | Two defective A4 stocks never offered | `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them` | pass |
+| Label and envelope print the legacy single line with five literal spaces | `Label_report_uses_the_exact_5267_stock_geometry`, `Envelope_report_uses_the_legacy_single_print_line` | pass |
 
 ## 5. Generator vs viewer vs fonts
 

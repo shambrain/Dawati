@@ -237,6 +237,33 @@ public sealed class DocumentTests
         Assert.Equal(139.7, grid.CellWidthMm);
         Assert.Equal(25.4, grid.CellHeightMm);
         Assert.Equal(279.4, model.Page.HeightMm);
+
+        // The label prints the legacy single line, including the five literal spaces before the
+        // trailing honorific. It must not be split into two fields.
+        Assert.Single(grid.Cells);
+        Assert.Equal("السيد/ أحمد علي     المحترم", grid.Cells[0].Primary);
+        Assert.Null(grid.Cells[0].Secondary);
+    }
+
+    [Fact]
+    public async Task Envelope_report_uses_the_legacy_single_print_line()
+    {
+        await using var test = await TestStore.CreateAsync();
+        var category = await test.CreateCategoryAsync();
+        var family = await test.CreateFamilyAsync(category.Id, "عائلة", 1);
+        await test.CreateNameAsync(family.Id, "أحمد علي", "أحمد", "علي");
+        await test.Selection.SelectFamilyAsync(family.Id, true);
+
+        var reports = new ReportService(test.Store);
+        var model = await reports.BuildAsync(new ReportRequest(ReportType.Envelope));
+
+        var paragraphs = model.Sections
+            .SelectMany(s => s.Blocks)
+            .OfType<ParagraphBlock>()
+            .ToArray();
+
+        Assert.Single(paragraphs);
+        Assert.Equal("السيد/ أحمد علي     المحترم", paragraphs[0].Text);
     }
 
     [Fact]
