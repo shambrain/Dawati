@@ -1,0 +1,32 @@
+<Window x:Class="WpfUiSpike.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="WPF UI spike" Height="720" Width="1100"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <ui:Button Content="Primary action" Appearance="Primary" Margin="0,0,8,0" />
+            <ui:Button Content="Secondary" Margin="0,0,8,0" />
+            <ui:Button Content="العربية / English" Click="ToggleDirection_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,16">
+            <ui:TextBox x:Name="NameBox" Width="320" PlaceholderText="اسم / Name" Margin="0,0,12,0" />
+            <ui:ToggleSwitch x:Name="DirectionSwitch" Content="RTL" />
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Family" Binding="{Binding Family}" Width="220" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

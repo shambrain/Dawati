@@ -14,6 +14,9 @@ Every tool is read-only towards its inputs: `PblInventory` opens the library wit
 | `ObjectDisposition` | inventory + rules → 297-row disposition; fails on a gap |
 | `PdfDiagnostics` | structural `/ToUnicode`, font and page inspection |
 | `PdfExtract` | independent PdfPig text extraction |
+| `SyntheticData` | creates a disposable SQLite fixture with synthetic Arabic/English names |
+| `WpfUiSpike` | bounded WPF UI 4.3.0 evaluation (not shipped) |
+| `capture-window.ps1` | DPI-aware screenshot of the running window |
 | `ui-automation-probe.ps1` | drive the WPF text fields through Windows UI Automation |
 | `word-roundtrip.ps1` | PDF import and DOCX → PDF through Word COM |
 | `word-pdf-extract.ps1` | PDF → text through Word |
@@ -82,6 +85,27 @@ text, so it can be run on documents containing real names.
 
 ```powershell
 dotnet run --project tools\PdfExtract -- <file.pdf> [--expect <text>] [--json out.json] [--text-out out.txt]
+```
+
+## SyntheticData
+
+Creates a disposable SQLite database with 3 categories, 10 families and 23 synthetic Arabic,
+English and mixed names (plus audit rows) for screenshots and UI checks. It never reads a legacy
+database and refuses to overwrite an existing file without `--force`.
+
+```powershell
+dotnet run --project tools\SyntheticData -- D:\DawatiForensics\working\ui-phase4\synthetic.db --force
+```
+
+## capture-window.ps1
+
+Captures the running window, not the desktop. It becomes per-monitor DPI aware first; without that
+step Windows virtualizes coordinates at 125 %/150 % and silently crops the right and bottom of the
+image. Optional `-Width`/`-Height` are physical pixels and are used for responsive captures.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\capture-window.ps1 `
+  -Path D:\DawatiForensics\working\ui-phase4\home.png
 ```
 
 ## UI Automation probe

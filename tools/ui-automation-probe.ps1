@@ -1,4 +1,4 @@
-# UI Automation probe for DawatiHub's Arabic text fields.
+# UI Automation probe for DawatiHub's Arabic text fields and language switch.
 #
 # Run against an already-running DawatiHub desktop process. The probe drives a real WPF
 # TextBox through Windows UI Automation and the keyboard, and records only lengths, offsets
@@ -29,18 +29,14 @@ public static class UiProbeWin32 {
 }
 "@
 
-function Find-Element($root, $predicate) {
+function Find-ById($root, $automationId) {
     $all = $root.FindAll(
         [System.Windows.Automation.TreeScope]::Descendants,
         [System.Windows.Automation.Condition]::TrueCondition)
     foreach ($e in $all) {
-        if (& $predicate $e) { return $e }
+        if ($e.Current.AutomationId -eq $automationId) { return $e }
     }
     return $null
-}
-
-function Get-TextBox($root, $automationId) {
-    return Find-Element $root { param($e) $e.Current.AutomationId -eq $automationId }
 }
 
 function Get-Value($box) {
@@ -70,27 +66,17 @@ if (-not $process) { throw "process '$ProcessName' is not running" }
 Start-Sleep -Milliseconds 500
 
 $root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
-$results = [ordered]@{
-    process = $process.Id
-    window = $process.MainWindowTitle
-    measuredAtUtc = (Get-Date).ToUniversalTime().ToString('o')
-    steps = @()
-}
-
 $steps = New-Object System.Collections.Generic.List[object]
 
-# 1. Activate the Names tab.
-$tab = Find-Element $root { param($e)
-    $e.Current.ControlType -eq [System.Windows.Automation.ControlType]::TabItem -and
-        $e.Current.Name -eq 'Names'
-}
-if ($tab) {
-    $tab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+# 1. Activate the Names destination through the navigation rail.
+$nav = Find-ById $root 'NavNames'
+if ($nav) {
+    $nav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
     Start-Sleep -Seconds 2
 }
-$steps.Add([ordered]@{ step = 'select Names tab'; ok = ($null -ne $tab) })
+$steps.Add([ordered]@{ step = 'select Names destination'; ok = ($null -ne $nav) })
 
-$box = Get-TextBox $root 'NamePart1Box'
+$box = Find-ById $root 'NamePart1Box'
 if (-not $box) { throw 'NamePart1Box was not found' }
 
 $arabic = [char]0x0623 + [char]0x062D + [char]0x0645 + [char]0x062F + ' ' + [char]0x0645 + [char]0x062D + [char]0x0645 + [char]0x062F
@@ -168,7 +154,7 @@ $steps.Add([ordered]@{
 })
 
 # 8. A content-aware bidi search box accepts the same text.
-$search = Get-TextBox $root 'NameSearchBox'
+$search = Find-ById $root 'NameSearchBox'
 if ($search) {
     $search.SetFocus()
     Start-Sleep -Milliseconds 300
@@ -182,6 +168,41 @@ if ($search) {
     })
 }
 
+# 9. Switching language must preserve the page, the typed value and the caret offset.
+$beforeSwitch = Get-Value $box
+$caretBeforeSwitch = Get-CaretOffset $box
+$arabicButton = Find-ById $root 'LanguageArabicButton'
+if ($arabicButton) {
+    $arabicButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Seconds 2
+}
+$boxAfterArabic = Find-ById $root 'NamePart1Box'
+$navAfterArabic = Find-ById $root 'NavNames'
+$arabicValue = Get-Value $boxAfterArabic
+$arabicCaret = Get-CaretOffset $boxAfterArabic
+$navSelected = $null -ne $navAfterArabic -and
+    $navAfterArabic.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Current.IsSelected
+$steps.Add([ordered]@{
+    step = 'switch to Arabic preserves page and text'
+    textPreserved = ($arabicValue -ceq $beforeSwitch)
+    caretPreserved = ($arabicCaret -eq $caretBeforeSwitch)
+    pagePreserved = $navSelected
+    ok = ($arabicValue -ceq $beforeSwitch) -and ($arabicCaret -eq $caretBeforeSwitch) -and $navSelected
+})
+
+$englishButton = Find-ById $root 'LanguageEnglishButton'
+if ($englishButton) {
+    $englishButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Seconds 2
+}
+$boxAfterEnglish = Find-ById $root 'NamePart1Box'
+$englishValue = Get-Value $boxAfterEnglish
+$steps.Add([ordered]@{
+    step = 'switch back to English preserves text'
+    textPreserved = ($englishValue -ceq $beforeSwitch)
+    ok = ($englishValue -ceq $beforeSwitch)
+})
+
 if ($ScreenshotPath) {
     $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $bmp = New-Object System.Drawing.Bitmap($bounds.Width, $bounds.Height)
@@ -190,15 +211,20 @@ if ($ScreenshotPath) {
     $bmp.Save($ScreenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
     $g.Dispose()
     $bmp.Dispose()
-    $results.screenshot = $ScreenshotPath
 }
 
-$results.steps = $steps.ToArray()
-$results.pass = @($steps | Where-Object { -not $_.ok }).Count -eq 0
+$result = [ordered]@{
+    process = $process.Id
+    window = $process.MainWindowTitle
+    measuredAtUtc = (Get-Date).ToUniversalTime().ToString('o')
+    steps = $steps.ToArray()
+    pass = @($steps | Where-Object { -not $_.ok }).Count -eq 0
+    screenshot = $ScreenshotPath
+}
 
 $directory = Split-Path $ResultPath -Parent
 if ($directory) { New-Item -ItemType Directory -Force -Path $directory | Out-Null }
-$json = $results | ConvertTo-Json -Depth 5
+$json = $result | ConvertTo-Json -Depth 5
 [System.IO.File]::WriteAllText($ResultPath, $json, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Output "result: $ResultPath"
