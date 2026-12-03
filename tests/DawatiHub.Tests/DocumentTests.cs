@@ -709,6 +709,12 @@ public sealed class DocumentTests
         Assert.Equal(93.902, familyLabel.LeftMm, 3);
         Assert.Equal(26.615, familyLabel.TopMm, 3);
         Assert.Equal(31.622, familyLabel.WidthMm, 3);
+        Assert.True(familyLabel.Boxed);
+
+        // Only the six row-1 cells carry border="2"; the introduction rows do not.
+        Assert.Equal(6, page.Items.Count(i => i.Boxed));
+        Assert.False(page.Items.Single(i => i.Text == "مصدر").Boxed);
+        Assert.False(page.Items.Single(i => i.Role == FixedTextRole.DetailName).Boxed);
 
         var serial = page.Items.Single(i => i.Text == "7");
         Assert.Equal(229.024, serial.LeftMm, 3);
@@ -1035,6 +1041,7 @@ public sealed class DocumentTests
         Assert.Contains("class=\"page fixed-page\" style=\"width:297mm;height:210mm;\"", html);
         Assert.Equal(2, html.Split("class=\"fixed-rule\"").Length - 1);
         Assert.Contains("left:5.08mm;top:25.05mm;width:289.13mm;height:0.54mm;background:#000000;", html);
+        Assert.Equal(6, html.Split("border:0.2mm solid #000000;").Length - 1);
         Assert.DoesNotContain("Segoe UI", html[html.IndexOf("class=\"page fixed-page\"", StringComparison.Ordinal)..]);
     }
 
@@ -1065,13 +1072,21 @@ public sealed class DocumentTests
             Assert.Equal(2, body.Descendants<PageBreakBefore>().Count());
 
             var borders = body.Descendants<ParagraphBorders>().ToList();
-            Assert.Equal(2, borders.Count);
+            Assert.Equal(8, borders.Count); // two rules + six bordered row-1 cells
+            Assert.Equal(6, borders.Count(b => b.Elements<TopBorder>().Any()));
             Assert.All(borders, b =>
             {
                 var bottom = b.Elements<BottomBorder>().Single();
                 Assert.Equal(BorderValues.Single, bottom.Val!.Value);
-                Assert.Equal((uint)12, bottom.Size!.Value);
             });
+            Assert.All(borders.Where(b => b.Elements<TopBorder>().Any()), b =>
+            {
+                Assert.Single(b.Elements<LeftBorder>());
+                Assert.Single(b.Elements<RightBorder>());
+                Assert.Equal((uint)4, b.Elements<TopBorder>().Single().Size!.Value);
+            });
+            Assert.All(borders.Where(b => !b.Elements<TopBorder>().Any()), b =>
+                Assert.Equal((uint)12, b.Elements<BottomBorder>().Single().Size!.Value));
 
             var pageSize = body.Descendants<PageSize>().Single();
             Assert.Equal(16838u, pageSize.Width!.Value);

@@ -62,10 +62,14 @@ section `dwr_mainlist`. The spec file's SHA-256 is
 | row number | detail | 2350 | 4 | 329 | 112 | Arial | 12 | 700 | 0 | 1 |
 | page footer | footer | 14 | 4 | 567 | 80 | Arial (Arabic) | 10 | 700 | 178 | 0 |
 
-Alignment codes are PowerBuilder's: `0` left, `1` right, `2` centre. The hidden
-`name_full_name` object (`visible="1~t0"`, x=2016, y=60, 41 × 44) is not printed, exactly as
-in the DataWindow. `st_coname` carries an empty string in the recovered source and
-`w_mainlist.open` leaves the line that would set it commented out, so it is not rendered.
+Alignment codes are PowerBuilder's: `0` left, `1` right, `2` centre. The six row-1 group-header
+cells (`name_s_ctg`, `name_s_ctg_t`, `name_ctg`, `name_ctg_t`, `subcatg_sn`, `subcatg_sn_t`)
+carry `border="2"` (a simple box); the introduction rows do not. The DataWindow source does not
+store the box pen width, so the renderers use 0.2 mm and that width is recorded as a
+renderer inference, not a recovered number. The hidden `name_full_name` object
+(`visible="1~t0"`, x=2016, y=60, 41 × 44) is not printed, exactly as in the DataWindow.
+`st_coname` carries an empty string in the recovered source and `w_mainlist.open` leaves the
+line that would set it commented out, so it is not rendered.
 
 The two header.1 rules run from x=0 to x=2679. That right-hand end is the design width.
 
@@ -107,8 +111,8 @@ at this scale it is about 311 × 169 mm, close to an A4 portrait/landscape page,
 
 The main list is no longer built from `HeadingBlock`, `ParagraphBlock` and `TableBlock`.
 Each page is a `FixedPage` carrying absolutely positioned `FixedText` objects and `FixedRule`
-lines. The 18 printed text/compute objects and the two recovered header.1 rules are placed at
-their own coordinates. The HTML page is 297 × 210 mm with zero padding and
+lines. The 18 printed text/compute objects, the two recovered header.1 rules and the six `border="2"`
+row-1 cells are placed at their own coordinates. The HTML page is 297 × 210 mm with zero padding and
 `@page { size: 297mm 210mm; margin: 0 }`; each item is placed with physical
 `left`/`top`/`width`/`height` in millimetres. Word uses a page-anchored frame per object with
 the same coordinates in twips; the rules become one-twip frames with a 1.5 pt bottom border.

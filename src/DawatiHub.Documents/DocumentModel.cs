@@ -113,7 +113,8 @@ public sealed record FixedText(
     FixedTextAlign Align,
     FixedTextDirection Direction,
     FixedTextRole Role,
-    string? LegacyObject = null);
+    string? LegacyObject = null,
+    bool Boxed = false);
 
 /// <summary>A rule recovered from a DataWindow <c>line</c> object, in physical millimetres.</summary>
 public sealed record FixedRule(

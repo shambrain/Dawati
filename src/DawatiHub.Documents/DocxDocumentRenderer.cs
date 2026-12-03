@@ -181,17 +181,37 @@ public sealed class DocxDocumentRenderer
             properties.AppendChild(new BiDi());
         }
 
-        // Word frames align text to the top. The recovered DataWindow centres a single line in
-        // its object height, so add half of the remaining leading as before-spacing.
-        var lineTwips = item.FontSizePt * 1.35 * 20;
-        var before = Math.Max(0, (heightTwips - lineTwips) / 2);
-        properties.AppendChild(new SpacingBetweenLines
+        // Six recovered group-header cells carry border="2" (a simple box). A full-height exact
+        // line box makes Word's paragraph border enclose the same rectangle as the HTML item.
+        if (item.Boxed)
         {
-            Before = ((int)before).ToString(System.Globalization.CultureInfo.InvariantCulture),
-            After = "0",
-            Line = "240",
-            LineRule = LineSpacingRuleValues.Auto
-        });
+            properties.AppendChild(new ParagraphBorders(
+                new TopBorder { Val = BorderValues.Single, Size = 4, Color = "000000", Space = 0 },
+                new LeftBorder { Val = BorderValues.Single, Size = 4, Color = "000000", Space = 0 },
+                new BottomBorder { Val = BorderValues.Single, Size = 4, Color = "000000", Space = 0 },
+                new RightBorder { Val = BorderValues.Single, Size = 4, Color = "000000", Space = 0 }));
+            properties.AppendChild(new SpacingBetweenLines
+            {
+                Before = "0",
+                After = "0",
+                Line = heightTwips.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                LineRule = LineSpacingRuleValues.Exact
+            });
+        }
+        else
+        {
+            // Word frames align text to the top. The recovered DataWindow centres a single line
+            // in its object height, so add half of the remaining leading as before-spacing.
+            var lineTwips = item.FontSizePt * 1.35 * 20;
+            var before = Math.Max(0, (heightTwips - lineTwips) / 2);
+            properties.AppendChild(new SpacingBetweenLines
+            {
+                Before = ((int)before).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                After = "0",
+                Line = "240",
+                LineRule = LineSpacingRuleValues.Auto
+            });
+        }
 
         properties.AppendChild(new Justification
         {

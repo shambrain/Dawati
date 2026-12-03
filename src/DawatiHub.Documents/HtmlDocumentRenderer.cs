@@ -251,8 +251,13 @@ public sealed class HtmlDocumentRenderer
               .Append("mm;font-family:").Append(CssFontFamily(item.FontFamily))
               .Append(";font-size:").Append(item.FontSizePt.ToString("0.###", CultureInfo.InvariantCulture))
               .Append("pt;font-weight:").Append(item.Bold ? "700" : "400")
-              .Append(";text-align:").Append(align).Append(";\"><span>")
-              .Append(Escape(item.Text)).Append("</span></div>\n");
+              .Append(";text-align:").Append(align).Append(';');
+            if (item.Boxed)
+            {
+                sb.Append("border:0.2mm solid #000000;");
+            }
+
+            sb.Append("\"><span>").Append(Escape(item.Text)).Append("</span></div>\n");
         }
 
         sb.Append("</section>\n");

@@ -187,17 +187,17 @@ public static class LegacyMainListLayout
 
         // Row 1: family value + label, category value + label, serial value + label.
         items.Add(Text(73, 12, 736, 120, family.FamilyCode, SimplifiedArabic, 14, true,
-            FixedTextAlign.Center, FixedTextDirection.Auto, FixedTextRole.GroupHeader, "name_s_ctg", groupTop));
+            FixedTextAlign.Center, FixedTextDirection.Auto, FixedTextRole.GroupHeader, "name_s_ctg", groupTop, boxed: true));
         items.Add(Text(823, 12, 293, 108, "العائلة", SimplifiedArabic, 14, true,
-            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "name_s_ctg_t", groupTop));
+            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "name_s_ctg_t", groupTop, boxed: true));
         items.Add(Text(1179, 12, 649, 108, family.CategoryCode, SimplifiedArabic, 14, true,
-            FixedTextAlign.Right, FixedTextDirection.Auto, FixedTextRole.GroupHeader, "name_ctg", groupTop));
+            FixedTextAlign.Right, FixedTextDirection.Auto, FixedTextRole.GroupHeader, "name_ctg", groupTop, boxed: true));
         items.Add(Text(1842, 12, 174, 108, "فئة", SimplifiedArabic, 14, true,
-            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "name_ctg_t", groupTop));
+            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "name_ctg_t", groupTop, boxed: true));
         items.Add(Text(2075, 12, 302, 108, ArabicText.FormatSerial(family.Serial), SimplifiedArabic, 14, true,
-            FixedTextAlign.Center, FixedTextDirection.LeftToRight, FixedTextRole.GroupHeader, "subcatg_sn", groupTop));
+            FixedTextAlign.Center, FixedTextDirection.LeftToRight, FixedTextRole.GroupHeader, "subcatg_sn", groupTop, boxed: true));
         items.Add(Text(2391, 12, 265, 108, "تسلسل", SimplifiedArabic, 14, true,
-            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "subcatg_sn_t", groupTop));
+            FixedTextAlign.Center, FixedTextDirection.RightToLeft, FixedTextRole.GroupHeader, "subcatg_sn_t", groupTop, boxed: true));
 
         // Row 2: recom_by value (right aligned) beside ":بواسطة" at x=2405.
         items.Add(Text(818, 136, 1573, 108, family.RecommendedBy ?? string.Empty, SimplifiedArabic, 14, true,
@@ -284,7 +284,8 @@ public static class LegacyMainListLayout
         FixedTextDirection direction,
         FixedTextRole role,
         string? legacyObject = null,
-        double top = 0)
+        double top = 0,
+        bool boxed = false)
         => new(
             text,
             Page.MarginLeftMm + Mm(x),
@@ -297,7 +298,8 @@ public static class LegacyMainListLayout
             align,
             direction,
             role,
-            legacyObject);
+            legacyObject,
+            boxed);
 
     private static void VerifyPage(
         List<FixedText> items,

@@ -13,7 +13,8 @@ families / 54 invented names), exported through `DawatiHub.Migration export --re
 | `mainlist-large-family-continuation.png` | 4 | 30-name family, continuation: page header repeats, no group header, rows 10–21, numbering continues |
 
 The 30-name family continues to page 5 with rows 22–30. The whole fixture exports as **8 pages**
-in both the Edge PDF and Microsoft Word 2021's DOCX→PDF export.
+in both the Edge PDF and Microsoft Word 2021's DOCX→PDF export. The group header shows the two
+recovered black rules and the six `border="2"` cells; the continuation page has neither.
 
 **Status:** these images verify the implemented geometry against the recovered DataWindow. They
 are **not** a comparison with an original PowerBuilder printout, which remains **BLOCKED**. See

@@ -130,7 +130,8 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
     retrieve order, the 2679-unit design width and the title/name/number object geometry;
   - every object is placed at its millimetre coordinate (title 121.531/13.664/151.958/10.361,
     first name 6.051/66.763/250.601/12.088, footer 6.591/198.494); the two recovered header.1
-    rules are at left 5.08 mm, top 25.050 / 65.630 mm, width 289.13 mm, 0.54 mm thick;
+    rules are at left 5.08 mm, top 25.050 / 65.630 mm, width 289.13 mm, 0.54 mm thick; the six
+    row-1 group-header cells carry a 0.2 mm box (`border="2"` in the recovered source);
   - the title is 16 pt Arial (Arabic) bold, the group/detail text 14 pt Simplified Arabic bold,
     the number 12 pt Arial bold and the footer 10 pt Arial (Arabic) bold;
   - 9 names fit the first page and 12 fit each continuation page; a 30-name family is 9/12/9
