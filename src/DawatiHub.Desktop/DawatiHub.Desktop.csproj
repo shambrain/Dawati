@@ -9,6 +9,10 @@
     <SatelliteResourceLanguages>en;ar</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Brand asset lives at the repository root; link it without duplicating the file. -->
+    <Resource Include="..\..\Deveg_logo.png" Link="Assets\Deveg_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
   </ItemGroup>
   <ItemGroup>

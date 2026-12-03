@@ -58,6 +58,13 @@ public partial class MainWindow : Window
         DocumentPreset.SelectedIndex = 0;
         DocumentType.SelectedIndex = 0;
 
+        MainTabs.SelectedIndex = 0;
+        SidebarDatabaseText.Text = Path.GetFileName(_services.Store.DatabasePath);
+        SidebarDatabaseText.ToolTip = _services.Store.DatabasePath;
+        ThemeLightRadio.IsChecked = ThemeService.Current != "Dark";
+        ThemeDarkRadio.IsChecked = ThemeService.Current == "Dark";
+        UpdatePageHeader();
+
         LocalizationService.LanguageChanged += ApplyLanguage;
         Closed += (_, _) => LocalizationService.LanguageChanged -= ApplyLanguage;
         Loaded += async (_, _) =>
@@ -108,6 +115,127 @@ public partial class MainWindow : Window
 
     private void SetStatus(string text) => StatusText.Text = text;
 
+    // ------------------------------------------------------------ shell / navigation
+
+    private static readonly string[] PageTitleKeys =
+    {
+        "page.home.title",
+        "page.categories.title",
+        "page.families.title",
+        "page.names.title",
+        "page.selection.title",
+        "page.numbering.title",
+        "page.documents.title",
+        "page.backup.title",
+        "page.settings.title"
+    };
+
+    private static readonly string[] PageDescriptionKeys =
+    {
+        "page.home.description",
+        "page.categories.description",
+        "page.families.description",
+        "page.names.description",
+        "page.selection.description",
+        "page.numbering.description",
+        "page.documents.description",
+        "page.backup.description",
+        "page.settings.description"
+    };
+
+    private void Nav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded)
+        {
+            return;
+        }
+
+        if (sender is RadioButton { Tag: string tag } && int.TryParse(tag, out var index) &&
+            index >= 0 && index < MainTabs.Items.Count)
+        {
+            MainTabs.SelectedIndex = index;
+        }
+    }
+
+    private void MainTabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded)
+        {
+            return;
+        }
+
+        SyncNavigation();
+        UpdatePageHeader();
+    }
+
+    private void UpdatePageHeader()
+    {
+        if (PageTitleText is null || PageDescriptionText is null || MainTabs is null)
+        {
+            return;
+        }
+
+        var index = MainTabs.SelectedIndex;
+        if (index < 0 || index >= PageTitleKeys.Length)
+        {
+            index = 0;
+        }
+
+        PageTitleText.Text = L(PageTitleKeys[index]);
+        PageDescriptionText.Text = L(PageDescriptionKeys[index]);
+    }
+
+    private void SyncNavigation()
+    {
+        var items = new[]
+        {
+            NavHome, NavCategories, NavFamilies, NavNames, NavSelection,
+            NavNumbering, NavDocuments, NavBackup, NavSettings
+        };
+
+        var index = MainTabs.SelectedIndex;
+        for (var i = 0; i < items.Length; i++)
+        {
+            if (i == index && items[i].IsChecked != true)
+            {
+                items[i].IsChecked = true;
+            }
+        }
+    }
+
+    private void HomeShortcut_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string tag } && int.TryParse(tag, out var index))
+        {
+            MainTabs.SelectedIndex = index;
+        }
+    }
+
+    // ------------------------------------------------------------------ theme
+
+    private void ThemeLight_Checked(object sender, RoutedEventArgs e) => ApplyTheme("Light");
+
+    private void ThemeDark_Checked(object sender, RoutedEventArgs e) => ApplyTheme("Dark");
+
+    private void ApplyTheme(string theme)
+    {
+        if (!IsLoaded || App.Settings is null)
+        {
+            return;
+        }
+
+        if (string.Equals(App.Settings.Theme, theme, StringComparison.OrdinalIgnoreCase))
+        {
+            ThemeService.Apply(theme, System.Windows.Application.Current);
+            return;
+        }
+
+        App.Settings.Theme = theme;
+        App.Settings.Save();
+        ThemeService.Apply(theme, System.Windows.Application.Current);
+        SetStatus(L("status.ready"));
+    }
+
     private async Task RefreshAllAsync()
     {
         await LoadCategoriesAsync();
@@ -126,12 +254,35 @@ public partial class MainWindow : Window
     private void ApplyLanguage()
     {
         RootGrid.FlowDirection = LocalizationService.FlowDirection;
+        SidebarBorder.BorderThickness = LocalizationService.IsArabic
+            ? new Thickness(1, 0, 0, 0)
+            : new Thickness(0, 0, 1, 0);
+
+        SidebarDatabaseText.Text = Path.GetFileName(_services.Store.DatabasePath);
+        SidebarDatabaseText.ToolTip = _services.Store.DatabasePath;
+        LanguageArabicButton.FontWeight = LocalizationService.IsArabic ? FontWeights.Bold : FontWeights.Normal;
+        LanguageEnglishButton.FontWeight = LocalizationService.IsArabic ? FontWeights.Normal : FontWeights.Bold;
+        ThemeLightRadio.IsChecked = ThemeService.Current != "Dark";
+        ThemeDarkRadio.IsChecked = ThemeService.Current == "Dark";
+        UpdatePageHeader();
+
+        CategoryCountText.Text = _categories.Count.ToString(CultureInfo.InvariantCulture);
+        FamilyCountText.Text = _families.Count.ToString(CultureInfo.InvariantCulture);
+        NameCountText.Text = _names.Count.ToString(CultureInfo.InvariantCulture);
+        NameSelectedCountText.Text = $"{L("status.selected")}: {_names.Count(n => n.IsSelected)}";
+        CategoryImpactText.Text = string.Empty;
+        FamilyImpactText.Text = string.Empty;
+        UpdateNameDiff();
+
         Title = L("app.title");
 
         ColAuditTime.Header = L("audit.time");
         ColAuditAction.Header = L("audit.action");
         ColAuditSummary.Header = L("audit.summary");
         ColAuditSummary.Visibility = LocalizationService.IsArabic ? Visibility.Collapsed : Visibility.Visible;
+        ColAuditAction.Width = LocalizationService.IsArabic
+            ? new DataGridLength(1, DataGridLengthUnitType.Star)
+            : new DataGridLength(220);
 
         ColCategoryCode.Header = L("categories.code");
         ColCategoryName.Header = L("categories.name");
@@ -193,6 +344,8 @@ public partial class MainWindow : Window
         await RunAsync(async () =>
         {
             await LoadHomeAsync();
+            await LoadSelectionAsync();
+            await LoadBackupsAsync();
             await LoadAuditAsync();
             SetStatus(L("status.ready"));
         });
@@ -212,6 +365,11 @@ public partial class MainWindow : Window
         IntegrityText.Text = (integrity.Ok ? L("msg.integrityOk") : L("msg.integrityFail")) + "  —  " + integrity.Details;
         DatabasePathText.Text = _services.Store.DatabasePath;
         StatusSelectedText.Text = $"{L("status.selected")}: {stats.SelectedNames}";
+        HeaderSelectedText.Text = $"{L("status.selected")}: {stats.SelectedNames}";
+        HeaderSelectedBadge.Visibility = stats.SelectedNames > 0 ? Visibility.Visible : Visibility.Collapsed;
+        HomeEmptyState.Visibility = stats.Categories + stats.Families + stats.Names == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     private async Task LoadAuditAsync()
@@ -259,6 +417,8 @@ public partial class MainWindow : Window
         {
             _categories.Add(category);
         }
+
+        CategoryCountText.Text = _categories.Count.ToString(CultureInfo.InvariantCulture);
 
         FamilyCategoryFilter.SelectedItem = _categories.FirstOrDefault(c => c.Id == selectedFilterId);
         FamilyCategoryBox.SelectedItem = _categories.FirstOrDefault(c => c.Id == selectedFormId);
@@ -399,6 +559,8 @@ public partial class MainWindow : Window
         {
             _families.Add(family);
         }
+
+        FamilyCountText.Text = _families.Count.ToString(CultureInfo.InvariantCulture);
     }
 
     private async Task LoadNameFamilyOptionsAsync()
@@ -654,6 +816,9 @@ public partial class MainWindow : Window
         {
             _names.Add(name);
         }
+
+        NameCountText.Text = _names.Count.ToString(CultureInfo.InvariantCulture);
+        NameSelectedCountText.Text = $"{L("status.selected")}: {_names.Count(n => n.IsSelected)}";
     }
 
     private void ClearNameForm()
@@ -1117,6 +1282,23 @@ public partial class MainWindow : Window
         var visible = SelectedReportType() == ReportType.Labels;
         DocumentPreset.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         DocumentPresetLabel.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
+        var warningKey = SelectedReportType() switch
+        {
+            ReportType.Labels => "documents.warning.labels",
+            ReportType.Envelope => "documents.warning.envelope",
+            _ => null
+        };
+
+        if (DocumentWarningBadge is not null)
+        {
+            DocumentWarningBadge.Visibility = warningKey is null ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        if (DocumentWarningText is not null)
+        {
+            DocumentWarningText.Text = warningKey is null ? string.Empty : L(warningKey);
+        }
     }
 
     private ReportType SelectedReportType()
@@ -1214,6 +1396,19 @@ public partial class MainWindow : Window
         {
             _backups.Add(backup);
         }
+
+        BackupCountText.Text = _backups.Count.ToString(CultureInfo.InvariantCulture);
+        var latest = _backups.FirstOrDefault();
+        var health = latest is null
+            ? L("backup.none")
+            : $"{L("backup.created")}: {latest.CreatedAt:yyyy-MM-dd HH:mm}  •  " +
+              $"{L("backup.integrity")}: {(latest.IntegrityOk ? L("common.yes") : L("common.no"))}";
+
+        BackupSummaryText.Text = latest is null
+            ? L("backup.none")
+            : latest.CreatedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+        BackupHealthDetailText.Text = latest is null ? string.Empty : health;
+        BackupHealthText.Text = health;
     }
 
     private async void CreateBackup_Click(object sender, RoutedEventArgs e) => await RunAsync(async () =>

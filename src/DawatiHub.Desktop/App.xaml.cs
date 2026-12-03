@@ -23,6 +23,7 @@ public partial class App : System.Windows.Application
         CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
         Settings = AppSettings.Load();
+        ThemeService.Apply(Settings.Theme, this);
 
         if (string.IsNullOrWhiteSpace(Settings.Language))
         {
@@ -64,6 +65,7 @@ public sealed class AppSettings
 {
     public string? Language { get; set; }
     public string? DatabasePath { get; set; }
+    public string? Theme { get; set; }
 
     public static string Folder
     {
@@ -92,6 +94,7 @@ public sealed class AppSettings
                 var json = File.ReadAllText(SettingsPath);
                 var settings = JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
                 settings.DatabasePath ??= DefaultDatabasePath;
+                settings.Theme ??= "Light";
                 return settings;
             }
         }
@@ -100,7 +103,7 @@ public sealed class AppSettings
             // A corrupt settings file must not stop the application.
         }
 
-        return new AppSettings { DatabasePath = DefaultDatabasePath };
+        return new AppSettings { DatabasePath = DefaultDatabasePath, Theme = "Light" };
     }
 
     public void Save()

@@ -119,6 +119,9 @@
     <sys:String x:Key="numbering.changed">Changed</sys:String>
     <sys:String x:Key="numbering.clean">Numbering is clean.</sys:String>
     <sys:String x:Key="numbering.summary">Summary</sys:String>
+    <sys:String x:Key="numbering.missing">Missing</sys:String>
+    <sys:String x:Key="numbering.duplicates">Duplicates</sys:String>
+    <sys:String x:Key="numbering.trailing">Trailing gap</sys:String>
     <sys:String x:Key="numbering.warning">This renumbers every family in the category to 1..N. Review the preview before applying.</sys:String>
     <sys:String x:Key="numbering.noUndo">There is no renumber operation to undo.</sys:String>
 
@@ -219,4 +222,67 @@
 
     <sys:String x:Key="status.ready">Ready</sys:String>
     <sys:String x:Key="status.selected">Selected</sys:String>
+
+    <!-- ======================================================= Phase 4 shell -->
+    <sys:String x:Key="shell.tagline">Marriage invitations and name arrangement</sys:String>
+    <sys:String x:Key="shell.language">Language</sys:String>
+    <sys:String x:Key="shell.localDatabase">Local database</sys:String>
+
+    <sys:String x:Key="nav.group.overview">Overview</sys:String>
+    <sys:String x:Key="nav.group.directory">Directory</sys:String>
+    <sys:String x:Key="nav.group.preparation">Preparation</sys:String>
+    <sys:String x:Key="nav.group.documents">Documents</sys:String>
+    <sys:String x:Key="nav.group.protection">Data protection</sys:String>
+    <sys:String x:Key="nav.group.preferences">Preferences</sys:String>
+
+    <sys:String x:Key="page.home.title">Overview</sys:String>
+    <sys:String x:Key="page.home.description">A clear view of your records, selection and database health.</sys:String>
+    <sys:String x:Key="page.categories.title">Categories</sys:String>
+    <sys:String x:Key="page.categories.description">Create and maintain the top-level groups that organise families.</sys:String>
+    <sys:String x:Key="page.families.title">Families</sys:String>
+    <sys:String x:Key="page.families.description">Maintain families, their serial numbers, and who introduced or recommended them.</sys:String>
+    <sys:String x:Key="page.names.title">Names</sys:String>
+    <sys:String x:Key="page.names.description">Search, edit and select the people to print while the stored text stays untouched.</sys:String>
+    <sys:String x:Key="page.selection.title">Selection</sys:String>
+    <sys:String x:Key="page.selection.description">Choose a category, family or serial range and review the count before printing.</sys:String>
+    <sys:String x:Key="page.numbering.title">Numbering</sys:String>
+    <sys:String x:Key="page.numbering.description">Check the sequence, review a renumber preview, then apply it with undo.</sys:String>
+    <sys:String x:Key="page.documents.title">Documents</sys:String>
+    <sys:String x:Key="page.documents.description">Produce A4 lists, labels and envelopes as PDF or editable Word.</sys:String>
+    <sys:String x:Key="page.backup.title">Backups</sys:String>
+    <sys:String x:Key="page.backup.description">Create verified backups and restore them after reviewing the impact.</sys:String>
+    <sys:String x:Key="page.settings.title">Settings</sys:String>
+    <sys:String x:Key="page.settings.description">Language, appearance, data location and version information.</sys:String>
+
+    <sys:String x:Key="home.quick.addName">Add a name</sys:String>
+    <sys:String x:Key="home.quick.documents">Produce documents</sys:String>
+    <sys:String x:Key="home.quick.select">Select for printing</sys:String>
+    <sys:String x:Key="home.quick.backup">Back up now</sys:String>
+    <sys:String x:Key="home.health">Database health</sys:String>
+    <sys:String x:Key="home.backupStatus">Backup status</sys:String>
+    <sys:String x:Key="home.emptyTitle">No records yet</sys:String>
+    <sys:String x:Key="home.emptyBody">Start by creating a category and a family, then add names.</sys:String>
+    <sys:String x:Key="home.emptyAction">Create a category</sys:String>
+    <sys:String x:Key="home.emptyFamily">Add a family</sys:String>
+    <sys:String x:Key="home.auditHint">Most recent operations</sys:String>
+    <sys:String x:Key="audit.backup.create">Create backup</sys:String>
+
+    <sys:String x:Key="selection.step.scope">1. Choose a scope</sys:String>
+    <sys:String x:Key="selection.step.range">2. Serial range</sys:String>
+    <sys:String x:Key="selection.step.apply">3. Apply</sys:String>
+    <sys:String x:Key="selection.rangeHint">Selects families whose serial falls inside the range, within the chosen category.</sys:String>
+
+    <sys:String x:Key="documents.reportType">Report type</sys:String>
+    <sys:String x:Key="documents.previewHint">Preview opens in a dedicated window and uses the same canonical document as printing.</sys:String>
+    <sys:String x:Key="documents.warning.labels">Check that the selected label stock matches the physical sheet before printing.</sys:String>
+    <sys:String x:Key="documents.warning.envelope">Envelope paper size is pending owner confirmation; verify the printer setting.</sys:String>
+
+    <sys:String x:Key="backup.health">Backup health</sys:String>
+    <sys:String x:Key="backup.actions">Backup actions</sys:String>
+
+    <sys:String x:Key="settings.appearance">Appearance</sys:String>
+    <sys:String x:Key="settings.theme">Theme</sys:String>
+    <sys:String x:Key="settings.theme.light">Light</sys:String>
+    <sys:String x:Key="settings.theme.dark">Dark</sys:String>
+    <sys:String x:Key="settings.theme.hint">The theme changes the screen only. Printed documents never change.</sys:String>
 </ResourceDictionary>

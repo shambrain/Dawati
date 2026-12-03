@@ -219,4 +219,69 @@
 
     <sys:String x:Key="status.ready">جاهز</sys:String>
     <sys:String x:Key="status.selected">المختار</sys:String>
+    <!-- ======================================================= Phase 4 shell -->
+    <sys:String x:Key="shell.tagline">دعوات الزفاف وترتيب الأسماء</sys:String>
+    <sys:String x:Key="shell.language">اللغة</sys:String>
+    <sys:String x:Key="shell.localDatabase">قاعدة بيانات محلية</sys:String>
+
+    <sys:String x:Key="nav.group.overview">نظرة عامة</sys:String>
+    <sys:String x:Key="nav.group.directory">الدليل</sys:String>
+    <sys:String x:Key="nav.group.preparation">التحضير</sys:String>
+    <sys:String x:Key="nav.group.documents">المستندات</sys:String>
+    <sys:String x:Key="nav.group.protection">حماية البيانات</sys:String>
+    <sys:String x:Key="nav.group.preferences">التفضيلات</sys:String>
+
+    <sys:String x:Key="page.home.title">نظرة عامة</sys:String>
+    <sys:String x:Key="page.home.description">ملخص واضح للسجلات والاختيار وسلامة قاعدة البيانات.</sys:String>
+    <sys:String x:Key="page.categories.title">الفئات</sys:String>
+    <sys:String x:Key="page.categories.description">أنشئ الفئات العليا التي تُنظّم العائلات وحافظ عليها.</sys:String>
+    <sys:String x:Key="page.families.title">العائلات</sys:String>
+    <sys:String x:Key="page.families.description">أدِر العائلات وأرقامها التسلسلية ومن أدخلها أو أوصى بها.</sys:String>
+    <sys:String x:Key="page.names.title">الأسماء</sys:String>
+    <sys:String x:Key="page.names.description">ابحث عن الأسماء وحرّرها واختر من سيُطبع مع الحفاظ على النص المخزّن كما هو.</sys:String>
+    <sys:String x:Key="page.selection.title">الاختيار</sys:String>
+    <sys:String x:Key="page.selection.description">اختر فئة أو عائلة أو نطاق تسلسل، ثم راجع العدد قبل الطباعة.</sys:String>
+    <sys:String x:Key="page.numbering.title">الترقيم</sys:String>
+    <sys:String x:Key="page.numbering.description">افحص التسلسل، راجع معاينة إعادة الترقيم، ثم طبّقها مع إمكانية التراجع.</sys:String>
+    <sys:String x:Key="page.documents.title">المستندات</sys:String>
+    <sys:String x:Key="page.documents.description">أنشئ كشوف A4 والملصقات والمظاريف بصيغة PDF أو Word قابلة للتحرير.</sys:String>
+    <sys:String x:Key="page.backup.title">النسخ الاحتياطي</sys:String>
+    <sys:String x:Key="page.backup.description">أنشئ نسخاً موثقة واستعدها بعد مراجعة الأثر.</sys:String>
+    <sys:String x:Key="page.settings.title">الإعدادات</sys:String>
+    <sys:String x:Key="page.settings.description">اللغة والمظهر وموقع البيانات ومعلومات الإصدار.</sys:String>
+
+    <sys:String x:Key="home.quick.addName">إضافة اسم</sys:String>
+    <sys:String x:Key="home.quick.documents">إنتاج المستندات</sys:String>
+    <sys:String x:Key="home.quick.select">اختيار للطباعة</sys:String>
+    <sys:String x:Key="home.quick.backup">إنشاء نسخة احتياطية</sys:String>
+    <sys:String x:Key="home.health">سلامة قاعدة البيانات</sys:String>
+    <sys:String x:Key="home.backupStatus">حالة النسخ الاحتياطي</sys:String>
+    <sys:String x:Key="home.emptyTitle">لا توجد سجلات بعد</sys:String>
+    <sys:String x:Key="home.emptyBody">ابدأ بإنشاء فئة وعائلة، ثم أضف الأسماء.</sys:String>
+    <sys:String x:Key="home.emptyAction">إنشاء فئة</sys:String>
+    <sys:String x:Key="home.emptyFamily">إضافة عائلة</sys:String>
+    <sys:String x:Key="home.auditHint">آخر العمليات المسجلة</sys:String>
+    <sys:String x:Key="audit.backup.create">إنشاء نسخة احتياطية</sys:String>
+
+    <sys:String x:Key="selection.step.scope">١. اختيار النطاق</sys:String>
+    <sys:String x:Key="selection.step.range">٢. نطاق التسلسل</sys:String>
+    <sys:String x:Key="selection.step.apply">٣. التطبيق</sys:String>
+    <sys:String x:Key="selection.rangeHint">يختار العائلات التي يقع تسلسلها داخل النطاق ضمن الفئة المحددة.</sys:String>
+
+    <sys:String x:Key="documents.reportType">نوع المستند</sys:String>
+    <sys:String x:Key="documents.previewHint">تُفتح المعاينة في نافذة مستقلة وتعرض المستند نفسه المستخدم للطباعة.</sys:String>
+    <sys:String x:Key="documents.warning.labels">تأكد من مطابقة مخزون الملصقات للورق الفعلي قبل الطباعة.</sys:String>
+    <sys:String x:Key="documents.warning.envelope">مقاس الظرف بانتظار تأكيد المالك؛ راجع إعداد الطابعة.</sys:String>
+
+    <sys:String x:Key="backup.health">سلامة النسخ الاحتياطي</sys:String>
+    <sys:String x:Key="backup.actions">إجراءات النسخ الاحتياطي</sys:String>
+
+    <sys:String x:Key="settings.appearance">المظهر</sys:String>
+    <sys:String x:Key="settings.theme">السمة</sys:String>
+    <sys:String x:Key="settings.theme.light">فاتح</sys:String>
+    <sys:String x:Key="settings.theme.dark">داكن</sys:String>
+    <sys:String x:Key="settings.theme.hint">تغيّر السمة الشاشة فقط، ولا تغيّر المستندات المطبوعة.</sys:String>
+    <sys:String x:Key="numbering.missing">الناقصة</sys:String>
+    <sys:String x:Key="numbering.duplicates">المكررة</sys:String>
+    <sys:String x:Key="numbering.trailing">نقص في النهاية</sys:String>
 </ResourceDictionary>

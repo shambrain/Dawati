@@ -26,13 +26,17 @@ public static class LocalizationService
         };
 
         var merged = application.Resources.MergedDictionaries;
-        if (merged.Count == 0)
+        var existing = merged.FirstOrDefault(d =>
+            d.Source is not null &&
+            d.Source.OriginalString.Contains("/Strings.", StringComparison.OrdinalIgnoreCase));
+
+        if (existing is null)
         {
-            merged.Add(dictionary);
+            merged.Insert(0, dictionary);
         }
         else
         {
-            merged[0] = dictionary;
+            merged[merged.IndexOf(existing)] = dictionary;
         }
 
         LanguageChanged?.Invoke();
