@@ -279,6 +279,7 @@
     <sys:String x:Key="documents.previewHint">تُفتح المعاينة في نافذة مستقلة وتعرض المستند نفسه المستخدم للطباعة.</sys:String>
     <sys:String x:Key="documents.warning.labels">تأكد من مطابقة مخزون الملصقات للورق الفعلي قبل الطباعة.</sys:String>
     <sys:String x:Key="documents.warning.envelope">مقاس الظرف بانتظار تأكيد المالك؛ راجع إعداد الطابعة.</sys:String>
+    <sys:String x:Key="documents.warning.overflow">بعض الأسماء تتجاوز عرض عمود الاسم الأصلي وستُقص عند الطباعة.</sys:String>
 
     <sys:String x:Key="backup.health">سلامة النسخ الاحتياطي</sys:String>
     <sys:String x:Key="backup.actions">إجراءات النسخ الاحتياطي</sys:String>

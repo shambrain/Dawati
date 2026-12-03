@@ -283,6 +283,7 @@
     <sys:String x:Key="documents.previewHint">Preview opens in a dedicated window and uses the same canonical document as printing.</sys:String>
     <sys:String x:Key="documents.warning.labels">Check that the selected label stock matches the physical sheet before printing.</sys:String>
     <sys:String x:Key="documents.warning.envelope">Envelope paper size is pending owner confirmation; verify the printer setting.</sys:String>
+    <sys:String x:Key="documents.warning.overflow">Some names exceed the recovered name column and will be clipped on the printed line.</sys:String>
 
     <sys:String x:Key="backup.health">Backup health</sys:String>
     <sys:String x:Key="backup.actions">Backup actions</sys:String>

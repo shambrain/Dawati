@@ -1436,7 +1436,7 @@ public partial class MainWindow : Window
         var path = Path.Combine(folder, DefaultDocumentName("pdf"));
 
         await _services.Documents.ExportPdfAsync(model, path);
-        DocumentStatusText.Text = $"{L("msg.exportedTo")}: {path}";
+        DocumentStatusText.Text = DocumentStatus(path, model);
 
         var preview = new PreviewWindow(path) { Owner = this };
         preview.Show();
@@ -1458,7 +1458,7 @@ public partial class MainWindow : Window
 
         var model = await BuildDocumentAsync();
         await _services.Documents.ExportPdfAsync(model, dialog.FileName);
-        DocumentStatusText.Text = $"{L("msg.exportedTo")}: {dialog.FileName}";
+        DocumentStatusText.Text = DocumentStatus(dialog.FileName, model);
         SetStatus(L("msg.exportDone"));
     });
 
@@ -1478,9 +1478,21 @@ public partial class MainWindow : Window
 
         var model = await BuildDocumentAsync();
         _services.Documents.ExportDocx(model, dialog.FileName);
-        DocumentStatusText.Text = $"{L("msg.exportedTo")}: {dialog.FileName}";
+        DocumentStatusText.Text = DocumentStatus(dialog.FileName, model);
         SetStatus(L("msg.exportDone"));
     });
+
+    private string DocumentStatus(string path, DocumentModel model)
+    {
+        var warnings = model.Sections
+            .SelectMany(s => s.Blocks)
+            .OfType<FixedPagesBlock>()
+            .Sum(b => b.WarningList.Count);
+        var exported = $"{L("msg.exportedTo")}: {path}";
+        return warnings == 0
+            ? exported
+            : $"{exported} — {L("documents.warning.overflow")} ({warnings})";
+    }
 
     private static string EnsureOutputFolder()
     {
