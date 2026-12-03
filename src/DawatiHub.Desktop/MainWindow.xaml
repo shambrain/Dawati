@@ -14,6 +14,19 @@
         <local:SerialConverter x:Key="Serial" />
         <local:BytesConverter x:Key="Bytes" />
         <local:TimestampConverter x:Key="Timestamp" />
+        <local:BidiDirectionConverter x:Key="Bidi" />
+        <local:BidiAlignmentConverter x:Key="BidiAlign" />
+
+        <!-- Content-aware direction: Arabic content is laid out right-to-left even in the English
+             interface, and Latin content stays left-to-right in the Arabic interface. Neutral
+             values (numbers, dates, blanks) inherit the container direction. -->
+        <Style x:Key="BidiText" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="FlowDirection"
+                    Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource Bidi}}" />
+            <Setter Property="TextAlignment"
+                    Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource BidiAlign}}" />
+        </Style>
 
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="#F8F9FB" />
@@ -34,6 +47,13 @@
             <Setter Property="Padding" Value="6,4" />
             <Setter Property="Margin" Value="4" />
             <Setter Property="MinWidth" Value="100" />
+        </Style>
+
+        <Style x:Key="BidiBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="FlowDirection"
+                    Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource Bidi}}" />
+            <Setter Property="TextAlignment"
+                    Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource BidiAlign}}" />
         </Style>
 
         <Style TargetType="ComboBox">
@@ -163,7 +183,7 @@
                                 <TextBlock Text="{DynamicResource categories.code}" Style="{StaticResource FieldLabel}" />
                                 <TextBox x:Name="CategoryCodeBox" Width="190" />
                                 <TextBlock Text="{DynamicResource categories.name}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="CategoryNameBox" Width="280" />
+                                <TextBox x:Name="CategoryNameBox" Style="{StaticResource BidiBox}" Width="280" />
                             </WrapPanel>
                             <WrapPanel>
                                 <Button Content="{DynamicResource common.add}" Click="AddCategory_Click" />
@@ -179,7 +199,7 @@
                     <DataGrid Grid.Row="1" x:Name="CategoriesGrid" SelectionChanged="CategoriesGrid_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn x:Name="ColCategoryCode" Binding="{Binding Code}" Width="200" />
-                            <DataGridTextColumn x:Name="ColCategoryName" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn x:Name="ColCategoryName" ElementStyle="{StaticResource BidiText}" Binding="{Binding Name}" Width="*" />
                             <DataGridCheckBoxColumn x:Name="ColCategoryArchived" Binding="{Binding IsArchived}" Width="130" />
                         </DataGrid.Columns>
                     </DataGrid>
@@ -202,7 +222,7 @@
                         <TextBlock Text="{DynamicResource families.filter}" Style="{StaticResource FieldLabel}" />
                         <ComboBox x:Name="FamilyCategoryFilter" DisplayMemberPath="Code" Width="190"
                                   SelectionChanged="FamilyCategoryFilter_SelectionChanged" />
-                        <TextBox x:Name="FamilySearchBox" Width="260" />
+                        <TextBox x:Name="FamilySearchBox" Style="{StaticResource BidiBox}" Width="260" />
                         <Button Content="{DynamicResource common.search}" Click="SearchFamilies_Click" />
                         <Button Content="{DynamicResource common.clear}" Click="ClearFamilySearch_Click" />
                     </WrapPanel>
@@ -214,15 +234,15 @@
                                 <TextBlock Text="{DynamicResource families.category}" Style="{StaticResource FieldLabel}" />
                                 <ComboBox x:Name="FamilyCategoryBox" DisplayMemberPath="Code" Width="180" />
                                 <TextBlock Text="{DynamicResource families.code}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="FamilyCodeBox" Width="220" />
+                                <TextBox x:Name="FamilyCodeBox" Style="{StaticResource BidiBox}" Width="220" />
                                 <TextBlock Text="{DynamicResource families.serial}" Style="{StaticResource FieldLabel}" />
                                 <TextBox x:Name="FamilySerialBox" Width="90" />
                             </WrapPanel>
                             <WrapPanel>
                                 <TextBlock Text="{DynamicResource families.introducedBy}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="FamilyIntroducedByBox" Width="200" />
+                                <TextBox x:Name="FamilyIntroducedByBox" Style="{StaticResource BidiBox}" Width="200" />
                                 <TextBlock Text="{DynamicResource families.recommendedBy}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="FamilyRecommendedByBox" Width="200" />
+                                <TextBox x:Name="FamilyRecommendedByBox" Style="{StaticResource BidiBox}" Width="200" />
                                 <TextBlock Text="{DynamicResource families.date}" Style="{StaticResource FieldLabel}" />
                                 <TextBox x:Name="FamilyDateBox" Width="130" ToolTip="yyyy-MM-dd" />
                             </WrapPanel>
@@ -239,10 +259,10 @@
                     <DataGrid Grid.Row="2" x:Name="FamiliesGrid" SelectionChanged="FamiliesGrid_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn x:Name="ColFamilySerial" Binding="{Binding Family.Serial, Converter={StaticResource Serial}}" Width="80" />
-                            <DataGridTextColumn x:Name="ColFamilyCode" Binding="{Binding Family.Code}" Width="220" />
+                            <DataGridTextColumn x:Name="ColFamilyCode" ElementStyle="{StaticResource BidiText}" Binding="{Binding Family.Code}" Width="220" />
                             <DataGridTextColumn x:Name="ColFamilyCategory" Binding="{Binding Category.Code}" Width="130" />
-                            <DataGridTextColumn x:Name="ColFamilyIntroducedBy" Binding="{Binding Family.IntroducedBy}" Width="170" />
-                            <DataGridTextColumn x:Name="ColFamilyRecommendedBy" Binding="{Binding Family.RecommendedBy}" Width="170" />
+                            <DataGridTextColumn x:Name="ColFamilyIntroducedBy" ElementStyle="{StaticResource BidiText}" Binding="{Binding Family.IntroducedBy}" Width="170" />
+                            <DataGridTextColumn x:Name="ColFamilyRecommendedBy" ElementStyle="{StaticResource BidiText}" Binding="{Binding Family.RecommendedBy}" Width="170" />
                             <DataGridTextColumn x:Name="ColFamilyDate" Binding="{Binding Family.IntroducedOn, Converter={StaticResource DateIso}}" Width="120" />
                             <DataGridTextColumn x:Name="ColFamilyNames" Binding="{Binding NameCount}" Width="90" />
                             <DataGridTextColumn x:Name="ColFamilySelected" Binding="{Binding SelectedCount}" Width="90" />
@@ -270,7 +290,7 @@
                                   SelectionChanged="NameCategoryFilter_SelectionChanged" />
                         <ComboBox x:Name="NameFamilyFilter" DisplayMemberPath="Family.Code" Width="240"
                                   SelectionChanged="NameFamilyFilter_SelectionChanged" />
-                        <TextBox x:Name="NameSearchBox" Width="250" />
+                        <TextBox x:Name="NameSearchBox" Style="{StaticResource BidiBox}" Width="250" />
                         <Button Content="{DynamicResource common.search}" Click="SearchNames_Click" />
                         <Button Content="{DynamicResource common.clear}" Click="ClearNameSearch_Click" />
                         <CheckBox x:Name="NameSelectedOnly" Content="{DynamicResource names.selectedOnly}"
@@ -282,25 +302,25 @@
                             <TextBlock Text="{DynamicResource names.form}" FontWeight="SemiBold" Margin="0,0,0,6" />
                             <WrapPanel>
                                 <TextBlock Text="{DynamicResource names.prefix}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePrefixBox" Width="130" />
+                                <TextBox x:Name="NamePrefixBox" Style="{StaticResource BidiBox}" Width="130" />
                                 <TextBlock Text="{DynamicResource names.part1}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePart1Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBox x:Name="NamePart1Box" Style="{StaticResource BidiBox}" Width="150" TextChanged="NamePart_Changed" />
                                 <TextBlock Text="{DynamicResource names.part2}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePart2Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBox x:Name="NamePart2Box" Style="{StaticResource BidiBox}" Width="150" TextChanged="NamePart_Changed" />
                                 <TextBlock Text="{DynamicResource names.part3}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePart3Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBox x:Name="NamePart3Box" Style="{StaticResource BidiBox}" Width="150" TextChanged="NamePart_Changed" />
                             </WrapPanel>
                             <WrapPanel>
                                 <TextBlock Text="{DynamicResource names.part4}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePart4Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBox x:Name="NamePart4Box" Style="{StaticResource BidiBox}" Width="150" TextChanged="NamePart_Changed" />
                                 <TextBlock Text="{DynamicResource names.part5}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NamePart5Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBox x:Name="NamePart5Box" Style="{StaticResource BidiBox}" Width="150" TextChanged="NamePart_Changed" />
                                 <TextBlock Text="{DynamicResource names.suffix}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NameSuffixBox" Width="130" />
+                                <TextBox x:Name="NameSuffixBox" Style="{StaticResource BidiBox}" Width="130" />
                             </WrapPanel>
                             <WrapPanel>
                                 <TextBlock Text="{DynamicResource names.fullName}" Style="{StaticResource FieldLabel}" />
-                                <TextBox x:Name="NameFullNameBox" Width="460" TextChanged="NameFullName_Changed" />
+                                <TextBox x:Name="NameFullNameBox" Style="{StaticResource BidiBox}" Width="460" TextChanged="NameFullName_Changed" />
                                 <Button Content="{DynamicResource names.recompute}" Click="RecomputeFullName_Click" />
                             </WrapPanel>
                             <WrapPanel>
@@ -317,9 +337,9 @@
 
                     <DataGrid Grid.Row="2" x:Name="NamesGrid" SelectionChanged="NamesGrid_SelectionChanged">
                         <DataGrid.Columns>
-                            <DataGridTextColumn x:Name="ColNameFull" Binding="{Binding FullName}" Width="*" />
-                            <DataGridTextColumn x:Name="ColNamePrefix" Binding="{Binding HonorificPrefix}" Width="130" />
-                            <DataGridTextColumn x:Name="ColNameSuffix" Binding="{Binding HonorificSuffix}" Width="130" />
+                            <DataGridTextColumn x:Name="ColNameFull" ElementStyle="{StaticResource BidiText}" Binding="{Binding FullName}" Width="*" />
+                            <DataGridTextColumn x:Name="ColNamePrefix" ElementStyle="{StaticResource BidiText}" Binding="{Binding HonorificPrefix}" Width="130" />
+                            <DataGridTextColumn x:Name="ColNameSuffix" ElementStyle="{StaticResource BidiText}" Binding="{Binding HonorificSuffix}" Width="130" />
                             <DataGridCheckBoxColumn x:Name="ColNameSelected" Binding="{Binding IsSelected}" Width="90" />
                             <DataGridCheckBoxColumn x:Name="ColNameArchived" Binding="{Binding IsArchived}" Width="90" />
                         </DataGrid.Columns>
@@ -366,9 +386,9 @@
 
                     <DataGrid Grid.Row="2" x:Name="SelectedGrid">
                         <DataGrid.Columns>
-                            <DataGridTextColumn x:Name="ColSelName" Binding="{Binding Name.FullName}" Width="*" />
-                            <DataGridTextColumn x:Name="ColSelFamily" Binding="{Binding Family.Code}" Width="220" />
-                            <DataGridTextColumn x:Name="ColSelCategory" Binding="{Binding Category.Code}" Width="150" />
+                            <DataGridTextColumn x:Name="ColSelName" ElementStyle="{StaticResource BidiText}" Binding="{Binding Name.FullName}" Width="*" />
+                            <DataGridTextColumn x:Name="ColSelFamily" ElementStyle="{StaticResource BidiText}" Binding="{Binding Family.Code}" Width="220" />
+                            <DataGridTextColumn x:Name="ColSelCategory" ElementStyle="{StaticResource BidiText}" Binding="{Binding Category.Code}" Width="150" />
                             <DataGridTextColumn x:Name="ColSelSerial" Binding="{Binding Family.Serial, Converter={StaticResource Serial}}" Width="90" />
                         </DataGrid.Columns>
                     </DataGrid>
@@ -403,7 +423,7 @@
 
                     <DataGrid Grid.Row="2" x:Name="SerialChangesGrid">
                         <DataGrid.Columns>
-                            <DataGridTextColumn x:Name="ColChangeFamily" Binding="{Binding FamilyCode}" Width="*" />
+                            <DataGridTextColumn x:Name="ColChangeFamily" ElementStyle="{StaticResource BidiText}" Binding="{Binding FamilyCode}" Width="*" />
                             <DataGridTextColumn x:Name="ColChangeOld" Binding="{Binding OldSerial, Converter={StaticResource Serial}}" Width="140" />
                             <DataGridTextColumn x:Name="ColChangeNew" Binding="{Binding NewSerial, Converter={StaticResource Serial}}" Width="140" />
                             <DataGridCheckBoxColumn x:Name="ColChangeChanged" Binding="{Binding Changed}" Width="110" />

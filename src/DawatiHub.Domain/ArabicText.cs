@@ -72,4 +72,61 @@ public static class ArabicText
         => Math.Abs(value - Math.Round(value)) < 0.0000001
             ? ((long)Math.Round(value)).ToString(CultureInfo.InvariantCulture)
             : value.ToString("0.####", CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// First-strong-character direction, per Unicode Bidirectional Algorithm rules P2/P3.
+    /// Used only to choose the presentation direction of a field or cell; the stored string is
+    /// never reordered. Digits and punctuation are neutral, so a serial or a date keeps the
+    /// direction of its container instead of flipping it.
+    /// </summary>
+    public static TextDirection DetectDirection(string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return TextDirection.Neutral;
+        }
+
+        foreach (var ch in value)
+        {
+            // Only letters carry direction (UAX#9 classes L, R, AL). Digits, punctuation,
+            // marks and spaces are weak/neutral, so "١٢٣", "2025-03-27" and "(122)" never
+            // flip the direction of the field they appear in.
+            if (!IsStrongLetter(ch))
+            {
+                continue;
+            }
+
+            return IsRightToLeft(ch) ? TextDirection.RightToLeft : TextDirection.LeftToRight;
+        }
+
+        return TextDirection.Neutral;
+    }
+
+    private static bool IsStrongLetter(char ch) =>
+        CharUnicodeInfo.GetUnicodeCategory(ch) is
+            UnicodeCategory.UppercaseLetter or
+            UnicodeCategory.LowercaseLetter or
+            UnicodeCategory.TitlecaseLetter or
+            UnicodeCategory.ModifierLetter or
+            UnicodeCategory.OtherLetter;
+
+    private static bool IsRightToLeft(char ch) => ch switch
+    {
+        >= '\u0590' and <= '\u05FF' => true, // Hebrew
+        >= '\u0600' and <= '\u06FF' => true, // Arabic (letters only reach here)
+        >= '\u0700' and <= '\u074F' => true, // Syriac
+        >= '\u0750' and <= '\u077F' => true, // Arabic Supplement
+        >= '\u0780' and <= '\u07BF' => true, // Thaana
+        >= '\u08A0' and <= '\u08FF' => true, // Arabic Extended-A
+        >= '\uFB50' and <= '\uFDFF' => true, // Arabic Presentation Forms-A
+        >= '\uFE70' and <= '\uFEFF' => true, // Arabic Presentation Forms-B
+        _ => false
+    };
+}
+
+public enum TextDirection
+{
+    Neutral,
+    LeftToRight,
+    RightToLeft
 }

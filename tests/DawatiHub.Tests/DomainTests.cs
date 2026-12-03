@@ -167,4 +167,35 @@ public sealed class DomainTests
         Code = id,
         Serial = serial
     };
+
+    [Theory]
+    [InlineData("السيد/ أحمد محمد", TextDirection.RightToLeft)]
+    [InlineData("عائلة الراشد", TextDirection.RightToLeft)]
+    [InlineData("Ankit Mukesh Kumar", TextDirection.LeftToRight)]
+    [InlineData("Mr.Pradeep", TextDirection.LeftToRight)]
+    [InlineData("122", TextDirection.Neutral)]
+    [InlineData("2025-03-27", TextDirection.Neutral)]
+    [InlineData("", TextDirection.Neutral)]
+    [InlineData(null, TextDirection.Neutral)]
+    [InlineData("   ", TextDirection.Neutral)]
+    [InlineData("(١٢٣)", TextDirection.Neutral)]
+    [InlineData("123 أحمد", TextDirection.RightToLeft)]
+    [InlineData("Ahmad أحمد", TextDirection.LeftToRight)]
+    [InlineData("«أحمد»", TextDirection.RightToLeft)]
+    [InlineData("\u0640\u0640", TextDirection.RightToLeft)]
+    public void DetectDirection_uses_the_first_strong_character_only(string? value, TextDirection expected)
+    {
+        Assert.Equal(expected, ArabicText.DetectDirection(value));
+    }
+
+    [Fact]
+    public void DetectDirection_never_alters_the_text_it_inspects()
+    {
+        const string mixed = "السيد/ Ahmad محمد 123";
+        var before = mixed.ToCharArray();
+
+        _ = ArabicText.DetectDirection(mixed);
+
+        Assert.Equal(before, mixed.ToCharArray());
+    }
 }
