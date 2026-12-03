@@ -12,6 +12,11 @@ installed tool or the registry, not recalled. Anything not verified is marked **
 | Physical panel | 1920 × 1200 at 125 % scaling | display settings; matches the 1536 × 960 DIPs above |
 | Account | standard user, no administrator elevation | observed during installs |
 
+**Supported target vs this host.** The agreed development target is **Windows 11**. This machine
+is Windows 10 22H2 (build 19045). Visual Studio 2026 and .NET 10 run here, but the Windows 10 host
+plus VS 2026 combination is **outside the declared Windows 11 target** and is recorded rather than
+presented as the supported configuration. No Windows 11 run has been performed.
+
 The UI is designed for a minimum window of 1120 × 720 DIPs (see `MainWindow.xaml`
 `MinWidth`/`MinHeight`) and was screenshotted at the 1536 × 960 DIP working area.
 
@@ -50,20 +55,33 @@ $env:PATH = "$env:LOCALAPPDATA\Microsoft\dotnet;$env:PATH"
 
 `DawatiHub.sln` is a normal Visual Studio solution and opens with `devenv.exe DawatiHub.sln`.
 
-### Blend: what is and is not proven
+### Blend: measured result
 
-Blend is installed. **Opening the `net10.0-windows` WPF project in Blend and editing a XAML
-file has not been executed as an automated check**, so this report does not claim that the
-Blend designer loads a .NET 10 WPF project. To verify it in one step:
+Blend 18.12.12412.261 opens `DawatiHub.sln`, but Solution Explorer reports **all seven projects
+as `(unloaded)`**. Opening `MainWindow.xaml` directly shows the XAML **source editor only** — no
+design surface, and no `DawatiHub*.dll` loaded into the Blend process. A first-run sign-in dialog
+and a "normalize line endings" prompt were both declined; the XAML hash was unchanged.
 
-1. Launch `C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Blend.exe`.
-2. Open `DawatiHub.sln`, then `src\DawatiHub.Desktop\MainWindow.xaml`.
-3. Confirm the design surface renders and that a trivial edit (for example a margin) can be
-   saved and rebuilt.
+This is a Blend/VS 2026 project-loading limitation, not an application defect. `dotnet build`
+and `dotnet run` work normally, and the UI was driven end-to-end through UI Automation. Full
+record: `docs/BLEND-WPF-VERIFICATION.md`. Evidence screenshot (outside Git):
+`D:\DawatiForensics\working\ui-evidence\blend-2026-unloaded-projects.png`.
 
-If Blend refuses the .NET 10 project, XAML remains fully editable in Visual Studio's own
-designer and as text; no framework change is implied or proposed. The shell decision is
-recorded in `docs/adr/0001-wpf-desktop-shell.md`.
+The shell decision is recorded in `docs/adr/0001-wpf-desktop-shell.md`; Blend does not drive it.
+
+## 3a. Microsoft Office (measured 2026-12-03)
+
+| Item | Value |
+|---|---|
+| Word | Microsoft Word 2021, `16.0.15601.20142`, `C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE` |
+| COM automation | `New-Object -ComObject Word.Application` succeeds; `Visible=$false`, `DisplayAlerts=0` |
+| PDF import | Word opens a PDF and reflows it (13-page PDF → 21-page document) |
+| PDF export | `ExportAsFixedFormat(…, 17)` produced a 30-page A4 landscape PDF from the index DOCX |
+| Text layer from Word | 53/53 Arabic mappings to base letters, **0 presentation forms** |
+
+Word is therefore available for the DOCX round-trip and as a measured alternative PDF backend.
+It is **not** adopted as the product's PDF path: that would require desktop Word on every machine
+and is an owner decision. See `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`.
 
 ## 4. PDF rendering path
 
@@ -72,10 +90,15 @@ recorded in `docs/adr/0001-wpf-desktop-shell.md`.
 | Microsoft Edge | **158.0.4370.45** at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` |
 | WebView2 | used by `PreviewWindow` for on-screen preview; runtime resolved at run time |
 | PDF writer | headless Edge `--print-to-pdf` (see `docs/PDF-ENGINE-DECISION.md`) |
+| PDF structure reader | `tools/PdfDiagnostics` (own code, no dependencies) |
+| Independent extractor | `tools/PdfExtract` (PdfPig 0.1.16); NuGet reachable during restore |
+| PDF import / alternative writer | Microsoft Word 2021 (see §3a) |
 
-No PDF rasteriser (`pdftoppm`, Ghostscript, ImageMagick, MuPDF) is installed, so automated
-pixel comparison of a PDF page is not available on this machine. Page geometry is measured
-from the PDF `/MediaBox` instead (see `docs/PRINT-PARITY-REPORT.md`).
+No PDF rasteriser (`pdftoppm`, Ghostscript, ImageMagick, MuPDF) and no LibreOffice, Python,
+`pdftotext`, `mutool`, `qpdf` or Java is installed. Automated **pixel** comparison is therefore
+not available; page geometry is measured from the PDF `/MediaBox` and text from the `/ToUnicode`
+CMap and two independent extractors. Measurements are in
+`docs/PDF-TEXT-LAYER-DIAGNOSIS.md` and `docs/PRINT-PARITY-REPORT.md`.
 
 ## 5. Build and test commands actually run
 
@@ -85,7 +108,7 @@ dotnet build DawatiHub.sln -v q
 dotnet test  DawatiHub.sln --logger "console;verbosity=minimal"
 ```
 
-Last measured result: **build 0 warnings / 0 errors**, **71 tests passed, 0 failed,
+Last measured result: **build 0 warnings / 0 errors**, **93 test cases passed, 0 failed,
 0 skipped** (see `docs/TEST-EVIDENCE.md`).
 
 The desktop executable produced by the build is
@@ -104,13 +127,27 @@ Get-Process DawatiHub -ErrorAction SilentlyContinue | Stop-Process -Force
 | Repository state at this report | branch `main`, working tree committed per change |
 | SQL Anywhere ODBC driver | 32-bit; run forensic queries under `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` |
 
+Non-shipping evidence tools (not in `DawatiHub.sln`; see `tools/README.md`):
+
+| Tool | Purpose |
+|---|---|
+| `tools/PblInventory` | read-only PowerBuilder 6 library reader (297 objects) |
+| `tools/DwSpec` | parse `.srd` DataWindow print specification |
+| `tools/ObjectDisposition` | join inventory + rules; fail on an unaccounted object |
+| `tools/PdfDiagnostics` | structural `/ToUnicode` and font inspection |
+| `tools/PdfExtract` | independent PdfPig text extraction |
+| `tools/ui-automation-probe.ps1` | drive the WPF text fields through UI Automation |
+| `tools/word-roundtrip.ps1` | PDF import and DOCX → PDF through Word COM |
+
 The legacy database is **never** opened by the build or the test suite. Tests use synthetic
 SQLite fixtures; the real data lives only in the sealed forensic workspace
 (`D:\DawatiForensics\`), outside Git.
 
 ## 7. What this report does not establish
 
-- Blend designer support for .NET 10 WPF — **NOT TESTED** (steps above).
+- A Windows 11 run — the host is Windows 10 22H2; Windows 11 remains the declared target.
 - macOS/Linux build or run — **NOT SUPPORTED** by the WPF shell, **NOT TESTED**.
 - Packaging, installer, code signing — **NOT IMPLEMENTED**.
 - Physical printer calibration — **BLOCKED** on hardware and owner participation.
+- Blend visual editing — **FAIL** (projects unloaded), see `docs/BLEND-WPF-VERIFICATION.md`.
+- Arabic IME composition and screen-reader narration — **NOT TESTED**.

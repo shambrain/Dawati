@@ -183,6 +183,19 @@ public sealed class DomainTests
     [InlineData("Ahmad أحمد", TextDirection.LeftToRight)]
     [InlineData("«أحمد»", TextDirection.RightToLeft)]
     [InlineData("\u0640\u0640", TextDirection.RightToLeft)]
+    // Extended cases: Arabic-Indic digits, mixed runs, presentation forms, combining marks,
+    // leading whitespace, Hebrew and emoji. The first strong letter still decides.
+    [InlineData("١٢٣ أحمد", TextDirection.RightToLeft)]
+    [InlineData("أحمد Ahmad", TextDirection.RightToLeft)]
+    [InlineData("Ahmad ١٢٣", TextDirection.LeftToRight)]
+    [InlineData("\uFEA4", TextDirection.RightToLeft)]
+    [InlineData("\u064E", TextDirection.Neutral)]
+    [InlineData("\t\n  أحمد", TextDirection.RightToLeft)]
+    [InlineData("שלום", TextDirection.RightToLeft)]
+    [InlineData("123-456", TextDirection.Neutral)]
+    [InlineData("م", TextDirection.RightToLeft)]
+    [InlineData("A", TextDirection.LeftToRight)]
+    [InlineData("😀 أحمد", TextDirection.RightToLeft)]
     public void DetectDirection_uses_the_first_strong_character_only(string? value, TextDirection expected)
     {
         Assert.Equal(expected, ArabicText.DetectDirection(value));

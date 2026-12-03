@@ -6,9 +6,11 @@ language; stored strings stay in logical Unicode order; digits, dates and identi
 flip a field.
 
 **Verdict.** The window-level direction switch is correct and the per-field content-aware
-direction is implemented and unit-tested. Mixed Arabic/English names render in logical order
-and align to their own script. Arabic input-method, caret and screen-reader behaviour are
-**not automated** and remain partial.
+direction is implemented and unit-tested (25 direction cases). Mixed Arabic/English names render
+in logical order and align to their own script. Clipboard paste, backspace, select-all,
+replacement typing, mixed-script paste and caret position are now automated through UI
+Automation and pass. Arabic IME composition and screen-reader narration are **not automated**
+and remain manual.
 
 ---
 
@@ -54,7 +56,8 @@ into the data. The stored value is the logical Unicode string.
 
 ## 2. Automated evidence
 
-`DomainTests.DetectDirection_uses_the_first_strong_character_only` — 15 cases:
+`DomainTests.DetectDirection_uses_the_first_strong_character_only` — 25 cases (the original 14
+plus 11 extended cases):
 
 | Input | Expected | Why |
 |---|---|---|
@@ -70,6 +73,17 @@ into the data. The stored value is the logical Unicode string.
 | `Ahmad أحمد` | LTR | first strong letter is Latin |
 | `«أحمد»` | RTL | punctuation skipped, Arabic letter wins |
 | `ـــ` (tatweel) | RTL | tatweel is an Arabic mark |
+| `١٢٣ أحمد` | RTL | Arabic-Indic digits skipped, Arabic letter wins |
+| `أحمد Ahmad` | RTL | Arabic first, even when Latin follows |
+| `Ahmad ١٢٣` | LTR | Latin first, digits do not flip it |
+| `\uFEA4` (presentation form) | RTL | a stray presentation form is still Arabic |
+| `\u064E` (fatha alone) | Neutral | a combining mark is not a strong letter |
+| `"\t\n  أحمد"` | RTL | leading whitespace skipped |
+| `שלום` | RTL | Hebrew is RTL |
+| `123-456` | Neutral | digits and punctuation |
+| `م` | RTL | a single Arabic letter is enough |
+| `A` | LTR | a single Latin letter is enough |
+| `😀 أحمد` | RTL | emoji is neutral, Arabic letter decides |
 
 `DomainTests.DetectDirection_never_alters_the_text_it_inspects` asserts the inspected string is
 byte-for-byte unchanged.
@@ -79,7 +93,44 @@ Document-level direction is asserted by
 override characters, exact Arabic string present) and
 `DocumentTests.Docx_renderer_writes_RTL_paragraph_and_run_properties_and_physical_page_size`.
 
-## 3. Visual evidence (manual)
+## 3. UI Automation evidence (automated, 2026-12-03)
+
+`tools/ui-automation-probe.ps1` drives the running WPF application through Windows UI Automation
+and the keyboard, against a **copy** of the evidence database. It records only lengths, offsets
+and booleans — never the names typed.
+
+Command:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\ui-automation-probe.ps1 `
+  -ResultPath D:\DawatiForensics\working\ui-evidence\ui-automation-probe.json `
+  -ScreenshotPath D:\DawatiForensics\working\ui-evidence\ui-names-arabic-probe.png
+```
+
+Result: **8 / 8 steps PASS**, `"pass": true` in the JSON.
+
+| Step | Measured | Verdict |
+|---|---|---|
+| Select the Names tab | tab activated through `SelectionItemPattern` | PASS |
+| Clear `NamePart1Box` | length 0 | PASS |
+| Paste Arabic via the clipboard | exact match, length 9, **caret offset 9** | PASS |
+| Backspace | length 8, exact prefix, **caret offset 8** | PASS |
+| `Ctrl+A` | selected length 8, equals the field value | PASS |
+| Type Latin over the selection | exact `Ahmad`, **caret offset 5** | PASS |
+| Paste mixed `Ahmad …` + Arabic | exact match, length 15 | PASS |
+| Paste the same mixed text into the bidi search box | exact match | PASS |
+
+This replaces the earlier "caret/selection not automated" gap for **clipboard paste, backspace,
+select-all, replacement typing, mixed-script paste and caret position**. The caret offset is read
+from the WPF TextPattern selection range, not from a screenshot.
+
+Not automated, and therefore still manual/unverified:
+
+- real Arabic **IME composition** (the probe pastes; it does not compose with an Arabic keyboard);
+- `Home`/`End`/arrow-key behaviour at a script boundary;
+- Narrator/NVDA announcement order.
+
+## 3a. Visual evidence (manual)
 
 Screenshots captured from the running application with the real (sealed) evidence database:
 
@@ -98,11 +149,11 @@ mirrored incorrectly.
 
 | Gap | Consequence | Closes with |
 |---|---|---|
-| No automated IME/composition test | Arabic keyboard input and composition are untested on this machine | UI-automation or a recorded manual pass with an Arabic IME |
-| `TextBox.FlowDirection` changes while typing | Caret position at the boundary between scripts is not asserted; a rapid edit could move the caret | A focused caret/selection test, or switch to a fixed-direction editor per field if it proves unstable |
+| No automated IME/composition test | Arabic keyboard input and composition are untested on this machine; clipboard paste is verified, composition is not | A recorded manual pass with an Arabic IME, or a UIA composition test |
+| Caret at a script boundary while typing | Paste/backspace/select/replacement caret offsets are now asserted, but rapid editing at the Arabic/Latin boundary is not | A focused boundary test with arrow keys, or switch to a fixed-direction editor per field if instability is observed |
 | Screen-reader narrative not recorded | Narrator/NVDA reading order in RTL is unverified | A recorded Narrator pass in both languages |
-| No keyboard-only walkthrough test | Tab order exists but is not asserted end-to-end | UI-automation test per tab |
-| PDF text layer uses presentation forms | Copy/search of Arabic in PDF is not faithful (visual output is correct) | See `docs/PDF-ENGINE-DECISION.md`; use DOCX/HTML for text-faithful output |
+| No full keyboard-only walkthrough | Tab selection works via UI Automation, but every tab has not been traversed by keyboard alone | One UIA walkthrough per tab |
+| PDF text layer uses presentation forms | Copy/search of Arabic in the Edge PDF is not faithful; 0/25 stored names were findable in either order. Visual output is correct. A Word DOCX → PDF path was measured to have base letters | See `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`; owner decision on a second backend |
 | Arabic-Indic vs Latin digits | Both are treated as neutral and inherit the container; no preference is stored | Owner decision if a digit style is required in print |
 | Mixed-script run splitting | Relies on the platform bidi algorithm per field; no per-run isolation for an identifier embedded in a name | Add explicit isolates (`U+2066..U+2069`) only if a concrete misordering is observed |
 

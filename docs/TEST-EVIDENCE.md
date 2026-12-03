@@ -35,14 +35,29 @@ The handover bundle was regenerated at the same commit and verified with `git bu
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 73, Skipped: 0, Total: 73
+Passed!  - Failed: 0, Passed: 93, Skipped: 0, Total: 93
 ```
 
-73 test cases, all passing, no skips, ~3 s. They run against synthetic fixtures and temporary
+93 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
-Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction cases),
-`StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21.
+Test methods by class: `DomainTests` 15 (two theories; 29 inline cases, 25 of them direction
+cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 9.
+That is 66 methods and 93 cases once the inline theory data is counted.
+
+`LegacyInventoryTests` embeds `docs/PB-OBJECT-INVENTORY.csv`, `docs/PB-OBJECT-DISPOSITION.csv`
+and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
+
+- all 297 inventory rows have exactly one disposition; 103 root / 91 backup / 103 newmariiage;
+  51 stems;
+- only the two dead-code windows and their DataWindows are `BLOCKED-OWNER`, and the OPEN set is
+  exactly the eight live label variants;
+- every print DataWindow declares A4 (paper 9) except the absolute 5267 stock;
+- the envelope is the sole portrait report;
+- recovered margins equal `PageSetup.Legacy*` in millimetres;
+- the main list still groups by family with `newpage=yes` and keeps its band heights;
+- the 5267 block is 5.5 × 1.0 in and the label retrieve keeps the five-space honourific line;
+- Arabic objects keep charset 178 / `Arial (Arabic)`.
 
 ### What the suite proves
 
@@ -59,8 +74,9 @@ Test methods by class: `DomainTests` 15 (several are theories, e.g. 15 direction
   and non-positive/non-integral values without looping.
 - Renumber plan is deterministic `1..N` in current serial order.
 - `FormatSerial` has no trailing `.0`.
-- `DetectDirection` implements UAX#9 P2/P3 over 15 cases (Arabic, Latin, mixed, digits-only,
-  date, parenthesised Arabic-Indic digits, tatweel, empty) and never mutates the input.
+- `DetectDirection` implements UAX#9 P2/P3 over 25 cases (Arabic, Latin, mixed, digits-only,
+  Arabic-Indic digits, date, tatweel, presentation form, combining mark, leading whitespace,
+  Hebrew, emoji, empty) and never mutates the input.
 
 **Store (`StoreTests`, 15)**
 - Category/family/name round trip with exact Arabic strings (including trailing spaces).
@@ -156,7 +172,8 @@ real names.
 
 Screenshots in `D:\DawatiForensics\working\ui-evidence\`:
 `main-ar-home.png`, `main-en-settings.png`, `names-ar.png`, `documents-ar.png`,
-`pdf-main-list.png`, `pdf-labels.png`, `names-en-bidi2.png`, `names-ar-bidi2.png`.
+`pdf-main-list.png`, `pdf-labels.png`, `names-en-bidi2.png`, `names-ar-bidi2.png`,
+`ui-names-arabic-probe.png`, `blend-2026-unloaded-projects.png`.
 
 Verified from them and from UI Automation:
 - Arabic mode is a true RTL layout: title right-aligned, tabs ordered right-to-left, Arabic
@@ -168,12 +185,44 @@ Verified from them and from UI Automation:
 - The Documents tab offers preview, PDF export and editable Word export with an Arabic report
   picker and a category filter.
 
+### UI Automation probe (2026-12-03)
+
+`tools/ui-automation-probe.ps1` against a copy of the evidence database: **8/8 steps PASS**,
+`"pass": true` in `ui-automation-probe.json`.
+
+| Step | Measured |
+|---|---|
+| Select Names tab | activated via `SelectionItemPattern` |
+| Clear `NamePart1Box` | length 0 |
+| Paste Arabic | exact text, length 9, caret offset 9 |
+| Backspace | length 8, exact prefix, caret offset 8 |
+| `Ctrl+A` | selected length 8, equals the value |
+| Type Latin over selection | exact `Ahmad`, caret offset 5 |
+| Paste mixed Arabic/Latin | exact text, length 15 |
+| Paste into the bidi search box | exact text |
+
+Not covered: Arabic IME composition, arrow/Home/End at a script boundary, Narrator/NVDA.
+
+### PDF text layer — three readers (2026-12-03)
+
+| File | Reader | Base Arabic | Presentation forms | Stored name findable |
+|---|---|---:|---:|---|
+| Edge main list | `PdfDiagnostics` (CMap) | 29 / 120 | 69 / 120 | — |
+| Edge labels | PdfPig | 530 | 1741 | **0 / 25** (either order) |
+| Edge labels → Word import | Word `.docx` XML | 2140 | 11 | — |
+| Word `DOCX → PDF` | `PdfDiagnostics` | 53 / 53 | **0** | 19 / 19 in visual order |
+| Word `DOCX → PDF` | PdfPig | 9854 | **0** | — |
+
+Full method, commands and limitations: `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`.
+Word round-trip: `docs/BLEND-WPF-VERIFICATION.md` (Blend) and `tools/word-roundtrip.ps1`.
+
 ## Explicitly NOT tested
 
-- Microsoft Word visual round-trip of the DOCX (Word is not installed).
+- Owner visual review of the DOCX in Word (Word opens and exports it; the owner has not looked).
 - Printer output on physical label stock, envelope stock or A4 paper; no calibration sheet.
-- Keyboard-only walkthrough of every tab and a screen-reader narrative.
-- macOS/Linux (the desktop shell is Windows-only by ADR 0001).
+- A full keyboard-only walkthrough of every tab; Arabic IME composition; a Narrator/NVDA pass.
+- Copy/search inside an interactive PDF viewer (only three programmatic readers were used).
+- macOS/Linux (the desktop shell is Windows-only by ADR 0001) and Windows 11 (host is Windows 10).
 - Installer, code signing, upgrade and rollback packaging.
 - Concurrent multi-user access.
 - Font embedding/licensing audit for the PDF.
