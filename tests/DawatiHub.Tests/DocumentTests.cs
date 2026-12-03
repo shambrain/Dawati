@@ -739,6 +739,19 @@ public sealed class DocumentTests
         Assert.Equal("صفحة 1", footer.Text);
         Assert.Equal("Arial (Arabic)", footer.FontFamily);
         Assert.Equal(10, footer.FontSizePt);
+
+        // The two recovered header.1 rules: x=0..2679 at y=0 and y=376, pen width 5.
+        Assert.Equal(2, page.RuleList.Count);
+        var topRule = page.RuleList[0];
+        Assert.Equal(5.08, topRule.LeftMm, 3);
+        Assert.Equal(25.050, topRule.TopMm, 3);
+        Assert.Equal(289.13, topRule.WidthMm, 3);
+        Assert.Equal(0.540, topRule.ThicknessMm, 3);
+        Assert.Equal("#000000", topRule.Color);
+
+        var bottomRule = page.RuleList[1];
+        Assert.Equal(25.050, topRule.TopMm, 3);
+        Assert.Equal(65.630, bottomRule.TopMm, 3);
     }
 
     [Fact]
@@ -760,6 +773,8 @@ public sealed class DocumentTests
         Assert.Equal(3, thirty.Pages.Count);
         Assert.Equal(new[] { 9, 12, 9 }, thirty.Pages.Select(p => DetailNames(p).Count));
         Assert.Equal(30, thirty.RecordCount);
+        Assert.Equal(2, thirty.Pages[0].RuleList.Count);
+        Assert.All(thirty.Pages.Skip(1), p => Assert.Empty(p.RuleList));
     }
 
     [Fact]
@@ -970,6 +985,13 @@ public sealed class DocumentTests
                 Assert.True(item.TopMm + item.HeightMm <= 210.01,
                     $"{item.LegacyObject} exceeds the bottom edge");
             });
+
+            Assert.All(page.RuleList, rule =>
+            {
+                Assert.True(rule.LeftMm >= 0 && rule.TopMm >= 0);
+                Assert.True(rule.LeftMm + rule.WidthMm <= 297.01);
+                Assert.True(rule.TopMm + rule.ThicknessMm <= 210.01);
+            });
         });
 
         var footerTop = block.Pages[0].Items.Single(i => i.Role == FixedTextRole.PageFooter).TopMm;
@@ -1011,6 +1033,8 @@ public sealed class DocumentTests
         Assert.Contains("dir=\"auto\"", html);
         Assert.Contains("السيد/ اسم 00001     المحترم", html);
         Assert.Contains("class=\"page fixed-page\" style=\"width:297mm;height:210mm;\"", html);
+        Assert.Equal(2, html.Split("class=\"fixed-rule\"").Length - 1);
+        Assert.Contains("left:5.08mm;top:25.05mm;width:289.13mm;height:0.54mm;background:#000000;", html);
         Assert.DoesNotContain("Segoe UI", html[html.IndexOf("class=\"page fixed-page\"", StringComparison.Ordinal)..]);
     }
 
@@ -1039,6 +1063,15 @@ public sealed class DocumentTests
             Assert.Contains(texts, t => t.Text == "السيد/ اسم 00001     المحترم");
             Assert.Contains("اسم 00022", string.Concat(texts.Select(t => t.Text)));
             Assert.Equal(2, body.Descendants<PageBreakBefore>().Count());
+
+            var borders = body.Descendants<ParagraphBorders>().ToList();
+            Assert.Equal(2, borders.Count);
+            Assert.All(borders, b =>
+            {
+                var bottom = b.Elements<BottomBorder>().Single();
+                Assert.Equal(BorderValues.Single, bottom.Val!.Value);
+                Assert.Equal((uint)12, bottom.Size!.Value);
+            });
 
             var pageSize = body.Descendants<PageSize>().Single();
             Assert.Equal(16838u, pageSize.Width!.Value);

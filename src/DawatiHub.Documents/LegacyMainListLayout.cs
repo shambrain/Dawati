@@ -93,11 +93,12 @@ public static class LegacyMainListLayout
                 var capacity = firstPage ? FirstPageCapacity : ContinuationPageCapacity;
                 var take = Math.Min(capacity, family.Names.Count - start);
                 var items = new List<FixedText>();
+                var rules = new List<FixedRule>();
 
                 AddPageHeader(items, printedOn);
                 if (firstPage)
                 {
-                    AddGroupHeader(items, family);
+                    AddGroupHeader(items, rules, family);
                 }
 
                 for (var row = 0; row < take; row++)
@@ -114,9 +115,9 @@ public static class LegacyMainListLayout
                 }
 
                 AddFooter(items, pageNumber);
-                VerifyPage(items, family, pageNumber);
+                VerifyPage(items, rules, family, pageNumber);
 
-                pages.Add(new FixedPage(items));
+                pages.Add(new FixedPage(items, rules));
                 recordCount += take;
                 start += take;
                 firstPage = false;
@@ -169,9 +170,20 @@ public static class LegacyMainListLayout
             FixedTextRole.PageHeader, legacyObject: "text(header) print-date label"));
     }
 
-    private static void AddGroupHeader(List<FixedText> items, LegacyMainListFamily family)
+    private static void AddGroupHeader(List<FixedText> items, List<FixedRule> rules, LegacyMainListFamily family)
     {
         var groupTop = Mm(HeaderBandUnits);
+
+        // The recovered group header has two black rules from x=0 to x=2679 at y=0 and y=376,
+        // pen width 5 units. They are drawn centred on the recovered coordinate.
+        var ruleThickness = Mm(5);
+        var ruleTop = Page.MarginTopMm + Mm(HeaderBandUnits) - ruleThickness / 2;
+        rules.Add(new FixedRule(Page.MarginLeftMm, ruleTop, Mm(DesignWidthUnits), ruleThickness));
+        rules.Add(new FixedRule(
+            Page.MarginLeftMm,
+            Page.MarginTopMm + Mm(HeaderBandUnits + 376) - ruleThickness / 2,
+            Mm(DesignWidthUnits),
+            ruleThickness));
 
         // Row 1: family value + label, category value + label, serial value + label.
         items.Add(Text(73, 12, 736, 120, family.FamilyCode, SimplifiedArabic, 14, true,
@@ -287,10 +299,27 @@ public static class LegacyMainListLayout
             role,
             legacyObject);
 
-    private static void VerifyPage(List<FixedText> items, LegacyMainListFamily family, int pageNumber)
+    private static void VerifyPage(
+        List<FixedText> items,
+        List<FixedRule> rules,
+        LegacyMainListFamily family,
+        int pageNumber)
     {
         const double epsilon = 0.001;
         var footerTop = Page.HeightMm - Page.MarginBottomMm - Mm(FooterBandUnits);
+
+        foreach (var rule in rules)
+        {
+            if (rule.LeftMm < -epsilon ||
+                rule.TopMm < -epsilon ||
+                rule.LeftMm + rule.WidthMm > Page.WidthMm + epsilon ||
+                rule.TopMm + rule.ThicknessMm > Page.HeightMm + epsilon)
+            {
+                throw new InvalidOperationException(
+                    $"main-list page {pageNumber} ({family.CategoryCode}/{family.FamilyCode}) " +
+                    $"places a recovered rule outside the A4 sheet");
+            }
+        }
 
         foreach (var item in items)
         {

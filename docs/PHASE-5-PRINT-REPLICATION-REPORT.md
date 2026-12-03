@@ -74,9 +74,9 @@ both languages.
 The main list is no longer a generic heading/paragraph/table document. `LegacyMainListLayout`
 reproduces the recovered `dwr_mainlist` as a fixed A4 landscape page:
 
-- all 21 printed objects (22 recovered; the empty `st_coname` is correctly not printed) are placed
-  at their own millimetre coordinates, with the recovered font, point size, weight, charset and
-  alignment;
+- all 18 printed text/compute objects plus the two header.1 rules (22 recovered; the empty
+  `st_coname` and the hidden `name_full_name` are correctly not printed) are placed at their own
+  millimetre coordinates, with the recovered font, point size, weight, charset and alignment;
 - the page header, group header, 124-unit detail band and footer are the recovered 212 / 380 /
   124 / 88 units, mapped at 0.107925 mm/unit because 2679 design units fill the 289.13 mm
   printable width (a strong inference, since `units=0` is not 1/1000 inch);
@@ -104,7 +104,7 @@ reports 8 pages for the 8-page synthetic fixture. The details and per-claim stat
 | Catalogue | 24 DataWindows / 11 print reports transcribed |
 | Dispositions | 297/297 accounted; 0 OPEN; 28 owner-blocked |
 | Screenshots | `docs/screenshots/phase4.1/documents-labels-{en,ar}.png` |
-| Main-list fixed layout | 22 recovered objects at millimetre coordinates; 9/12 pagination; 5,001 names → 5,001 rows / 417 pages |
+| Main-list fixed layout | 18 text/compute objects + 2 rules (of 22 recovered) at millimetre coordinates; 9/12 pagination; 5,001 names → 5,001 rows / 417 pages |
 | Synthetic main-list fixture | 5 families / 54 names → **8 pages** in Edge PDF and Word 2021 DOCX→PDF; 30-name family 9/12/9 |
 | Main-list fonts | Edge embeds `Arial-BoldMT` + `SimplifiedArabic-Bold`; no Segoe UI in print objects |
 | Word PDF text | 73 base Arabic mappings, 0 presentation forms (the Word alternative remains an owner decision) |

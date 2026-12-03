@@ -115,7 +115,20 @@ public sealed record FixedText(
     FixedTextRole Role,
     string? LegacyObject = null);
 
-public sealed record FixedPage(IReadOnlyList<FixedText> Items);
+/// <summary>A rule recovered from a DataWindow <c>line</c> object, in physical millimetres.</summary>
+public sealed record FixedRule(
+    double LeftMm,
+    double TopMm,
+    double WidthMm,
+    double ThicknessMm,
+    string Color = "#000000");
+
+public sealed record FixedPage(
+    IReadOnlyList<FixedText> Items,
+    IReadOnlyList<FixedRule>? Rules = null)
+{
+    public IReadOnlyList<FixedRule> RuleList => Rules ?? Array.Empty<FixedRule>();
+}
 
 /// <summary>
 /// A fixed, pre-paginated report. Each page is rendered at the physical paper size; no browser

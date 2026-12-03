@@ -56,6 +56,8 @@ section `dwr_mainlist`. The spec file's SHA-256 is
 | `:بمعرفة` | header.1 | 2405 | 248 | 261 | 124 | Simplified Arabic | 14 | 700 | 178 | 1 |
 | `subcatg_intro_dt` | header.1 | 14 | 256 | 425 | 108 | Simplified Arabic | 12 | 700 | 178 | 0 |
 | `:تاريخ الادخال` | header.1 | 453 | 256 | 366 | 108 | Simplified Arabic | 12 | 700 | 178 | 0 |
+| header.1 top rule | header.1 | 0 | 0 | 2679 | pen 5 | — | — | — | — | — |
+| header.1 bottom rule | header.1 | 0 | 376 | 2679 | pen 5 | — | — | — | — | — |
 | `compute_0005` (name) | detail | 9 | 4 | 2322 | 112 | Simplified Arabic | 14 | 700 | 178 | 1 |
 | row number | detail | 2350 | 4 | 329 | 112 | Arial | 12 | 700 | 0 | 1 |
 | page footer | footer | 14 | 4 | 567 | 80 | Arial (Arabic) | 10 | 700 | 178 | 0 |
@@ -104,10 +106,12 @@ at this scale it is about 311 × 169 mm, close to an A4 portrait/landscape page,
 | Synthetic print fixture | `tools/MainListFixture` |
 
 The main list is no longer built from `HeadingBlock`, `ParagraphBlock` and `TableBlock`.
-Each page is a `FixedPage` carrying absolutely positioned `FixedText` objects. The HTML page
-is 297 × 210 mm with zero padding and `@page { size: 297mm 210mm; margin: 0 }`; each item is
-placed with physical `left`/`top`/`width`/`height` in millimetres. Word uses a page-anchored
-frame per object with the same coordinates in twips.
+Each page is a `FixedPage` carrying absolutely positioned `FixedText` objects and `FixedRule`
+lines. The 18 printed text/compute objects and the two recovered header.1 rules are placed at
+their own coordinates. The HTML page is 297 × 210 mm with zero padding and
+`@page { size: 297mm 210mm; margin: 0 }`; each item is placed with physical
+`left`/`top`/`width`/`height` in millimetres. Word uses a page-anchored frame per object with
+the same coordinates in twips; the rules become one-twip frames with a 1.5 pt bottom border.
 
 The HTML uses `white-space: pre` and the DOCX uses `xml:space="preserve"`, so the five literal
 spaces in the legacy name expression survive. Mixed Arabic/English names use `dir="auto"` /

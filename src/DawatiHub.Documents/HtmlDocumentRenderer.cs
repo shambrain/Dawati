@@ -43,6 +43,7 @@ public sealed class HtmlDocumentRenderer
         // padding: each item already carries its paper-relative left/top. white-space:pre keeps
         // the five literal spaces in the legacy name expression and never rewraps a row.
         sb.Append(".fixed-page { padding: 0; background: #fff; }\n");
+        sb.Append(".fixed-rule { position: absolute; }\n");
         sb.Append(".fixed-text { position: absolute; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; line-height: 1.35; unicode-bidi: plaintext; white-space: pre; color: #000; }\n");
         sb.Append(".fixed-text > span { display: block; width: 100%; }\n");
         sb.Append("</style>\n</head>\n<body>\n");
@@ -218,6 +219,15 @@ public sealed class HtmlDocumentRenderer
     {
         sb.Append("<section class=\"page fixed-page\" style=\"width:").Append(Mm(page.WidthMm))
           .Append("mm;height:").Append(Mm(page.HeightMm)).Append("mm;\">\n");
+
+        foreach (var rule in fixedPage.RuleList)
+        {
+            sb.Append("<div class=\"fixed-rule\" style=\"left:").Append(Mm(rule.LeftMm))
+              .Append("mm;top:").Append(Mm(rule.TopMm))
+              .Append("mm;width:").Append(Mm(rule.WidthMm))
+              .Append("mm;height:").Append(Mm(rule.ThicknessMm))
+              .Append("mm;background:").Append(rule.Color).Append(";\"></div>\n");
+        }
 
         foreach (var item in fixedPage.Items)
         {

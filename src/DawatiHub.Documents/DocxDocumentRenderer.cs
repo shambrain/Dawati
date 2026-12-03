@@ -84,13 +84,69 @@ public sealed class DocxDocumentRenderer
         for (var pageIndex = 0; pageIndex < block.Pages.Count; pageIndex++)
         {
             var page = block.Pages[pageIndex];
-            for (var itemIndex = 0; itemIndex < page.Items.Count; itemIndex++)
+            var firstElement = true;
+
+            foreach (var rule in page.RuleList)
+            {
+                body.AppendChild(FixedRuleParagraph(
+                    rule,
+                    pageBreakBefore: pageIndex > 0 && firstElement));
+                firstElement = false;
+            }
+
+            foreach (var item in page.Items)
             {
                 body.AppendChild(FixedParagraph(
-                    page.Items[itemIndex],
-                    pageBreakBefore: pageIndex > 0 && itemIndex == 0));
+                    item,
+                    pageBreakBefore: pageIndex > 0 && firstElement));
+                firstElement = false;
             }
         }
+    }
+
+    /// <summary>
+    /// The recovered group header rules are paragraph bottom borders in a one-twip frame. The
+    /// border size is converted from the recovered 5-unit pen width to eighths of a point.
+    /// </summary>
+    private static Paragraph FixedRuleParagraph(FixedRule rule, bool pageBreakBefore)
+    {
+        var borderEighths = Math.Max(1, (int)Math.Round(rule.ThicknessMm / 25.4 * 72 * 8));
+        var frame = new FrameProperties
+        {
+            Width = Twips(rule.WidthMm).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            Height = 1,
+            X = Twips(rule.LeftMm).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            Y = Twips(rule.TopMm).ToString(System.Globalization.CultureInfo.InvariantCulture),
+            HorizontalPosition = HorizontalAnchorValues.Page,
+            VerticalPosition = VerticalAnchorValues.Page,
+            Wrap = TextWrappingValues.None,
+            HeightType = HeightRuleValues.Exact
+        };
+
+        var properties = new ParagraphProperties();
+        if (pageBreakBefore)
+        {
+            properties.AppendChild(new PageBreakBefore());
+        }
+
+        properties.AppendChild(frame);
+        properties.AppendChild(new ParagraphBorders(
+            new BottomBorder
+            {
+                Val = BorderValues.Single,
+                Size = (uint)borderEighths,
+                Color = "000000",
+                Space = 0
+            }));
+        properties.AppendChild(new SpacingBetweenLines
+        {
+            Before = "0",
+            After = "0",
+            Line = "1",
+            LineRule = LineSpacingRuleValues.Exact
+        });
+
+        return new Paragraph(properties, new Run(new Text(string.Empty)));
     }
 
     private static Paragraph FixedParagraph(FixedText item, bool pageBreakBefore)
