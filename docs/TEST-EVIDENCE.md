@@ -26,11 +26,11 @@ Build succeeded.
     0 Error(s)
 ```
 
-The published branch was additionally cloned from the handover bundle into a clean directory and
-built there at commit `c0fcddc`: `Build succeeded, 0 warnings, 0 errors`, and `51/51` tests
-passed. That proves the bundle at that commit was a complete, self-contained deliverable. The
-current tree has since grown to 71 tests; a fresh clean clone of the current tree is recorded
-below, and the handover bundle must be regenerated before the next delivery.
+The current tree was cloned from the local repository into a clean temporary directory at commit
+`d7ed2f5` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `71/71` tests
+passed. This proves the committed tree is self-contained and that nothing required is untracked.
+(The earlier handover bundle at `c0fcddc` proved 51/51; the bundle must be regenerated for the
+next delivery.)
 
 ## Automated tests
 
