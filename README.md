@@ -1,105 +1,100 @@
-# Dawati (دعوتي) — Legacy Marriage Invitation System Modernization
+# DawatiHub by Deveg
 
-**Purpose:** rebuild the legacy Marriage Invitation / Name Arrangement desktop application as a modern, bilingual, cross-platform business application while preserving every verified workflow, historical record, and print layout that still matters.
+**DawatiHub (دعوتي) by Deveg** is the modernization and replacement project for the legacy PowerBuilder 6 Marriage / Name Arrangement application.
 
-This folder is an **OpenCode + oh-my-opencode-slim project starter and implementation specification** based on a static inspection of the supplied `Ogapp(1).zip` archive. It is not the rebuilt application, and it does not contain the historical database or PowerBuilder binaries.
+The purpose is to preserve the original application's verified business rules, historical data, Arabic wording, workflows and print behaviour while delivering a modern, maintainable Windows desktop experience.
 
-## Implemented application — DawatiHub by Deveg
+> **Current state (2026-12-03):** Phase 3 forensic and engineering hardening is published. The application builds and the recorded suite passes **96/96 tests**. This is not yet a production-ready or visually equivalent replacement. The next development phase is the substantial modernization of the desktop UI, alongside the remaining document, data and owner-dependent release gates.
 
-The working replacement now lives in this repository as **`DawatiHub.sln`**:
+## Product and application
 
-| Project | Purpose |
+- **Product:** DawatiHub by Deveg
+- **Desktop:** C# / WPF on `.NET 10` (`net10.0-windows`)
+- **Data:** SQLite local-first store, with a storage abstraction
+- **Preview:** WebView2 using the canonical HTML document model
+- **Exports:** editable DOCX and fixed-page PDF
+- **Languages:** Arabic RTL and English LTR, with mixed-script name support
+
+WPF is the accepted desktop-shell decision in [ADR 0001](docs/adr/0001-wpf-desktop-shell.md). Do not replace the UI framework without a separately tested, owner-reviewed architectural decision.
+
+## Solution layout
+
+| Project | Responsibility |
 |---|---|
-| `src/DawatiHub.Domain` | Entities, Arabic search normalisation, name composition, validation, serial rules |
-| `src/DawatiHub.Application` | Use cases (`CategoryService`, `FamilyService`, `NameService`, `SelectionService`, `SerialService`, `SearchService`) |
-| `src/DawatiHub.Infrastructure` | SQLite store, backup/restore, legacy `dbunload` CSV importer |
-| `src/DawatiHub.Documents` | Document model, HTML + DOCX renderers, Edge PDF exporter, report builders |
-| `src/DawatiHub.Desktop` | WPF shell (`net10.0-windows`), Arabic/English UI, WebView2 preview |
-| `src/DawatiHub.Migration` | Non-shipping CLI: `import`, `stats`, `verify`, `reconcile`, `export` |
-| `tests/DawatiHub.Tests` | xUnit suite (71 tests over synthetic fixtures) |
+| `src/DawatiHub.Domain` | Domain entities, Arabic text handling, name composition, validation and serial rules |
+| `src/DawatiHub.Application` | Category, family, name, selection, serial and search use cases |
+| `src/DawatiHub.Infrastructure` | SQLite persistence, backup/restore and controlled legacy import |
+| `src/DawatiHub.Documents` | Canonical document model, report builders, HTML/PDF and DOCX rendering |
+| `src/DawatiHub.Desktop` | WPF desktop shell, bilingual UI and WebView2 preview |
+| `src/DawatiHub.Migration` | Non-shipping migration and diagnostic CLI |
+| `tests/DawatiHub.Tests` | Automated domain, persistence, migration, document and legacy-inventory tests |
+| `tools/` | Non-shipping forensic, object-disposition, PDF and verification utilities |
+
+Build and test:
 
 ```powershell
 dotnet build DawatiHub.sln
-dotnet test  DawatiHub.sln
+dotnet test DawatiHub.sln
 dotnet run --project src\DawatiHub.Desktop
 ```
 
-First run asks for العربية or English and stores the choice in
-`%LOCALAPPDATA%\DawatiHub\settings.json`.
+The Phase 3 evidence records **96 passed, 0 failed, 0 skipped**, with a clean-clone build of zero warnings and zero errors. Re-run the build and tests on the current checkout before treating those figures as current machine results.
 
-Architecture decisions and evidence: `docs/adr/0001-wpf-desktop-shell.md`,
-`docs/adr/0002-sqlite-local-store.md`, `docs/adr/0003-archive-instead-of-delete.md`,
-`docs/adr/0004-previewable-renumber.md`, `docs/PDF-ENGINE-DECISION.md`,
-`docs/DAWATIHUB-ARCHITECTURE.md`, `docs/MIGRATION-REPORT.md`,
-`docs/TEST-EVIDENCE.md`, `docs/KNOWN-LIMITATIONS.md`.
-Detailed parity and audit records: `docs/FEATURE-PARITY-MATRIX.md`,
-`docs/MISSING-FEATURES.md`, `docs/LEGACY-BEHAVIOUR-REFERENCE.md`,
-`docs/PRINT-PARITY-REPORT.md`, `docs/RTL-UI-AUDIT.md`, `docs/ENVIRONMENT-REPORT.md`.
-The Avalonia preference below is superseded by ADR 0001 (WPF on .NET 10).
+## Verified Phase 3 evidence
 
-> Current known gaps that block a "finished" claim: the Arabic **PDF text layer is not
-> search/copy-faithful** (Edge writes presentation forms; DOCX/HTML are faithful), Word
-> visual review, envelope paper size, physical label calibration, the source-snapshot choice,
-> label-variant content layouts and packaging. The 97 legacy label stocks are decoded and
-> offered as presets. See `docs/MISSING-FEATURES.md` and `docs/KNOWN-LIMITATIONS.md` before
-> promising production readiness.
+The published Phase 3 baseline is commit [`67ca01b`](https://github.com/shambrain/Dawati/commit/67ca01bb158d95360956b6ea7ec7284df4903159).
 
+- **297/297 recovered PowerBuilder objects** have explicit dispositions: 201 reimplemented, 24 extended, 44 open, 16 blocked on owner evidence, and 12 not applicable.
+- The legacy label-stock catalogue contains **97 definitions**. Two defective A4 definitions are retained as evidence but excluded from offered presets.
+- A recovered PowerBuilder margin-order defect was corrected and pinned by regression tests.
+- Arabic/English direction handling has expanded automated coverage and UI Automation evidence.
+- PDF diagnostics measured the remaining Arabic text-layer defect using three extraction implementations.
+- The Word 2021 DOCX-to-PDF experiment is promising but is not yet the adopted PDF backend.
+- Blend 18.12 is installed, but its verification found the seven solution projects unloaded; source editing worked, visual designer support was not established.
 
+See:
+- [PowerBuilder object disposition](docs/PB-OBJECT-DISPOSITION.md)
+- [PDF text-layer diagnosis](docs/PDF-TEXT-LAYER-DIAGNOSIS.md)
+- [Print parity report](docs/PRINT-PARITY-REPORT.md)
+- [RTL UI audit](docs/RTL-UI-AUDIT.md)
+- [Blend/WPF verification](docs/BLEND-WPF-VERIFICATION.md)
+- [Known limitations](docs/KNOWN-LIMITATIONS.md)
+- [Test evidence](docs/TEST-EVIDENCE.md)
 
-1. Extract this folder into a clean project directory named `Dawati`.
-2. Open that directory in OpenCode. Review and trust the project-local `.opencode/oh-my-opencode-slim.jsonc` before allowing it to run; project-local agent configuration and prompts affect agent behavior.
-3. Ask the orchestrator to read `AGENTS.md`, `docs/LEGACY-ARCHIVE-ANALYSIS.md`, `docs/LEGACY-DATABASE-ANALYSIS.md`, `docs/FEATURE-TRACEABILITY.md`, and `docs/OPEN-QUESTIONS.md` before editing anything.
-4. Use `docs/STARTUP-PROMPT.md` as the initial OpenCode instruction.
-5. Keep the original ZIP and every database variant outside the Git repository. Place forensic copies in a separately protected workspace only when the migration work begins.
+## Current release gaps — do not mark complete
 
-## What the archive shows
+1. **Desktop UI modernization:** the current WPF shell is still a functional baseline with a top header, nine-tab interface, basic cards, WrapPanels and standard WPF controls. It has not yet received the planned substantial modern desktop redesign. This is the next UI work phase.
+2. **Original print visual parity:** no original PowerBuilder print artifact has yet been available for measured side-by-side comparison. Recovered geometry is not proof of visual equivalence.
+3. **Arabic PDF text layer:** Edge-generated PDFs display Arabic, but the measured Unicode mapping is not copy/search-faithful. This remains a known FAIL.
+4. **Label content layouts:** eight live variants remain open; stock geometry alone does not implement all content layouts.
+5. **Physical print calibration:** printer-specific offsets and real stock calibration remain outstanding.
+6. **Owner decisions:** envelope A4 versus C5 and confirmation of the source snapshot (including v10) remain open.
+7. **Word visual review:** structural and round-trip checks exist, but owner review of representative DOCX documents remains pending.
+8. **Accessibility and deployment:** Arabic IME, complete keyboard walkthrough, Narrator/NVDA, installer, code signing and deployment verification remain incomplete.
 
-- The old application is a **PowerBuilder 6.0, 32-bit Windows desktop application** (`marriage.exe`, `MARRIAGE.PBL`, `marriage.pbd`).
-- Its database is a **Watcom / Sybase SQL Anywhere-era database**. The ZIP includes the SQL Anywhere 5.0 installer and tools. The exact database engine version and its live schema still need confirmation by opening a disposable copy with a compatible engine.
-- The recovered business workflow includes category and subcategory maintenance, multi-part names, selection/marking, serial-number gap reporting and fill, and print/preview layouts for main lists, indexes, labels and envelopes.
-- The archive contains three distinct database byte-versions, not one safely interchangeable file. See the hashes and file map in `docs/LEGACY-ARCHIVE-ANALYSIS.md` and `docs/ARCHIVE-MANIFEST.csv`.
-- The old application has a static database credential embedded in its application library. The actual credential is intentionally **not repeated** in this package.
+The full status is tracked in [`docs/MISSING-FEATURES.md`](docs/MISSING-FEATURES.md). A successful build or passing automated tests must never be used to claim that these release gates are closed.
 
-## Proposed name and technical direction
+## Immediate next phase
 
-**Dawati (دعوتي)** is the proposed product name; confirm branding before public release.
+**Phase 4 — Modern desktop UI.** Modernize the existing WPF application into a polished, coherent, Windows desktop experience with clear navigation, a real design system, improved data-entry workflows, readable tables, accessible controls and complete Arabic RTL / English LTR support.
 
-The recommended implementation starting point is **C# / .NET 10 LTS + Avalonia UI 12.x + SQLite for local-first use**, with a storage abstraction so a future multi-user deployment can use a central PostgreSQL service if required. This is an architecture decision to validate, not permission to assume that every platform or Arabic text case already works. Arabic/English mixed-script rendering, keyboard input, print output and PDF/DOCX parity are mandatory early technical spikes. See `docs/ARCHITECTURE-AND-STACK.md`.
+Keep all existing features and business logic. The modernization must not alter database meaning, stored names, legacy print geometry, report content or the PDF/DOCX document model. See [Phase 4 UI modernization directive](docs/PHASE-4-UI-MODERNIZATION.md).
 
-## Important safety boundary
+## Legacy data protection — non-negotiable
 
-**Do not** run `marriage.exe`, the legacy installer, or old database utilities on the everyday workstation just to see what happens. Do not let an agent open, repair, upgrade, unload, rename, overwrite, delete, or otherwise mutate the supplied database files. Work only on a separately copied forensic image, preferably in an isolated 32-bit Windows VM with snapshots. Preserve SHA-256 evidence before and after every operation.
+The original installed Marriage application and every original database variant are preservation-critical.
 
-The original archive is not included here. No customer, family, invitation, or company records are included in this starter ZIP. Do not upload the database, its exports, PBL/PBD/EXE/DLL files, or credentials to GitHub, FigCraft, an LLM, or any external service.
+- Never open the original production database writable or run experiments against it.
+- Never repair, upgrade, unload, rename, overwrite, delete or otherwise mutate original legacy files.
+- Make and verify isolated working copies before any legacy execution or database operation.
+- Retain source hashes and provenance; do not merge or deduplicate historical records without an explicit, evidence-based migration rule.
+- Keep actual records, exported names, database files, PowerBuilder libraries, executables, installers, credentials and private evidence outside Git.
+- Use synthetic fixtures for public tests and screenshots.
+- Treat the retired embedded legacy credential as compromised; do not reproduce it.
 
-## Existing GitHub repository and privacy
+## Repository and release hygiene
 
-The user has already created `https://github.com/shambrain/Dawati`. It was inspected on 2026-11-30 and was **public**, with only a minimal README in the remote tree at that time. Do not run a repository-creation script. Confirm the current remote state before pushing. Because the legacy application contains personal names and historical invitation records, never commit databases, record exports, legacy binaries, installers, archives, credentials, logs or private source material. Consider making the repository private before adding non-public business material; do not change visibility automatically.
+The repository is public. Publish sanitized source code, reusable tooling and carefully reviewed documentation only. Do not change repository visibility automatically, but review whether forensic inventory metadata is appropriate for a public repository.
 
-## Existing local legacy folders
+Use feature branches, preserve all history, and use fast-forward updates where possible. Never force-push, reset away work or commit secrets and real company records.
 
-The user's existing local repository is `C:\Users\shambrain\Documents\GitHub\Dawati`, with three user-reported source folders: `marriage-apr24`, `marriage-oct23`, and `PB6-SQLANY`. Their actual contents were not available to this package-generation environment. OpenCode must inventory each independently before coding, hash every file, compare variants by content, and preserve all originals. See `docs/LOCAL-SOURCE-FOLDERS.md`.
-
-## Package contents
-
-- `AGENTS.md` — persistent project rules for OpenCode.
-- `.opencode/oh-my-opencode-slim.jsonc` — project-local specialist agents.
-- `.opencode/skills/*/SKILL.md` — repeatable forensic, database, UX, document and QA workflows.
-- `docs/` — source findings, inferred schema, feature map, technical decisions, migration procedure, quality gates and unresolved questions.
-- `docs/LOCAL-SOURCE-FOLDERS.md` — first-pass inventory and reconciliation plan for the three local source folders.
-- `docs/OPENCODE-OMO-SLIM-CONFIGURATION.md` — verified configuration model and validation steps.
-- `docs/ARCHIVE-MANIFEST.csv` — SHA-256/size manifest for every outer ZIP member and each nested application ZIP member. It contains metadata only, not database records.
-
-## Evidence confidence labels
-
-- **Confirmed from archive:** directly supported by file headers, configuration text, recovered object names, or SQL/DataWindow strings.
-- **Strong inference:** behavior inferred from multiple application objects or embedded SQL strings; validate against exported PowerScript and a working copy.
-- **Unknown / not verified:** requires a live database/catalog query, original operator knowledge, or visual comparison of the legacy application. Never silently promote an unknown to fact.
-
-## External references
-
-- SAP SQL Anywhere: [Upgrades of Version 9 and Earlier Databases](https://help.sap.com/docs/SAP_SQL_Anywhere/a3e900ad39b94d689987e838835f39fe/81591cfe6ce210149f0889139dc8d91f.html)
-- SAP SQL Anywhere: [Upgrade Utility (`dbupgrad`)](https://help.sap.com/docs/SAP_SQL_Anywhere/61ecb3d4d8be4baaa07cc4db0ddb5d0a/813e1ef46ce21014ba8c91a0c9e0ae82.html)
-- OMO Slim: [Project-local customization](https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/docs/project-local-customization.md)
-- OMO Slim: [Configuration reference](https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/docs/configuration.md)
-- OMO Slim: [Skills](https://github.com/alvinunreal/oh-my-opencode-slim/blob/master/docs/skills.md)
