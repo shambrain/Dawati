@@ -16,12 +16,12 @@ marked complete because the build passes.
 | **RETIRED** | Deliberately not carried forward, with a written reason. |
 | **NOT TESTED** | Implemented or present, but no verification has been executed. |
 
-**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 71
-methods in `tests/DawatiHub.Tests/`. Artifacts are under `D:\DawatiForensics\working\`
-(outside Git). The 297-object PowerBuilder inventory CSVs
-(`pbl-object-inventory.csv`, `dw-schema-evidence.csv`, `object-catalogue.csv`,
-`label-stocks.csv`) are **not present on this machine**; per-object accounting below therefore
-rests on the intake summaries and is marked where it cannot be verified object-by-object.
+**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 93
+cases in `tests/DawatiHub.Tests/`. Artifacts are under `D:\DawatiForensics\working\`
+(outside Git). The 297-object inventory was re-extracted from the sealed PBL libraries with
+`tools/PblInventory` because the earlier export CSVs are not on this machine; the result matches
+the documented totals exactly and every object now has a disposition in
+`docs/PB-OBJECT-DISPOSITION.md`.
 
 ---
 
@@ -55,7 +55,7 @@ rests on the intake summaries and is marked where it cannot be verified object-b
 | 14 | `dwr_mainlist` — one page per family, continuous numbering | Main-list template preserving grouping and numbering | `ReportService.BuildMainListAsync`; `PageSetup.LegacyMainList` | `DocumentTests.Main_list_report_contains_one_page_per_selected_family`, `Main_list_report_is_empty_and_explicit_when_nothing_is_selected`, `Legacy_report_margins_keep_the_recovered_left_right_top_bottom_order` | `main-list-v2.pdf` (6 pages, A4 landscape) | **PARTIAL** — no golden comparison to a legacy printout |
 | 15 | `dwr_index` — footer `Page X of Y`, mislabelled serial column | Index template; do not reproduce the mislabel | `ReportService.BuildIndexAsync`; `PageSetup.LegacyIndex` | `DocumentTests` page-size + margin tests | `index-v2.pdf`, `index.docx` | **PARTIAL** — no golden page-footer assertion yet |
 | 16 | `dwr_label1` — absolute 5267 stock, 6×1 | Label output with measured geometry and the legacy print line | `LabelPresets.Laser5267`; `NameFormatting.ComposePrintLine` | `DocumentTests.Label_report_uses_the_exact_5267_stock_geometry`, `The_5267_stock_keeps_the_legacy_ini_geometry_and_the_legacy_block_is_separate` | `labels-v2.pdf` (Letter, 13 pages) | **PARTIAL** — physical calibration not done |
-| 17 | `w_label2_new`, `w_label1x7`, `w_label1x8`, `w_label2x7`, `dw_labelx2`, `dwr_label2x8` | Preserve live variants; ask before reviving dead ones | only the 5267 block is reconstructed; all 97 stocks now available as geometry presets | `Label_stock_catalogue_preserves_every_legacy_definition`, `Every_legacy_label_preset_fits_its_declared_sheet` | `label-stocks-decoded.csv` (outside Git) | **OPEN** — variant-specific content layouts not rebuilt |
+| 17 | `w_label2_new`, `w_label1x7`, `w_label1x8`, `w_label2x7`, `dw_labelx2`, `dwr_label2x8`, `w_label2`, `w_label3` | Preserve live variants; ask before reviving dead ones | only the 5267 block is reconstructed; all 97 stocks now available as geometry presets | `Label_stock_catalogue_preserves_every_legacy_definition`, `Every_legacy_label_preset_fits_its_declared_sheet` | `label-stocks-decoded.csv` (outside Git) | **OPEN** — 8 live variants (44 objects) have no content layout; 2 dead windows are BLOCKED-OWNER |
 | 18 | `w_envelope1` — object A4 portrait, menu C5 | Envelope output with confirmed size | `PageSetup.C5`, `ReportService.BuildEnvelopeAsync` | `DocumentTests` PDF geometry | `envelope-v2.pdf` (74 pages, 228.94×161.88 mm) | **PARTIAL** — A4-vs-C5 conflict unresolved |
 | 19 | `w_print`, `w_print_anc` — preview + zoom | Preview with page count, zoom, bounds | `PreviewWindow` (WebView2) renders the exact print HTML | none automated | screenshot | **PARTIAL** — no zoom/page-navigation test |
 | 20 | `pblab60.ini` — 97 stocks, 2 units, 20 A4, 2 defective | Recreate still-used stocks as presets; keep defective ones as evidence | `LabelStock` + `LabelStockCatalog` + `LabelPresets.FromLegacyStocks` | `Label_stock_catalogue_preserves_every_legacy_definition`, `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them`, `Every_legacy_label_preset_fits_its_declared_sheet` | `src/DawatiHub.Documents/LabelStocks/pblab60-stocks.json` | **PASS** (geometry) / **BLOCKED** (printer calibration) |
@@ -70,8 +70,8 @@ rests on the intake summaries and is marked where it cannot be verified object-b
 | 24 | `f_dberror` → `dberror(err_code, err_text)` | Localised messages, detail only in filtered logs | `ValidationCodes` + localised resources; audit stores no record contents | `DomainTests.Family_validation_*`, `StoreTests.Audit_records_the_operations_without_storing_record_contents` | — | **PARTIAL** — no structured log file yet |
 | 25 | `BACKUP.BAT` (delete previous, copy to `A:`) | Versioned, checksummed, restore-tested backup | `BackupService` | `StoreTests.Backup_is_checksummed_verified_and_restorable`, `Backup_list_reports_matching_and_mismatching_checksums` | — | **PASS** (replacement) / **RETIRED** (legacy script) |
 | 26 | Hard-coded DB credential in the app object | No embedded secret; OS-protected local configuration | credential removed; settings file holds only path/language | secret scan (manual), code review | `docs/intake/PHASE-2A-SECURITY-REVIEW.md` | **PASS** (new code) / **BLOCKED** (owner must rotate legacy credential) |
-| 27 | PDF must carry searchable, correct Arabic | Selectable and searchable Arabic text | Edge `/print-to-pdf` | `DocumentTests.Pdf_text_layer_maps_glyphs_to_Arabic_presentation_forms_known_limitation` | `main-list-v2.pdf` | **FAIL** — `/ToUnicode` maps to presentation forms; documented in `docs/PDF-ENGINE-DECISION.md` |
-| 28 | Editable Word output | DOCX opens in Word and keeps RTL/page setup | `DocxDocumentRenderer` (OpenXML) | `Docx_renderer_writes_RTL_paragraph_and_run_properties_and_physical_page_size` (structural) | `index.docx` | **NOT TESTED** — Word is not installed; owner round-trip required |
+| 27 | PDF must carry searchable, correct Arabic | Selectable and searchable Arabic text | Edge `/print-to-pdf` | `DocumentTests.Pdf_text_layer_maps_glyphs_to_Arabic_presentation_forms_known_limitation` | `diag-mainlist.pdf`, `diag-labels.pdf`, `word-index.pdf` | **FAIL** — measured: 69/120 glyph mappings to presentation forms; 0/25 stored names findable in either order. Word DOCX → PDF measured correct (53/53 base letters) but is an owner decision. See `docs/PDF-TEXT-LAYER-DIAGNOSIS.md` |
+| 28 | Editable Word output | DOCX opens in Word and keeps RTL/page setup | `DocxDocumentRenderer` (OpenXML) | `Docx_renderer_writes_RTL_paragraph_and_run_properties_and_physical_page_size` (structural); Word 2021 opened and exported the DOCX without repair | `diag-index.docx`, `word-index.pdf` | **PARTIAL** — automated structure and Word open/export pass; owner visual review still required |
 
 ## 5. Modernization additions (explicitly not legacy)
 
@@ -79,30 +79,39 @@ rests on the intake summaries and is marked where it cannot be verified object-b
 |---|---|---|---|---|
 | 29 | First-run language choice, persistent switch | `LocalizationService`, `LanguageWindow` | manual screenshots | **PASS** (manual) |
 | 30 | Unicode/mixed-script search that never edits stored text | `ArabicText.NormalizeForSearch` on a derived key | `DomainTests.NormalizeForSearch_*`, `StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text` | **PASS** |
-| 31 | Content-aware per-field bidi direction | `ArabicText.DetectDirection` + `BidiDirectionConverter` / `BidiAlignmentConverter` | `DomainTests.DetectDirection_*` (15 cases) | **PASS** (automated logic) / **PARTIAL** (IME/keyboard not automated) |
+| 31 | Content-aware per-field bidi direction | `ArabicText.DetectDirection` + `BidiDirectionConverter` / `BidiAlignmentConverter` | `DomainTests.DetectDirection_*` (25 cases); `tools/ui-automation-probe.ps1` (8/8 pass: paste, backspace, select-all, caret, mixed paste) | `ui-automation-probe.json`, `ui-names-arabic-probe.png` | **PASS** (automated) / **PARTIAL** (IME and screen reader manual) |
 | 32 | Audit trail | `audit_entries` | `StoreTests.Audit_records_the_operations_without_storing_record_contents` | **PASS** (English summaries; see gap) |
 | 33 | Idempotent legacy import with reconciliation | `DawatiHub.Migration` | `ImporterTests.Import_is_idempotent_and_never_duplicates_rows`, `Import_preserves_exact_strings_dates_and_flags_and_stages_every_row` | **PASS** (4 categories / 797 families / 14,342 names reconciled) |
-| 34 | Keyboard-only operation, screen-reader names | tab order, `AutomationProperties.Name` | none automated | **PARTIAL** |
+| 34 | Keyboard-only operation, screen-reader names | tab order, `AutomationProperties.Name` | tab selection and text editing automated (8/8); no full keyboard-only walkthrough | **PARTIAL** |
 
 ---
 
 ## 6. Per-object accounting status
 
-The intake reports **297 recovered PowerBuilder objects** (24 DataWindows, 21 windows,
-3 menus, 1 application, plus functions/structures/etc.). The per-object CSVs that would let
-this matrix name every one of the 297 rows are **not on this machine** (the
-`C:\Users\shambrain\Documents\Dawati-Forensics\pb-exports\` path does not exist and no copy
-was found on `C:` or `D:`). Consequences:
+The intake reports **297 recovered PowerBuilder objects**. They were re-extracted from the sealed
+libraries with `tools/PblInventory` (root 103 / backup 91 / newmariiage 103; payload totals match
+the documented 560,684 / 529,593 / 560,682 bytes exactly). All **297 objects now have an explicit
+disposition**:
 
-- Rows above are keyed to the behaviours and object names quoted in the intake reports.
-- A full **object-by-object** disposition table (all 297) is **BLOCKED** until the export
-  CSVs are supplied or the PBL/PBD is re-extracted with a proven PB6 extractor.
-- No row above should be read as "all 297 objects are accounted for".
+| Disposition | Objects |
+|---|---:|
+| REIMPLEMENTED | 201 |
+| REIMPLEMENTED-EXTENDED | 24 |
+| OPEN (live label variants) | 44 |
+| BLOCKED-OWNER (dead code) | 16 |
+| NOT-APPLICABLE (application/project/OLE blob) | 12 |
+| **Total** | **297** |
+
+The 51 object stems, their dispositions and the modern equivalent are listed in
+`docs/PB-OBJECT-DISPOSITION.md`; the raw rows are in `docs/PB-OBJECT-DISPOSITION.csv`, and the
+completeness invariant is asserted by `LegacyInventoryTests`.
+
+No row above should be read as "all 297 objects are behaviourally identical to the legacy build".
 
 ## 7. What this matrix does not claim
 
 - That the original application was ever printed from and compared against DawatiHub output.
-- That Arabic PDF text is searchable (it is not — row 27).
-- That Word opens the DOCX without visual change (not tested — row 28).
+- That Arabic PDF text is searchable in the Edge output (it is not — row 27).
+- That Word's DOCX → PDF path has been adopted or visually reviewed by the owner (it is measured,
+  not adopted — row 27).
 - That any physical label, envelope or A4 sheet has been calibrated on a real printer.
-- That all 297 legacy objects have an individual disposition.

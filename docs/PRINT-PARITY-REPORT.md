@@ -85,6 +85,28 @@ than only the model.
 | Two defective A4 stocks never offered | `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them` | pass |
 | Label and envelope print the legacy single line with five literal spaces | `Label_report_uses_the_exact_5267_stock_geometry`, `Envelope_report_uses_the_legacy_single_print_line` | pass |
 
+## 4a. Definition-level conformance against the recovered `.srd` source
+
+The numbers in §1 were previously hand-copied from the intake reports. They are now
+machine-checked against the recovered DataWindow source itself:
+`docs/PB-DATAWINDOW-SPEC.json` is parsed from all 24 `.srd` files, embedded in the test
+assembly, and compared with the code by `tests/DawatiHub.Tests/LegacyInventoryTests.cs`.
+
+| Assertion | Test | Result |
+|---|---|---|
+| Every print DataWindow declares A4 (paper code 9); only `dwr_label1` is absolute (`units=2`, paper 0) | `Every_print_datawindow_declares_A4_except_the_absolute_5267_stock` | pass |
+| Envelope is the sole portrait report (orientation 1); the other ten are landscape (2) | same | pass |
+| `dwr_mainlist`, `dwr_index`, `dw_missing_sno` margins equal `PageSetup.Legacy*` in millimetres | `Recovered_margins_match_the_modern_page_setups_in_millimetres` | pass |
+| Envelope declares A4 portrait 110/110/96/96 while the menu offers C5 | `The_envelope_definition_is_A4_portrait_while_the_menu_offers_C5` | pass (documents both facts; owner decision remains) |
+| Main list groups by `(subcatg_sn, name_ctg, name_s_ctg)` with `newpage=yes` | `The_main_list_still_groups_by_family_and_starts_a_new_page_per_family` | pass |
+| Main-list band heights 212 / 124 / 88 (1/1000 in) | same | pass |
+| 5267 block: detail height 1000 (1.0 in), text width 5270 (5.27 in) inside 5.5 in stock | `The_5267_label_definition_is_a_five_and_a_half_by_one_inch_block` | pass |
+| Every label retrieve uses the same `mr … full_name … last_word` order and five literal spaces | `Every_label_definition_prints_the_same_five_space_honorific_line` | pass |
+| Arabic objects keep charset 178; envelope uses `Arial (Arabic)` | `Arabic_report_objects_keep_the_recovered_Arabic_charset` | pass |
+
+This closes the "geometry was typed into the report by hand" gap. It does **not** close visual
+parity: a definition match still is not a printed-page match.
+
 ## 5. Generator vs viewer vs fonts
 
 - **Generator (HTML/CSS → headless Edge).** Page size, orientation and margins are emitted as
@@ -94,10 +116,14 @@ than only the model.
 - **Viewer.** Page boxes are read from the PDF itself, not from a viewer, so the measurement is
   viewer-independent. No viewer-specific rendering is relied on.
 - **Fonts.** Arabic displays and prints correctly. The remaining font-related defect is in the
-  PDF **text layer**, not the visual page: Edge writes Arabic presentation forms into
-  `/ToUnicode`, so search/copy is not faithful. That is a generator/text-layer problem, proven
-  by extracting the CMap from the produced file, and is recorded as a **FAIL** in
-  `docs/KNOWN-LIMITATIONS.md` §1 and `docs/PDF-ENGINE-DECISION.md`.
+  PDF **text layer**, not the visual page. Measured on 2026-12-03 with two independent readers:
+  of 120 glyph→Unicode mappings in the main-list PDF, **69 map to presentation forms and 29 to
+  base letters**, and none of 25 stored names can be found in the label PDF text in either
+  reading order. Microsoft Word's `DOCX → PDF` export was measured as a working alternative: it
+  maps **53/53 Arabic glyphs to base letters (0 presentation forms)** and keeps A4 landscape,
+  but its extraction order is visual and it requires desktop Word. Details and the full
+  comparison are in `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`. The Edge exporter is **not** replaced in
+  this phase; the defect stays pinned by a test until a replacement genuinely passes.
 
 ## 6. What is not proven
 
@@ -106,9 +132,13 @@ than only the model.
 | Visual match to an actual legacy printout | **BLOCKED** — no original print sample exists on this machine |
 | Physical printer placement / offsets | **BLOCKED** — needs hardware and a calibration sheet |
 | Envelope paper actually used (A4 vs C5) | **UNKNOWN** — owner decision |
-| Label variants other than the 5267 block | **OPEN** — content layouts not rebuilt |
-| PDF Arabic search/copy | **FAIL** — presentation forms in `/ToUnicode` |
+| Label variants other than the 5267 block | **OPEN** — 8 live variants; content layouts not rebuilt |
+| PDF Arabic search/copy | **FAIL** (Edge, 0/25 names findable) / **measured alternative** (Word DOCX → PDF: base letters, 19/19 names in visual order) |
 
-**Conclusion.** Page geometry now matches the recovered legacy properties to within 0.12 mm and
-the margin transposition is fixed and pinned by tests. Visual and physical parity remain
-unproven for the reasons above; this report does not claim otherwise.
+The comparison package is `docs/print-comparison/`: procedure, matrix and artifact manifest. Its
+original column is deliberately empty and marked **BLOCKED**.
+
+**Conclusion.** Page geometry matches the recovered legacy properties to within 0.12 mm, the
+margin transposition is fixed, and all recovered print declarations are now checked against the
+code by tests. Visual and physical parity remain unproven, and the Edge PDF text layer is
+measured to be defective. This report does not claim otherwise.

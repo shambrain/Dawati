@@ -18,17 +18,21 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 
 ### 1. Arabic PDF text is not searchable or copy-correct — **FAIL**
 
-- **Measured:** Edge 158 writes Arabic **presentation forms** (U+FB50..U+FEFE) into the PDF
-  `/ToUnicode` map instead of the stored base letters. Example mappings observed:
-  `<0E32> <FEB4>`, `<08EE> <FEDF>`, `<0E2D> <FEA4>`.
-- **Effect:** the page prints correctly, but searching for a stored name inside the PDF does
-  not match, and copy returns presentation forms.
+- **Measured (2026-12-03, three independent readers):** in the main-list PDF, Edge 158 maps
+  **69 of 120** glyph→Unicode entries to Arabic **presentation forms** (U+FB50..U+FEFE) and only
+  29 to base letters. In the label PDF, 25 of 25 stored names were **not findable in either
+  reading order**.
+- **Effect:** the page prints correctly, but searching for a stored name inside the Edge PDF
+  does not match and copy returns shaped characters.
 - **Pinned by:** `DocumentTests.Pdf_text_layer_maps_glyphs_to_Arabic_presentation_forms_known_limitation`.
 - **Not affected:** DOCX and HTML store the exact logical Unicode string (asserted).
-- **Closes with:** a PDF writer that shapes with HarfBuzz and emits cluster-level `ToUnicode`
-  (for example a measured LibreOffice/portable backend), or accepting DOCX/HTML as the
-  text-faithful artifact and stating that in the product.
-- **Decision record:** `docs/PDF-ENGINE-DECISION.md`.
+- **Measured alternative:** Microsoft Word 2021 `DOCX → PDF` maps **53/53** Arabic glyphs to base
+  letters and keeps A4 landscape; extraction order is visual (19/19 names found reversed, 0/19
+  logical). It requires desktop Word, so adoption is an owner decision, not a silent swap.
+- **Closes with:** adopting the Word backend (with fallback), or a PDF writer that shapes with
+  HarfBuzz and emits cluster-level `ToUnicode`.
+- **Decision record:** `docs/PDF-ENGINE-DECISION.md`, measurements in
+  `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`.
 
 ### 2. Envelope paper size is unresolved — **OWNER DECISION**
 
@@ -78,13 +82,17 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 - **Closes with:** a calibration sheet per printer, stored offsets in settings, and a printed
   measurement. **BLOCKED on hardware.**
 
-### 7. DOCX visual round-trip in Microsoft Word — **NOT TESTED**
+### 7. DOCX visual round-trip in Microsoft Word — **PARTIAL**
 
-- Word is not installed on the build machine. The DOCX is verified structurally (OpenXML:
-  `BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips, exact text) and opens
-  without repair in the OpenXML SDK, but nobody has looked at it in Word.
-- **Closes with:** opening `index.docx` in Word 2019/365, checking page setup, table direction
-  and run direction, and recording the result.
+- Microsoft Word 2021 (16.0.15601.20142) **is** installed on this machine and was automated
+  through COM. `diag-index.docx` opened without a repair prompt and exported to a 30-page A4
+  landscape PDF.
+- The generated DOCX is also verified structurally (OpenXML: `BiDi`, `BiDiVisual`,
+  `RightToLeftText`, `w:pgSz` 11906 × 16838 twips, exact text).
+- What is still missing is the **owner's visual review** in Word (page setup, table direction,
+  run direction, no unexpected reflow).
+- **Closes with:** one recorded owner pass over `index.docx` and `main-list.docx` in Word.
+- Tooling: `tools/word-roundtrip.ps1`; measurements in `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`.
 
 ### 8. Index page footer and golden output are unverified
 
@@ -92,13 +100,14 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
   golden comparison.
 - **Closes with:** a footer in the index template and a golden-page test.
 
-### 9. All 297 legacy objects lack an individual disposition
+### 9. All 297 objects are now accounted for — **RESOLVED**
 
-- The per-object export CSVs are not on this machine, so a row-by-row 297-object accounting
-  cannot be produced.
-- **Closes with:** supplying `pbl-object-inventory.csv`, `object-catalogue.csv` and
-  `dw-schema-evidence.csv`, or re-extracting the PBL/PBD with a proven PB6 extractor.
-- **Reference:** `docs/FEATURE-PARITY-MATRIX.md` §6.
+- `docs/PB-OBJECT-DISPOSITION.md` gives every one of the 297 recovered objects an explicit
+  disposition (201 REIMPLEMENTED, 24 EXTENDED, 44 OPEN, 16 BLOCKED-OWNER, 12 NOT-APPLICABLE).
+- The completeness invariant is enforced by `tools/ObjectDisposition` and
+  `LegacyInventoryTests`.
+- The remaining work is the **44 OPEN objects**: eight live label variants with no content
+  layout (see #5), and the 16 dead-code objects waiting on the owner (see #5).
 
 ---
 
@@ -108,9 +117,11 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 
 - Tab order, `AutomationProperties.Name` on the window and all nine tabs, and full RTL/LTR
   switching exist and were checked through UI Automation.
-- No automated keyboard-only walkthrough of every tab, no screen-reader narrative, no
-  IME composition test for Arabic input.
-- **Closes with:** UI-automation tests for each tab plus a recorded Narrator/NVDA pass.
+- Clipboard paste, backspace, select-all, replacement typing, mixed-script paste and caret
+  position now pass an automated probe (8/8 steps, `tools/ui-automation-probe.ps1`).
+- Still manual: Arabic IME composition, a full keyboard-only traversal of every tab, and a
+  Narrator/NVDA narration pass.
+- **Closes with:** UIA walkthroughs for each tab plus a recorded Narrator/NVDA pass.
 
 ### 11. Audit trail is English-only
 
@@ -177,6 +188,15 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 - The new code contains no embedded secret, but the old credential is still valid until the
   owner rotates it.
 - **Closes with:** owner rotation of the legacy database password.
+
+### 21. Blend cannot load the .NET 10 WPF projects — **TOOLING LIMITATION**
+
+- Blend 18.12 (Visual Studio 2026) opens `DawatiHub.sln` but leaves all seven projects
+  `(unloaded)`; `MainWindow.xaml` opens in the source editor, not the design surface.
+- The application builds and runs normally with `dotnet build`; XAML remains editable as text.
+- **Not a product defect and not a reason to change framework.** Recorded in
+  `docs/BLEND-WPF-VERIFICATION.md`.
+- **Closes with:** a Blend/Visual Studio version that loads SDK-style .NET 10 WPF projects.
 
 ---
 

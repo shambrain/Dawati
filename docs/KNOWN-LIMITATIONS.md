@@ -5,24 +5,30 @@ measured, what is missing, and what would close it.
 
 ## 1. PDF text layer is not text-faithful — **FAIL**
 
-- **Measured:** a PDF produced by Edge 158 maps every shaped Arabic glyph in `/ToUnicode` to an
-  Arabic presentation form (U+FB50..U+FEFE), e.g. `<0E32> <FEB4>`, instead of the stored base
-  letter U+0633.
+- **Measured (2026-12-03, two independent readers plus Word):** in the main-list PDF, Edge 158
+  maps **69 of 120** shaped glyphs to Arabic presentation forms (U+FB50..U+FEFE) and 29 to base
+  letters. In the label PDF, **0 of 25** stored names were findable in either logical or reversed
+  order.
 - **Effect:** the page prints and displays correctly and the text is selectable, but copy and
-  search return presentation forms, so searching a stored name inside the PDF does not match.
+  search return shaped characters, so searching a stored name inside the Edge PDF does not match.
 - **Pinned by:** `DocumentTests.Pdf_text_layer_maps_glyphs_to_Arabic_presentation_forms_known_limitation`.
 - **Mitigation in place:** DOCX and HTML exports store the exact logical Unicode string
   (`DocumentTests.Docx_renderer_writes_RTL_paragraph_and_run_properties_and_physical_page_size`
   asserts the exact Arabic string). Use DOCX/HTML when the text must be searchable or editable.
-- **Closes with:** a PDF writer that shapes with HarfBuzz and emits cluster-level `ToUnicode`,
-  or a LibreOffice/LibreOffice-portable PDF backend that is measured to be correct.
-- Details: `docs/PDF-ENGINE-DECISION.md`.
+- **Measured alternative:** Word 2021 `DOCX → PDF` maps 53/53 Arabic glyphs to base letters,
+  0 presentation forms, and keeps A4 landscape; extraction order is visual. It requires desktop
+  Word and has **not** been adopted.
+- **Closes with:** an owner decision to adopt the Word backend (with a fallback) or a PDF writer
+  that shapes with HarfBuzz and emits cluster-level `ToUnicode`.
+- Details: `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`, `docs/PDF-ENGINE-DECISION.md`.
 
-## 2. DOCX visual round-trip in Microsoft Word — **NOT TESTED**
+## 2. DOCX visual round-trip in Microsoft Word — **PARTIAL**
 
-Word is not installed on the build machine. The DOCX is verified structurally (OpenXML:
-`BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips, exact text) and opened
-without repair by the OpenXML SDK, but nobody has looked at it in Word. Owner review required.
+Word **is** installed (2021, 16.0.15601.20142) and was automated. `diag-index.docx` opened
+without a repair prompt and exported to a 30-page A4 landscape PDF. The DOCX is also verified
+structurally (OpenXML: `BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips,
+exact text). The remaining step is the owner's visual review of page setup, table direction and
+run direction in Word.
 
 ## 3. Envelope paper size — **UNRESOLVED**
 
@@ -86,9 +92,10 @@ workstations must edit live records.
 ## 11. Keyboard-only and screen-reader coverage — **PARTIAL**
 
 Tab order, `AutomationProperties.Name` on the window and all nine tabs, and full-window RTL/LTR
-switching are implemented and were verified through UI Automation. A full keyboard-only
-walkthrough of every tab and a screen-reader narrative have not been executed as an automated
-test.
+switching are implemented and were verified through UI Automation. Clipboard paste, backspace,
+select-all, replacement typing, mixed-script paste and caret position now pass an automated probe
+(8/8, `tools/ui-automation-probe.ps1`). Arabic IME composition, a full keyboard-only traversal of
+every tab and a Narrator/NVDA narration pass have not been executed.
 
 ## 12. Font licensing — **NOT AUDITED**
 
@@ -106,3 +113,16 @@ as a fallback. Nothing was force-pushed and no remote ref was rewritten.
 
 The repository is **public**, so only synthetic fixtures and documentation are committed. Real
 records, database files, exports, binaries and credentials remain outside Git.
+
+## 14. Blend cannot load the .NET 10 WPF projects — **TOOLING LIMITATION**
+
+Blend 18.12 (VS 2026) opens `DawatiHub.sln` but reports all seven projects `(unloaded)`; a XAML
+file opens in the source editor only. `dotnet build`/`dotnet run` and UI Automation work, so this
+does not block development or verification. It does mean there is no visual XAML designer on this
+machine. See `docs/BLEND-WPF-VERIFICATION.md`. Not a reason to change framework.
+
+## 15. Windows 10 host vs Windows 11 target — **RECORDED GAP**
+
+The declared development target is Windows 11; the verification host is Windows 10 Pro 22H2
+(build 19045) with VS 2026. Everything reported here was measured on that host. A Windows 11 run
+has not been performed, so Windows 11 behaviour is **NOT TESTED** rather than assumed.
