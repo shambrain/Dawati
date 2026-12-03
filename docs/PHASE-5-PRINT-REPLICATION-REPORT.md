@@ -152,7 +152,7 @@ The safe acquisition procedure and required fields are in
 | 7 | PDF copy/search preserves logical Unicode | **FAIL** — unchanged Edge text-layer defect |
 | 8 | DOCX editable and passes Word review | **PARTIAL** — fixed frames, recovered fonts, 8-page Word export and 73/73 base-Arabic text mappings pass; owner visual review pending |
 | 9 | No original database/source modified | **PASS** — read-only evidence; no legacy binary/database written |
-| 10 | Full suite from a clean clone | **PASS** — `f3ccbc9`: 0 warnings, 102/102 tests, eight tools, catalogue/disposition byte-identical |
+| 10 | Full suite from a clean clone | **PASS** — `920badf`: 0 warnings, 118/118 tests, nine tools, catalogue/disposition byte-identical, fixture 5/54/8 pages |
 | 11 | Evidence and verified bundle updated | **PASS** — this work unit |
 
 ## 6. Next safe steps

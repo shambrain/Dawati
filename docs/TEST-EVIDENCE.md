@@ -27,13 +27,14 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory
-(`D:\DawatiForensics\working\clean-clone-phase5-final`) at commit `f3ccbc9` and built and tested
-there: `Build succeeded, 0 warnings, 0 errors`, and `118/118` tests passed. All nine
+(`D:\DawatiForensics\working\clean-clone-phase5-mainlist`) at commit `920badf` and built and
+tested there: `Build succeeded, 0 warnings, 0 errors`, and `118/118` tests passed. All nine
 non-shipping tools (`PblInventory`, `DwSpec`, `ObjectDisposition`, `PdfDiagnostics`, `PdfExtract`,
-`SyntheticData`, `WpfUiSpike`, `PrintCatalogue`, `MainListFixture`) built with 0 errors. `ObjectDisposition`
-regenerated `docs/PB-OBJECT-DISPOSITION.csv` byte-identically (SHA-256 `D3DC9A35…FE6ED1`),
-`PrintCatalogue` regenerated both catalogue files byte-identically, and `SyntheticData` produced
-the expected 3 categories / 10 families / 23 names. This proves the committed tree is
+`SyntheticData`, `WpfUiSpike`, `PrintCatalogue`, `MainListFixture`) built with 0 errors.
+`ObjectDisposition` regenerated `docs/PB-OBJECT-DISPOSITION.csv` byte-identically
+(SHA-256 `87B626E6…4AEC2D`), `PrintCatalogue` regenerated both catalogue files byte-identically
+(JSON `392BFA30…E8837C`), and `MainListFixture` produced the expected 1 category / 5 families /
+54 selected names with the documented 8-page export. This proves the committed tree is
 self-contained and that nothing required is untracked.
 
 The earlier Phase 3 check caught a real gap: the first clean-clone run failed because
