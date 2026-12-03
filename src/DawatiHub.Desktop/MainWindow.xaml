@@ -1,0 +1,532 @@
+<Window x:Class="DawatiHub.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DawatiHub.Desktop"
+        Title="{DynamicResource app.title}"
+        AutomationProperties.Name="{DynamicResource app.title}"
+        Height="920" Width="1440"
+        MinHeight="720" MinWidth="1120"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14">
+
+    <Window.Resources>
+        <local:DateOnlyIsoConverter x:Key="DateIso" />
+        <local:SerialConverter x:Key="Serial" />
+        <local:BytesConverter x:Key="Bytes" />
+        <local:TimestampConverter x:Key="Timestamp" />
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="#F8F9FB" />
+            <Setter Property="BorderBrush" Value="#DFE3E8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="6" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="10,4,4,4" />
+            <Setter Property="Foreground" Value="#444" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="MinWidth" Value="100" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="MinWidth" Value="150" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="AlternatingRowBackground" Value="#FAFAFA" />
+            <Setter Property="RowHeight" Value="30" />
+            <Setter Property="Margin" Value="0,8" />
+        </Style>
+
+        <Style x:Key="Stat" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1F3A5F" Padding="18,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource app.title}" Foreground="White" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="{DynamicResource app.subtitle}" Foreground="#D6E2F0" FontSize="13" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="العربية" Click="Arabic_Click" MinWidth="90" />
+                    <Button Content="English" Click="English_Click" MinWidth="90" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" x:Name="MainTabs" Margin="8,6,8,0">
+
+            <!-- ============================ HOME ============================ -->
+            <TabItem Header="{DynamicResource nav.home}" AutomationProperties.Name="{DynamicResource nav.home}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <TextBlock Text="{DynamicResource home.welcome}" FontSize="26" FontWeight="SemiBold" />
+                        <TextBlock Text="{DynamicResource home.intro}" TextWrapping="Wrap" Margin="0,6,0,16" Opacity="0.8" />
+
+                        <UniformGrid Columns="4">
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource home.categories}" Opacity="0.7" />
+                                    <TextBlock x:Name="StatCategories" Style="{StaticResource Stat}" Text="0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource home.families}" Opacity="0.7" />
+                                    <TextBlock x:Name="StatFamilies" Style="{StaticResource Stat}" Text="0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource home.names}" Opacity="0.7" />
+                                    <TextBlock x:Name="StatNames" Style="{StaticResource Stat}" Text="0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource home.selected}" Opacity="0.7" />
+                                    <TextBlock x:Name="StatSelected" Style="{StaticResource Stat}" Text="0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Style="{StaticResource Card}" Margin="6,14,6,6">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource home.integrity}" FontWeight="SemiBold" />
+                                <TextBlock x:Name="IntegrityText" TextWrapping="Wrap" Margin="0,4" />
+                                <TextBlock Text="{DynamicResource home.database}" FontWeight="SemiBold" Margin="0,8,0,0" />
+                                <TextBlock x:Name="DatabasePathText" TextWrapping="Wrap" Opacity="0.75" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="{DynamicResource audit.title}" FontSize="18" FontWeight="SemiBold" Margin="6,14,0,0" />
+                        <DataGrid x:Name="AuditGrid" Height="230">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn x:Name="ColAuditTime" Binding="{Binding OccurredAt, Converter={StaticResource Timestamp}}" Width="160" />
+                                <DataGridTextColumn x:Name="ColAuditAction" Binding="{Binding Action}" Width="220" />
+                                <DataGridTextColumn x:Name="ColAuditSummary" Binding="{Binding Summary}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ========================== CATEGORIES ========================== -->
+            <TabItem Header="{DynamicResource nav.categories}" AutomationProperties.Name="{DynamicResource nav.categories}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource categories.form}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource categories.code}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="CategoryCodeBox" Width="190" />
+                                <TextBlock Text="{DynamicResource categories.name}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="CategoryNameBox" Width="280" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource common.add}" Click="AddCategory_Click" />
+                                <Button Content="{DynamicResource common.update}" Click="UpdateCategory_Click" />
+                                <Button Content="{DynamicResource common.archive}" Click="ArchiveCategory_Click" />
+                                <Button Content="{DynamicResource common.restore}" Click="RestoreCategory_Click" />
+                                <Button Content="{DynamicResource common.new}" Click="NewCategory_Click" />
+                                <Button Content="{DynamicResource common.refresh}" Click="RefreshCategories_Click" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" x:Name="CategoriesGrid" SelectionChanged="CategoriesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColCategoryCode" Binding="{Binding Code}" Width="200" />
+                            <DataGridTextColumn x:Name="ColCategoryName" Binding="{Binding Name}" Width="*" />
+                            <DataGridCheckBoxColumn x:Name="ColCategoryArchived" Binding="{Binding IsArchived}" Width="130" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2" x:Name="CategoryImpactText" TextWrapping="Wrap" Margin="6" Opacity="0.8" />
+                </Grid>
+            </TabItem>
+
+            <!-- =========================== FAMILIES =========================== -->
+            <TabItem Header="{DynamicResource nav.families}" AutomationProperties.Name="{DynamicResource nav.families}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <WrapPanel>
+                        <TextBlock Text="{DynamicResource families.filter}" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="FamilyCategoryFilter" DisplayMemberPath="Code" Width="190"
+                                  SelectionChanged="FamilyCategoryFilter_SelectionChanged" />
+                        <TextBox x:Name="FamilySearchBox" Width="260" />
+                        <Button Content="{DynamicResource common.search}" Click="SearchFamilies_Click" />
+                        <Button Content="{DynamicResource common.clear}" Click="ClearFamilySearch_Click" />
+                    </WrapPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource families.form}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource families.category}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="FamilyCategoryBox" DisplayMemberPath="Code" Width="180" />
+                                <TextBlock Text="{DynamicResource families.code}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="FamilyCodeBox" Width="220" />
+                                <TextBlock Text="{DynamicResource families.serial}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="FamilySerialBox" Width="90" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource families.introducedBy}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="FamilyIntroducedByBox" Width="200" />
+                                <TextBlock Text="{DynamicResource families.recommendedBy}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="FamilyRecommendedByBox" Width="200" />
+                                <TextBlock Text="{DynamicResource families.date}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="FamilyDateBox" Width="130" ToolTip="yyyy-MM-dd" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource common.add}" Click="AddFamily_Click" />
+                                <Button Content="{DynamicResource common.update}" Click="UpdateFamily_Click" />
+                                <Button Content="{DynamicResource common.archive}" Click="ArchiveFamily_Click" />
+                                <Button Content="{DynamicResource common.restore}" Click="RestoreFamily_Click" />
+                                <Button Content="{DynamicResource common.new}" Click="NewFamily_Click" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="2" x:Name="FamiliesGrid" SelectionChanged="FamiliesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColFamilySerial" Binding="{Binding Family.Serial, Converter={StaticResource Serial}}" Width="80" />
+                            <DataGridTextColumn x:Name="ColFamilyCode" Binding="{Binding Family.Code}" Width="220" />
+                            <DataGridTextColumn x:Name="ColFamilyCategory" Binding="{Binding Category.Code}" Width="130" />
+                            <DataGridTextColumn x:Name="ColFamilyIntroducedBy" Binding="{Binding Family.IntroducedBy}" Width="170" />
+                            <DataGridTextColumn x:Name="ColFamilyRecommendedBy" Binding="{Binding Family.RecommendedBy}" Width="170" />
+                            <DataGridTextColumn x:Name="ColFamilyDate" Binding="{Binding Family.IntroducedOn, Converter={StaticResource DateIso}}" Width="120" />
+                            <DataGridTextColumn x:Name="ColFamilyNames" Binding="{Binding NameCount}" Width="90" />
+                            <DataGridTextColumn x:Name="ColFamilySelected" Binding="{Binding SelectedCount}" Width="90" />
+                            <DataGridCheckBoxColumn x:Name="ColFamilyArchived" Binding="{Binding Family.IsArchived}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="3" x:Name="FamilyImpactText" TextWrapping="Wrap" Margin="6" Opacity="0.8" />
+                </Grid>
+            </TabItem>
+
+            <!-- ============================= NAMES ============================= -->
+            <TabItem Header="{DynamicResource nav.names}" AutomationProperties.Name="{DynamicResource nav.names}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <WrapPanel>
+                        <TextBlock Text="{DynamicResource names.family}" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="NameCategoryFilter" DisplayMemberPath="Code" Width="170"
+                                  SelectionChanged="NameCategoryFilter_SelectionChanged" />
+                        <ComboBox x:Name="NameFamilyFilter" DisplayMemberPath="Family.Code" Width="240"
+                                  SelectionChanged="NameFamilyFilter_SelectionChanged" />
+                        <TextBox x:Name="NameSearchBox" Width="250" />
+                        <Button Content="{DynamicResource common.search}" Click="SearchNames_Click" />
+                        <Button Content="{DynamicResource common.clear}" Click="ClearNameSearch_Click" />
+                        <CheckBox x:Name="NameSelectedOnly" Content="{DynamicResource names.selectedOnly}"
+                                  VerticalAlignment="Center" Margin="12,0,0,0" Checked="NameSelectedOnly_Changed" Unchecked="NameSelectedOnly_Changed" />
+                    </WrapPanel>
+
+                    <Border Grid.Row="1" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource names.form}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource names.prefix}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePrefixBox" Width="130" />
+                                <TextBlock Text="{DynamicResource names.part1}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePart1Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBlock Text="{DynamicResource names.part2}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePart2Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBlock Text="{DynamicResource names.part3}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePart3Box" Width="150" TextChanged="NamePart_Changed" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource names.part4}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePart4Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBlock Text="{DynamicResource names.part5}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NamePart5Box" Width="150" TextChanged="NamePart_Changed" />
+                                <TextBlock Text="{DynamicResource names.suffix}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NameSuffixBox" Width="130" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource names.fullName}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="NameFullNameBox" Width="460" TextChanged="NameFullName_Changed" />
+                                <Button Content="{DynamicResource names.recompute}" Click="RecomputeFullName_Click" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource common.add}" Click="AddName_Click" />
+                                <Button Content="{DynamicResource common.update}" Click="UpdateName_Click" />
+                                <Button Content="{DynamicResource common.archive}" Click="ArchiveName_Click" />
+                                <Button Content="{DynamicResource common.restore}" Click="RestoreName_Click" />
+                                <Button Content="{DynamicResource common.new}" Click="NewName_Click" />
+                                <Button Content="{DynamicResource common.selected}" Click="SelectName_Click" />
+                                <Button Content="{DynamicResource common.clear}" Click="ClearNameSelection_Click" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="2" x:Name="NamesGrid" SelectionChanged="NamesGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColNameFull" Binding="{Binding FullName}" Width="*" />
+                            <DataGridTextColumn x:Name="ColNamePrefix" Binding="{Binding HonorificPrefix}" Width="130" />
+                            <DataGridTextColumn x:Name="ColNameSuffix" Binding="{Binding HonorificSuffix}" Width="130" />
+                            <DataGridCheckBoxColumn x:Name="ColNameSelected" Binding="{Binding IsSelected}" Width="90" />
+                            <DataGridCheckBoxColumn x:Name="ColNameArchived" Binding="{Binding IsArchived}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="3" x:Name="NameDiffText" TextWrapping="Wrap" Margin="6" Opacity="0.8" />
+                </Grid>
+            </TabItem>
+
+            <!-- =========================== SELECTION =========================== -->
+            <TabItem Header="{DynamicResource nav.selection}" AutomationProperties.Name="{DynamicResource nav.selection}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource selection.category}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="SelectionCategory" DisplayMemberPath="Code" Width="190"
+                                          SelectionChanged="SelectionCategory_SelectionChanged" />
+                                <TextBlock Text="{DynamicResource selection.family}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="SelectionFamily" DisplayMemberPath="Family.Code" Width="250" />
+                                <TextBlock Text="{DynamicResource selection.from}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="SelectionFromBox" Width="90" />
+                                <TextBlock Text="{DynamicResource selection.to}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="SelectionToBox" Width="90" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource selection.selectCategory}" Click="SelectWholeCategory_Click" />
+                                <Button Content="{DynamicResource selection.selectFamily}" Click="SelectWholeFamily_Click" />
+                                <Button Content="{DynamicResource selection.selectRange}" Click="SelectRange_Click" />
+                                <Button Content="{DynamicResource selection.clearRange}" Click="ClearRange_Click" />
+                                <Button Content="{DynamicResource selection.clearAll}" Click="ClearAllSelection_Click" />
+                            </WrapPanel>
+                            <TextBlock x:Name="SelectionCountText" FontSize="18" FontWeight="SemiBold" Margin="6,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Row="1" Text="{DynamicResource selection.list}" FontSize="18" FontWeight="SemiBold" Margin="6,12,0,0" />
+
+                    <DataGrid Grid.Row="2" x:Name="SelectedGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColSelName" Binding="{Binding Name.FullName}" Width="*" />
+                            <DataGridTextColumn x:Name="ColSelFamily" Binding="{Binding Family.Code}" Width="220" />
+                            <DataGridTextColumn x:Name="ColSelCategory" Binding="{Binding Category.Code}" Width="150" />
+                            <DataGridTextColumn x:Name="ColSelSerial" Binding="{Binding Family.Serial, Converter={StaticResource Serial}}" Width="90" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- =========================== NUMBERING =========================== -->
+            <TabItem Header="{DynamicResource nav.numbering}" AutomationProperties.Name="{DynamicResource nav.numbering}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource numbering.category}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="NumberingCategory" DisplayMemberPath="Code" Width="200" />
+                                <Button Content="{DynamicResource numbering.diagnose}" Click="DiagnoseNumbering_Click" />
+                                <Button Content="{DynamicResource numbering.preview}" Click="PreviewRenumber_Click" />
+                                <Button Content="{DynamicResource numbering.apply}" Click="ApplyRenumber_Click" />
+                                <Button Content="{DynamicResource numbering.undo}" Click="UndoRenumber_Click" />
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource numbering.warning}" TextWrapping="Wrap" Foreground="#8A5A00" Margin="6,4" />
+                            <TextBlock x:Name="NumberingDiagnosticsText" TextWrapping="Wrap" Margin="6,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Row="1" Text="{DynamicResource numbering.summary}" FontSize="18" FontWeight="SemiBold" Margin="6,12,0,0" />
+
+                    <DataGrid Grid.Row="2" x:Name="SerialChangesGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColChangeFamily" Binding="{Binding FamilyCode}" Width="*" />
+                            <DataGridTextColumn x:Name="ColChangeOld" Binding="{Binding OldSerial, Converter={StaticResource Serial}}" Width="140" />
+                            <DataGridTextColumn x:Name="ColChangeNew" Binding="{Binding NewSerial, Converter={StaticResource Serial}}" Width="140" />
+                            <DataGridCheckBoxColumn x:Name="ColChangeChanged" Binding="{Binding Changed}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- =========================== DOCUMENTS =========================== -->
+            <TabItem Header="{DynamicResource nav.documents}" AutomationProperties.Name="{DynamicResource nav.documents}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource documents.type}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="DocumentType" Width="320" SelectionChanged="DocumentType_SelectionChanged">
+                                    <ComboBoxItem Tag="MainList" Content="{DynamicResource documents.mainList}" />
+                                    <ComboBoxItem Tag="Index" Content="{DynamicResource documents.index}" />
+                                    <ComboBoxItem Tag="Labels" Content="{DynamicResource documents.labels}" />
+                                    <ComboBoxItem Tag="Envelope" Content="{DynamicResource documents.envelope}" />
+                                    <ComboBoxItem Tag="MissingNumbers" Content="{DynamicResource documents.missing}" />
+                                </ComboBox>
+                                <TextBlock Text="{DynamicResource documents.category}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="DocumentCategory" DisplayMemberPath="Code" Width="190" />
+                                <TextBlock x:Name="DocumentPresetLabel" Text="{DynamicResource documents.preset}" Style="{StaticResource FieldLabel}" />
+                                <ComboBox x:Name="DocumentPreset" DisplayMemberPath="DisplayName" Width="300" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Button Content="{DynamicResource documents.preview}" Click="PreviewDocument_Click" />
+                                <Button Content="{DynamicResource documents.pdf}" Click="ExportPdf_Click" />
+                                <Button Content="{DynamicResource documents.docx}" Click="ExportDocx_Click" />
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource documents.output}" FontWeight="SemiBold" Margin="6,8,0,0" />
+                            <TextBlock x:Name="DocumentOutputText" Opacity="0.75" Margin="6,2,0,0" TextWrapping="Wrap" />
+                            <TextBlock x:Name="DocumentStatusText" Margin="6,8,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ============================ BACKUP ============================ -->
+            <TabItem Header="{DynamicResource nav.backup}" AutomationProperties.Name="{DynamicResource nav.backup}">
+                <Grid Margin="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <WrapPanel>
+                                <TextBlock Text="{DynamicResource backup.label}" Style="{StaticResource FieldLabel}" />
+                                <TextBox x:Name="BackupLabelBox" Width="280" />
+                                <Button Content="{DynamicResource backup.create}" Click="CreateBackup_Click" />
+                                <Button Content="{DynamicResource backup.restore}" Click="RestoreBackup_Click" />
+                                <Button Content="{DynamicResource backup.verify}" Click="VerifyBackup_Click" />
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource backup.path}" FontWeight="SemiBold" Margin="6,8,0,0" />
+                            <TextBlock x:Name="BackupPathText" Opacity="0.75" Margin="6,2,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" x:Name="BackupsGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColBackupName" Binding="{Binding FileName}" Width="*" />
+                            <DataGridTextColumn x:Name="ColBackupCreated" Binding="{Binding CreatedAt, Converter={StaticResource Timestamp}}" Width="170" />
+                            <DataGridTextColumn x:Name="ColBackupSize" Binding="{Binding SizeBytes, Converter={StaticResource Bytes}}" Width="110" />
+                            <DataGridTextColumn x:Name="ColBackupHash" Binding="{Binding Sha256}" Width="330" />
+                            <DataGridCheckBoxColumn x:Name="ColBackupIntegrity" Binding="{Binding IntegrityOk}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- =========================== SETTINGS =========================== -->
+            <TabItem Header="{DynamicResource nav.settings}" AutomationProperties.Name="{DynamicResource nav.settings}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16" MaxWidth="980" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource settings.language}" FontSize="18" FontWeight="SemiBold" />
+                                <WrapPanel Margin="0,8">
+                                    <Button Content="العربية" Click="Arabic_Click" MinWidth="120" />
+                                    <Button Content="English" Click="English_Click" MinWidth="120" />
+                                </WrapPanel>
+                                <TextBlock Text="{DynamicResource settings.hint}" TextWrapping="Wrap" Opacity="0.8" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource settings.database}" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock x:Name="SettingsDatabasePathText" TextWrapping="Wrap" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource settings.about}" FontSize="18" FontWeight="SemiBold" />
+                                <TextBlock Text="{DynamicResource settings.version}" Margin="0,8,0,0" />
+                                <TextBlock x:Name="SettingsVersionText" />
+                                <TextBlock Text="DawatiHub by Deveg — دعوتي" Margin="0,10,0,0" Opacity="0.75" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="#EEF1F5" BorderBrush="#D8DEE6" BorderThickness="0,1,0,0" Padding="12,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Text="{DynamicResource status.ready}" />
+                <TextBlock Grid.Column="1" x:Name="StatusSelectedText" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

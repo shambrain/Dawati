@@ -1,0 +1,222 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="app.title">دعوتي — DawatiHub by Deveg</sys:String>
+    <sys:String x:Key="app.subtitle">دعوات الزواج وترتيب الأسماء</sys:String>
+
+    <sys:String x:Key="nav.home">الرئيسية</sys:String>
+    <sys:String x:Key="nav.categories">الفئات</sys:String>
+    <sys:String x:Key="nav.families">العائلات</sys:String>
+    <sys:String x:Key="nav.names">الأسماء</sys:String>
+    <sys:String x:Key="nav.selection">الاختيار</sys:String>
+    <sys:String x:Key="nav.numbering">الترقيم</sys:String>
+    <sys:String x:Key="nav.documents">المستندات</sys:String>
+    <sys:String x:Key="nav.backup">النسخ الاحتياطي</sys:String>
+    <sys:String x:Key="nav.settings">الإعدادات</sys:String>
+
+    <sys:String x:Key="common.add">إضافة</sys:String>
+    <sys:String x:Key="common.update">تحديث</sys:String>
+    <sys:String x:Key="common.archive">أرشفة</sys:String>
+    <sys:String x:Key="common.restore">استعادة</sys:String>
+    <sys:String x:Key="common.new">جديد</sys:String>
+    <sys:String x:Key="common.refresh">تحديث القائمة</sys:String>
+    <sys:String x:Key="common.save">حفظ</sys:String>
+    <sys:String x:Key="common.cancel">إلغاء</sys:String>
+    <sys:String x:Key="common.close">إغلاق</sys:String>
+    <sys:String x:Key="common.search">بحث</sys:String>
+    <sys:String x:Key="common.clear">مسح</sys:String>
+    <sys:String x:Key="common.ok">موافق</sys:String>
+    <sys:String x:Key="common.yes">نعم</sys:String>
+    <sys:String x:Key="common.no">لا</sys:String>
+    <sys:String x:Key="common.none">لا يوجد</sys:String>
+    <sys:String x:Key="common.all">الكل</sys:String>
+    <sys:String x:Key="common.selected">المختار</sys:String>
+    <sys:String x:Key="common.export">تصدير</sys:String>
+    <sys:String x:Key="common.preview">معاينة</sys:String>
+    <sys:String x:Key="common.apply">تطبيق</sys:String>
+    <sys:String x:Key="common.undo">تراجع</sys:String>
+    <sys:String x:Key="common.confirm">تأكيد</sys:String>
+    <sys:String x:Key="common.delete">حذف</sys:String>
+    <sys:String x:Key="common.open">فتح</sys:String>
+    <sys:String x:Key="common.error">خطأ</sys:String>
+    <sys:String x:Key="common.success">تم</sys:String>
+    <sys:String x:Key="common.loading">جارٍ التحميل…</sys:String>
+
+    <sys:String x:Key="home.welcome">مرحباً بك في دعوتي</sys:String>
+    <sys:String x:Key="home.intro">أدخل العائلات والأسماء، واختر من تريد طباعته، وحافظ على سلامة أرقام التسلسل، ثم أنتج كشوف A4 والملصقات والظروف.</sys:String>
+    <sys:String x:Key="home.categories">الفئات</sys:String>
+    <sys:String x:Key="home.families">العائلات</sys:String>
+    <sys:String x:Key="home.names">الأسماء</sys:String>
+    <sys:String x:Key="home.selected">الأسماء المختارة</sys:String>
+    <sys:String x:Key="home.integrity">سلامة قاعدة البيانات</sys:String>
+    <sys:String x:Key="home.database">ملف قاعدة البيانات</sys:String>
+    <sys:String x:Key="home.audit">آخر العمليات</sys:String>
+    <sys:String x:Key="home.quick">إجراءات سريعة</sys:String>
+    <sys:String x:Key="home.quickHint">استخدم التبويبات أعلاه للعمل اليومي.</sys:String>
+
+    <sys:String x:Key="audit.title">آخر العمليات</sys:String>
+    <sys:String x:Key="audit.time">الوقت</sys:String>
+    <sys:String x:Key="audit.action">الإجراء</sys:String>
+    <sys:String x:Key="audit.summary">الملخص</sys:String>
+
+    <sys:String x:Key="categories.code">رمز الفئة</sys:String>
+    <sys:String x:Key="categories.name">اسم الفئة</sys:String>
+    <sys:String x:Key="categories.archived">مؤرشفة</sys:String>
+    <sys:String x:Key="categories.impact">أثر الأرشفة</sys:String>
+    <sys:String x:Key="categories.form">بيانات الفئة</sys:String>
+
+    <sys:String x:Key="families.category">الفئة</sys:String>
+    <sys:String x:Key="families.code">اسم العائلة</sys:String>
+    <sys:String x:Key="families.serial">تسلسل</sys:String>
+    <sys:String x:Key="families.introducedBy">ادخلت بواسطة</sys:String>
+    <sys:String x:Key="families.recommendedBy">بمعرفة</sys:String>
+    <sys:String x:Key="families.date">تاريخ الإدخال</sys:String>
+    <sys:String x:Key="families.names">الأسماء</sys:String>
+    <sys:String x:Key="families.selected">المختار</sys:String>
+    <sys:String x:Key="families.filter">تصفية حسب الفئة</sys:String>
+    <sys:String x:Key="families.form">بيانات العائلة</sys:String>
+
+    <sys:String x:Key="names.family">العائلة</sys:String>
+    <sys:String x:Key="names.fullName">الاسم الكامل</sys:String>
+    <sys:String x:Key="names.part1">الجزء الأول</sys:String>
+    <sys:String x:Key="names.part2">الجزء الثاني</sys:String>
+    <sys:String x:Key="names.part3">الجزء الثالث</sys:String>
+    <sys:String x:Key="names.part4">الجزء الرابع</sys:String>
+    <sys:String x:Key="names.part5">الجزء الخامس</sys:String>
+    <sys:String x:Key="names.prefix">اللقب قبل الاسم</sys:String>
+    <sys:String x:Key="names.suffix">اللقب بعد الاسم</sys:String>
+    <sys:String x:Key="names.recompute">إعادة تركيب الاسم الكامل</sys:String>
+    <sys:String x:Key="names.diff">الاسم المحفوظ والاسم المعاد تركيبه</sys:String>
+    <sys:String x:Key="names.stored">المحفوظ</sys:String>
+    <sys:String x:Key="names.composed">المعاد تركيبه</sys:String>
+    <sys:String x:Key="names.useComposed">استخدام المعاد تركيبه</sys:String>
+    <sys:String x:Key="names.keepStored">الإبقاء على المحفوظ</sys:String>
+    <sys:String x:Key="names.selectedOnly">المختار فقط</sys:String>
+    <sys:String x:Key="names.search">البحث في الأسماء</sys:String>
+    <sys:String x:Key="names.form">بيانات الاسم</sys:String>
+
+    <sys:String x:Key="selection.category">الفئة</sys:String>
+    <sys:String x:Key="selection.family">العائلة</sys:String>
+    <sys:String x:Key="selection.from">من تسلسل</sys:String>
+    <sys:String x:Key="selection.to">إلى تسلسل</sys:String>
+    <sys:String x:Key="selection.selectCategory">اختيار الفئة كاملة</sys:String>
+    <sys:String x:Key="selection.selectFamily">اختيار العائلة</sys:String>
+    <sys:String x:Key="selection.selectRange">اختيار نطاق التسلسل</sys:String>
+    <sys:String x:Key="selection.clearRange">مسح نطاق التسلسل</sys:String>
+    <sys:String x:Key="selection.clearAll">مسح كل الاختيار</sys:String>
+    <sys:String x:Key="selection.count">الأسماء المختارة</sys:String>
+    <sys:String x:Key="selection.list">الاختيار الحالي</sys:String>
+
+    <sys:String x:Key="numbering.category">الفئة</sys:String>
+    <sys:String x:Key="numbering.diagnose">فحص الترقيم</sys:String>
+    <sys:String x:Key="numbering.preview">معاينة إعادة الترقيم</sys:String>
+    <sys:String x:Key="numbering.apply">تطبيق إعادة الترقيم</sys:String>
+    <sys:String x:Key="numbering.undo">تراجع عن آخر إعادة ترقيم</sys:String>
+    <sys:String x:Key="numbering.family">العائلة</sys:String>
+    <sys:String x:Key="numbering.old">التسلسل القديم</sys:String>
+    <sys:String x:Key="numbering.new">التسلسل الجديد</sys:String>
+    <sys:String x:Key="numbering.changed">متغير</sys:String>
+    <sys:String x:Key="numbering.clean">الترقيم سليم.</sys:String>
+    <sys:String x:Key="numbering.summary">الملخص</sys:String>
+    <sys:String x:Key="numbering.warning">هذا يعيد ترقيم كل عائلات الفئة من 1 إلى ن. راجع المعاينة قبل التطبيق.</sys:String>
+    <sys:String x:Key="numbering.noUndo">لا توجد عملية إعادة ترقيم يمكن التراجع عنها.</sys:String>
+
+    <sys:String x:Key="documents.type">المستند</sys:String>
+    <sys:String x:Key="documents.category">تصفية الفئة</sys:String>
+    <sys:String x:Key="documents.preset">مقاس الملصقات</sys:String>
+    <sys:String x:Key="documents.preview">معاينة PDF</sys:String>
+    <sys:String x:Key="documents.pdf">تصدير PDF</sys:String>
+    <sys:String x:Key="documents.docx">تصدير Word قابل للتعديل</sys:String>
+    <sys:String x:Key="documents.status">حالة المستند</sys:String>
+    <sys:String x:Key="documents.mainList">الكشف (صفحة لكل عائلة)</sys:String>
+    <sys:String x:Key="documents.index">الفهرس</sys:String>
+    <sys:String x:Key="documents.labels">الملصقات</sys:String>
+    <sys:String x:Key="documents.envelope">الظرف</sys:String>
+    <sys:String x:Key="documents.missing">تقرير الأرقام الناقصة</sys:String>
+    <sys:String x:Key="documents.output">مجلد الإخراج</sys:String>
+
+    <sys:String x:Key="backup.create">إنشاء نسخة احتياطية</sys:String>
+    <sys:String x:Key="backup.restore">استعادة المحدد</sys:String>
+    <sys:String x:Key="backup.verify">التحقق من المحدد</sys:String>
+    <sys:String x:Key="backup.list">النسخ الاحتياطية</sys:String>
+    <sys:String x:Key="backup.path">مجلد النسخ الاحتياطي</sys:String>
+    <sys:String x:Key="backup.created">تاريخ الإنشاء</sys:String>
+    <sys:String x:Key="backup.size">الحجم</sys:String>
+    <sys:String x:Key="backup.hash">SHA-256</sys:String>
+    <sys:String x:Key="backup.integrity">السلامة</sys:String>
+    <sys:String x:Key="backup.confirmRestore">الاستعادة تستبدل قاعدة البيانات الحالية، مع الاحتفاظ بنسخة أمان أولاً. هل تريد المتابعة؟</sys:String>
+    <sys:String x:Key="backup.none">لا توجد نسخ احتياطية بعد.</sys:String>
+    <sys:String x:Key="backup.label">اسم النسخة (اختياري)</sys:String>
+
+    <sys:String x:Key="settings.language">لغة التطبيق</sys:String>
+    <sys:String x:Key="settings.database">ملف قاعدة البيانات</sys:String>
+    <sys:String x:Key="settings.about">حول التطبيق</sys:String>
+    <sys:String x:Key="settings.version">الإصدار</sys:String>
+    <sys:String x:Key="settings.hint">تغيير اللغة يغيّر الواجهة فقط، ولا يغيّر الأسماء المحفوظة أو التواريخ أو محتوى الطباعة.</sys:String>
+
+    <sys:String x:Key="language.title">اختر اللغة</sys:String>
+    <sys:String x:Key="language.prompt">اختر لغة التطبيق — Choose the application language</sys:String>
+    <sys:String x:Key="language.arabic">العربية</sys:String>
+    <sys:String x:Key="language.english">English</sys:String>
+    <sys:String x:Key="language.continue">متابعة</sys:String>
+
+    <sys:String x:Key="validation.required">هذا الحقل مطلوب.</sys:String>
+    <sys:String x:Key="validation.duplicate">هذه القيمة موجودة بالفعل.</sys:String>
+    <sys:String x:Key="validation.serial.positive">يجب أن يكون التسلسل رقماً صحيحاً من 1 أو أكثر.</sys:String>
+    <sys:String x:Key="validation.serial.whole">يجب أن يكون التسلسل رقماً صحيحاً.</sys:String>
+    <sys:String x:Key="validation.range.invalid">لا يجوز أن يكون بداية النطاق أكبر من نهايته.</sys:String>
+    <sys:String x:Key="validation.hasDependents">توجد سجلات مرتبطة، لذلك لا يمكن الأرشفة أو التراجع.</sys:String>
+
+    <sys:String x:Key="msg.saved">تم الحفظ.</sys:String>
+    <sys:String x:Key="msg.archived">تمت الأرشفة، ولم يُحذف أي سجل.</sys:String>
+    <sys:String x:Key="msg.restored">تمت الاستعادة.</sys:String>
+    <sys:String x:Key="msg.confirmArchive">أرشفة هذا العنصر؟ لن تُحذف الأسماء المرتبطة.</sys:String>
+    <sys:String x:Key="msg.confirmRenumber">تطبيق إعادة الترقيم؟ يجب أن تطابق المعاينة تماماً. تُنفّذ في معاملة واحدة ويمكن التراجع عنها.</sys:String>
+    <sys:String x:Key="msg.noSelection">لا توجد أسماء مختارة.</sys:String>
+    <sys:String x:Key="msg.selectRow">اختر صفاً أولاً.</sys:String>
+    <sys:String x:Key="msg.fullNameDiffers">الاسم الكامل المحفوظ يختلف عن الاسم المعاد تركيبه.</sys:String>
+    <sys:String x:Key="msg.integrityOk">فحص سلامة قاعدة البيانات ناجح.</sys:String>
+    <sys:String x:Key="msg.integrityFail">فحص سلامة قاعدة البيانات فشل.</sys:String>
+    <sys:String x:Key="msg.backupCreated">تم إنشاء النسخة الاحتياطية والتحقق منها.</sys:String>
+    <sys:String x:Key="msg.restoreDone">تمت الاستعادة، مع الاحتفاظ بنسخة أمان من قاعدة البيانات السابقة.</sys:String>
+    <sys:String x:Key="msg.exportDone">تم تصدير المستند.</sys:String>
+    <sys:String x:Key="msg.exportFailed">تعذر تصدير المستند.</sys:String>
+    <sys:String x:Key="msg.pdfMissing">لم يتم إنشاء ملف PDF.</sys:String>
+    <sys:String x:Key="msg.renumbered">تم تطبيق إعادة الترقيم وتسجيلها للتراجع.</sys:String>
+    <sys:String x:Key="msg.undone">تم التراجع عن آخر إعادة ترقيم.</sys:String>
+    <sys:String x:Key="msg.nothingToUndo">لا توجد عملية إعادة ترقيم يمكن التراجع عنها.</sys:String>
+    <sys:String x:Key="msg.duplicateName">يوجد اسم مطابق تماماً داخل هذه العائلة.</sys:String>
+    <sys:String x:Key="msg.error">فشلت العملية.</sys:String>
+    <sys:String x:Key="msg.confirmClearSelection">مسح كل الاختيار؟</sys:String>
+    <sys:String x:Key="msg.startupFailed">تعذر تشغيل دعوتي.</sys:String>
+    <sys:String x:Key="msg.invalidDate">استخدم صيغة التاريخ yyyy-MM-dd.</sys:String>
+    <sys:String x:Key="msg.exportedTo">تم التصدير إلى</sys:String>
+
+    <!-- تسميات إجراءات سجل العمليات. يبقى الملخص المخزَّن بالإنجليزية، وتعرض الواجهة اسم الإجراء مترجَماً. -->
+    <sys:String x:Key="audit.category.create">إنشاء فئة</sys:String>
+    <sys:String x:Key="audit.category.update">تحديث فئة</sys:String>
+    <sys:String x:Key="audit.category.archive">أرشفة فئة</sys:String>
+    <sys:String x:Key="audit.category.restore">استعادة فئة</sys:String>
+    <sys:String x:Key="audit.family.create">إضافة عائلة</sys:String>
+    <sys:String x:Key="audit.family.update">تحديث عائلة</sys:String>
+    <sys:String x:Key="audit.family.archive">أرشفة عائلة</sys:String>
+    <sys:String x:Key="audit.family.restore">استعادة عائلة</sys:String>
+    <sys:String x:Key="audit.name.create">إضافة اسم</sys:String>
+    <sys:String x:Key="audit.name.update">تحديث اسم</sys:String>
+    <sys:String x:Key="audit.name.archive">أرشفة اسم</sys:String>
+    <sys:String x:Key="audit.name.restore">استعادة اسم</sys:String>
+    <sys:String x:Key="audit.selection.category.select">اختيار فئة</sys:String>
+    <sys:String x:Key="audit.selection.category.clear">إلغاء اختيار فئة</sys:String>
+    <sys:String x:Key="audit.selection.family.select">اختيار عائلة</sys:String>
+    <sys:String x:Key="audit.selection.family.clear">إلغاء اختيار عائلة</sys:String>
+    <sys:String x:Key="audit.selection.range.select">اختيار نطاق</sys:String>
+    <sys:String x:Key="audit.selection.range.clear">إلغاء اختيار نطاق</sys:String>
+    <sys:String x:Key="audit.selection.clear">مسح الاختيار</sys:String>
+    <sys:String x:Key="audit.serial.renumber">إعادة الترقيم</sys:String>
+    <sys:String x:Key="audit.serial.undo">التراجع عن الترقيم</sys:String>
+    <sys:String x:Key="audit.import.complete">استيراد البيانات القديمة</sys:String>
+
+    <sys:String x:Key="status.ready">جاهز</sys:String>
+    <sys:String x:Key="status.selected">المختار</sys:String>
+</ResourceDictionary>

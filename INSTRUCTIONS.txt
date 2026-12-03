@@ -1,0 +1,12 @@
+
+Read and execute the complete DAWATIHUB_BY_DEVEG_NEW_LAPTOP_MASTER_DIRECTIVE.md.
+
+Treat it as the controlling project instruction together with AGENTS.md and the existing evidence.
+
+First protect and clone the original Marriage environment and its database. Never experiment on the original installation.
+
+Do not waste time on missing optional MCPs such as FigCraft. Use the best verified native development technologies available.
+
+Continue autonomously through investigation, cloning, implementation, testing and delivery. Preserve existing progress, make meaningful local commits, and synchronize sanitized source changes to the Dawati GitHub repository through a feature branch and reviewable pull request.
+
+Do not claim completion without working software and actual test evidence.

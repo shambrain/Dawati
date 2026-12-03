@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DawatiHub.Application</RootNamespace>
+    <AssemblyName>DawatiHub.Application</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DawatiHub.Domain\DawatiHub.Domain.csproj" />
+  </ItemGroup>
+</Project>

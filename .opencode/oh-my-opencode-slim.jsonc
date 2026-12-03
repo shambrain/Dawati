@@ -1,0 +1,76 @@
+{
+  "agents": {
+    "orchestrator": {
+      "skills_include_local": true,
+      "skills_add": [
+        "verification-planning",
+        "deepwork",
+        "codemap",
+        "step-back"
+      ]
+    },
+    "legacy-analyst": {
+      "description": "Evidence-first analyst of the Marriage Invitation / Name Arrangement legacy application and its workflows.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@legacy-analyst — Delegate when the team needs complete archive/PB workflow reconstruction, screen/menu inventories, DataWindow behavior or source evidence. Do not use for implementation based only on assumptions; first require source export and evidence labels."
+    },
+    "powerbuilder-miner": {
+      "description": "PowerBuilder 6 PBL/PBD and DataWindow source recovery and object-diff specialist.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@powerbuilder-miner — Delegate for PB6 source export, PBL object inventories, PowerScript/DataWindow analysis, object-by-object build diffs and legacy print-property extraction. Use only read-only workflows on copies."
+    },
+    "database-guardian": {
+      "description": "Protects historical SQL Anywhere snapshots and verifies schema, data integrity and migration safety.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@database-guardian — Delegate before any DB open, schema design, import/export, trigger rewrite, database migration, snapshot selection or backup change. This agent has veto authority over unsafe DB operations."
+    },
+    "migration-engineer": {
+      "description": "Builds deterministic, idempotent migration pipelines and reconciles every historical row.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@migration-engineer — Delegate after database-guardian has approved the extraction format and field map. Use for staging schemas, importers, migrations, row-hash reconciliation and rollback behavior."
+    },
+    "product-architect": {
+      "description": "Designs a maintainable local-first desktop architecture and preserves business capability without overengineering.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@product-architect — Delegate when the team needs domain boundaries, data model, solution structure, cross-platform strategy, local-first architecture or a documented decision before implementation."
+    },
+    "arabic-ux-specialist": {
+      "description": "Owns fluent Arabic/English localization, RTL/BiDi behavior, accessible workflows and novice-friendly UX.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@arabic-ux-specialist — Delegate for language architecture, Arabic terminology, RTL forms, localization coverage, accessibility and usability testing. Involve this agent before UI architecture is frozen."
+    },
+    "document-engineer": {
+      "description": "Rebuilds legacy print layouts and engineers accurate A4, label, envelope, PDF and editable Word exports.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@document-engineer — Delegate for DataWindow/report recovery, A4 page setup, label/envelope geometry, PDF/DOCX output, RTL document rendering and print golden tests."
+    },
+    "qa-regression": {
+      "description": "Verifies legacy parity, data integrity, bilingual UI, rendering, packaging and restore behavior.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@qa-regression — Delegate after each vertical slice, migration mapping, RTL prototype, report implementation and release candidate. Review work independently; do not author tests that merely restate implementation assumptions."
+    },
+    "security-reviewer": {
+      "description": "Reviews data privacy, embedded credentials, local storage, backups, repository hygiene and release safety.",
+      "model": "deepseek/deepseek-flash",
+      "variant": "high",
+      "skills_include_local": true,
+      "orchestratorPrompt": "@security-reviewer — Delegate before remote publication, any external integration, release packaging, authentication/secrets work, backup design and any operation that touches historical/private records."
+    }
+  }
+}

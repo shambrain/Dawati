@@ -1,0 +1,222 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="app.title">DawatiHub by Deveg</sys:String>
+    <sys:String x:Key="app.subtitle">Marriage invitations and name arrangement</sys:String>
+
+    <sys:String x:Key="nav.home">Home</sys:String>
+    <sys:String x:Key="nav.categories">Categories</sys:String>
+    <sys:String x:Key="nav.families">Families</sys:String>
+    <sys:String x:Key="nav.names">Names</sys:String>
+    <sys:String x:Key="nav.selection">Selection</sys:String>
+    <sys:String x:Key="nav.numbering">Numbering</sys:String>
+    <sys:String x:Key="nav.documents">Documents</sys:String>
+    <sys:String x:Key="nav.backup">Backup</sys:String>
+    <sys:String x:Key="nav.settings">Settings</sys:String>
+
+    <sys:String x:Key="common.add">Add</sys:String>
+    <sys:String x:Key="common.update">Update</sys:String>
+    <sys:String x:Key="common.archive">Archive</sys:String>
+    <sys:String x:Key="common.restore">Restore</sys:String>
+    <sys:String x:Key="common.new">New</sys:String>
+    <sys:String x:Key="common.refresh">Refresh</sys:String>
+    <sys:String x:Key="common.save">Save</sys:String>
+    <sys:String x:Key="common.cancel">Cancel</sys:String>
+    <sys:String x:Key="common.close">Close</sys:String>
+    <sys:String x:Key="common.search">Search</sys:String>
+    <sys:String x:Key="common.clear">Clear</sys:String>
+    <sys:String x:Key="common.ok">OK</sys:String>
+    <sys:String x:Key="common.yes">Yes</sys:String>
+    <sys:String x:Key="common.no">No</sys:String>
+    <sys:String x:Key="common.none">None</sys:String>
+    <sys:String x:Key="common.all">All</sys:String>
+    <sys:String x:Key="common.selected">Selected</sys:String>
+    <sys:String x:Key="common.export">Export</sys:String>
+    <sys:String x:Key="common.preview">Preview</sys:String>
+    <sys:String x:Key="common.apply">Apply</sys:String>
+    <sys:String x:Key="common.undo">Undo</sys:String>
+    <sys:String x:Key="common.confirm">Confirm</sys:String>
+    <sys:String x:Key="common.delete">Delete</sys:String>
+    <sys:String x:Key="common.open">Open</sys:String>
+    <sys:String x:Key="common.error">Error</sys:String>
+    <sys:String x:Key="common.success">Done</sys:String>
+    <sys:String x:Key="common.loading">Loading…</sys:String>
+
+    <sys:String x:Key="home.welcome">Welcome to DawatiHub</sys:String>
+    <sys:String x:Key="home.intro">Enter families and names, choose who to print, keep serial numbers healthy, and produce A4 lists, labels and envelopes.</sys:String>
+    <sys:String x:Key="home.categories">Categories</sys:String>
+    <sys:String x:Key="home.families">Families</sys:String>
+    <sys:String x:Key="home.names">Names</sys:String>
+    <sys:String x:Key="home.selected">Selected names</sys:String>
+    <sys:String x:Key="home.integrity">Database integrity</sys:String>
+    <sys:String x:Key="home.database">Database file</sys:String>
+    <sys:String x:Key="home.audit">Recent activity</sys:String>
+    <sys:String x:Key="home.quick">Quick actions</sys:String>
+    <sys:String x:Key="home.quickHint">Use the tabs above for day-to-day work.</sys:String>
+
+    <sys:String x:Key="audit.title">Recent activity</sys:String>
+    <sys:String x:Key="audit.time">Time</sys:String>
+    <sys:String x:Key="audit.action">Action</sys:String>
+    <sys:String x:Key="audit.summary">Summary</sys:String>
+
+    <sys:String x:Key="categories.code">Category code</sys:String>
+    <sys:String x:Key="categories.name">Category name</sys:String>
+    <sys:String x:Key="categories.archived">Archived</sys:String>
+    <sys:String x:Key="categories.impact">Archive impact</sys:String>
+    <sys:String x:Key="categories.form">Category details</sys:String>
+
+    <sys:String x:Key="families.category">Category</sys:String>
+    <sys:String x:Key="families.code">Family code</sys:String>
+    <sys:String x:Key="families.serial">Serial</sys:String>
+    <sys:String x:Key="families.introducedBy">Introduced by</sys:String>
+    <sys:String x:Key="families.recommendedBy">Recommended by</sys:String>
+    <sys:String x:Key="families.date">Entry date</sys:String>
+    <sys:String x:Key="families.names">Names</sys:String>
+    <sys:String x:Key="families.selected">Selected</sys:String>
+    <sys:String x:Key="families.filter">Filter by category</sys:String>
+    <sys:String x:Key="families.form">Family details</sys:String>
+
+    <sys:String x:Key="names.family">Family</sys:String>
+    <sys:String x:Key="names.fullName">Full name</sys:String>
+    <sys:String x:Key="names.part1">First part</sys:String>
+    <sys:String x:Key="names.part2">Second part</sys:String>
+    <sys:String x:Key="names.part3">Third part</sys:String>
+    <sys:String x:Key="names.part4">Fourth part</sys:String>
+    <sys:String x:Key="names.part5">Fifth part</sys:String>
+    <sys:String x:Key="names.prefix">Honorific before</sys:String>
+    <sys:String x:Key="names.suffix">Honorific after</sys:String>
+    <sys:String x:Key="names.recompute">Recompute full name</sys:String>
+    <sys:String x:Key="names.diff">Stored and recomputed names</sys:String>
+    <sys:String x:Key="names.stored">Stored</sys:String>
+    <sys:String x:Key="names.composed">Recomputed</sys:String>
+    <sys:String x:Key="names.useComposed">Use recomputed</sys:String>
+    <sys:String x:Key="names.keepStored">Keep stored</sys:String>
+    <sys:String x:Key="names.selectedOnly">Selected only</sys:String>
+    <sys:String x:Key="names.search">Search names</sys:String>
+    <sys:String x:Key="names.form">Name details</sys:String>
+
+    <sys:String x:Key="selection.category">Category</sys:String>
+    <sys:String x:Key="selection.family">Family</sys:String>
+    <sys:String x:Key="selection.from">From serial</sys:String>
+    <sys:String x:Key="selection.to">To serial</sys:String>
+    <sys:String x:Key="selection.selectCategory">Select whole category</sys:String>
+    <sys:String x:Key="selection.selectFamily">Select family</sys:String>
+    <sys:String x:Key="selection.selectRange">Select serial range</sys:String>
+    <sys:String x:Key="selection.clearRange">Clear serial range</sys:String>
+    <sys:String x:Key="selection.clearAll">Clear all selection</sys:String>
+    <sys:String x:Key="selection.count">Selected names</sys:String>
+    <sys:String x:Key="selection.list">Current selection</sys:String>
+
+    <sys:String x:Key="numbering.category">Category</sys:String>
+    <sys:String x:Key="numbering.diagnose">Check numbering</sys:String>
+    <sys:String x:Key="numbering.preview">Preview renumber</sys:String>
+    <sys:String x:Key="numbering.apply">Apply renumber</sys:String>
+    <sys:String x:Key="numbering.undo">Undo last renumber</sys:String>
+    <sys:String x:Key="numbering.family">Family</sys:String>
+    <sys:String x:Key="numbering.old">Old serial</sys:String>
+    <sys:String x:Key="numbering.new">New serial</sys:String>
+    <sys:String x:Key="numbering.changed">Changed</sys:String>
+    <sys:String x:Key="numbering.clean">Numbering is clean.</sys:String>
+    <sys:String x:Key="numbering.summary">Summary</sys:String>
+    <sys:String x:Key="numbering.warning">This renumbers every family in the category to 1..N. Review the preview before applying.</sys:String>
+    <sys:String x:Key="numbering.noUndo">There is no renumber operation to undo.</sys:String>
+
+    <sys:String x:Key="documents.type">Document</sys:String>
+    <sys:String x:Key="documents.category">Category filter</sys:String>
+    <sys:String x:Key="documents.preset">Label stock</sys:String>
+    <sys:String x:Key="documents.preview">Preview PDF</sys:String>
+    <sys:String x:Key="documents.pdf">Export PDF</sys:String>
+    <sys:String x:Key="documents.docx">Export editable Word</sys:String>
+    <sys:String x:Key="documents.status">Document status</sys:String>
+    <sys:String x:Key="documents.mainList">Main list (one page per family)</sys:String>
+    <sys:String x:Key="documents.index">Index</sys:String>
+    <sys:String x:Key="documents.labels">Labels</sys:String>
+    <sys:String x:Key="documents.envelope">Envelope</sys:String>
+    <sys:String x:Key="documents.missing">Missing numbers report</sys:String>
+    <sys:String x:Key="documents.output">Output folder</sys:String>
+
+    <sys:String x:Key="backup.create">Create backup</sys:String>
+    <sys:String x:Key="backup.restore">Restore selected</sys:String>
+    <sys:String x:Key="backup.verify">Verify selected</sys:String>
+    <sys:String x:Key="backup.list">Backups</sys:String>
+    <sys:String x:Key="backup.path">Backup folder</sys:String>
+    <sys:String x:Key="backup.created">Created</sys:String>
+    <sys:String x:Key="backup.size">Size</sys:String>
+    <sys:String x:Key="backup.hash">SHA-256</sys:String>
+    <sys:String x:Key="backup.integrity">Integrity</sys:String>
+    <sys:String x:Key="backup.confirmRestore">Restoring replaces the current database. A safety copy is kept first. Continue?</sys:String>
+    <sys:String x:Key="backup.none">No backups yet.</sys:String>
+    <sys:String x:Key="backup.label">Backup label (optional)</sys:String>
+
+    <sys:String x:Key="settings.language">Application language</sys:String>
+    <sys:String x:Key="settings.database">Database file</sys:String>
+    <sys:String x:Key="settings.about">About</sys:String>
+    <sys:String x:Key="settings.version">Version</sys:String>
+    <sys:String x:Key="settings.hint">The language switch changes the interface only. It never changes stored names, dates or printed content.</sys:String>
+
+    <sys:String x:Key="language.title">Choose your language</sys:String>
+    <sys:String x:Key="language.prompt">اختر لغة التطبيق — Choose the application language</sys:String>
+    <sys:String x:Key="language.arabic">العربية</sys:String>
+    <sys:String x:Key="language.english">English</sys:String>
+    <sys:String x:Key="language.continue">Continue</sys:String>
+
+    <sys:String x:Key="validation.required">This field is required.</sys:String>
+    <sys:String x:Key="validation.duplicate">This value already exists.</sys:String>
+    <sys:String x:Key="validation.serial.positive">Serial must be a whole number of 1 or more.</sys:String>
+    <sys:String x:Key="validation.serial.whole">Serial must be a whole number.</sys:String>
+    <sys:String x:Key="validation.range.invalid">The start serial must not be greater than the end serial.</sys:String>
+    <sys:String x:Key="validation.hasDependents">Related records exist, so this cannot be archived or undone.</sys:String>
+
+    <sys:String x:Key="msg.saved">Saved.</sys:String>
+    <sys:String x:Key="msg.archived">Archived. Nothing was deleted.</sys:String>
+    <sys:String x:Key="msg.restored">Restored.</sys:String>
+    <sys:String x:Key="msg.confirmArchive">Archive this item? Related names are never deleted.</sys:String>
+    <sys:String x:Key="msg.confirmRenumber">Apply this renumber? The preview must match exactly. It runs in one transaction and can be undone.</sys:String>
+    <sys:String x:Key="msg.noSelection">No names are selected.</sys:String>
+    <sys:String x:Key="msg.selectRow">Select a row first.</sys:String>
+    <sys:String x:Key="msg.fullNameDiffers">The stored full name differs from the recomputed name.</sys:String>
+    <sys:String x:Key="msg.integrityOk">Database integrity check passed.</sys:String>
+    <sys:String x:Key="msg.integrityFail">Database integrity check failed.</sys:String>
+    <sys:String x:Key="msg.backupCreated">Backup created and verified.</sys:String>
+    <sys:String x:Key="msg.restoreDone">Restore completed. A safety copy of the previous database was kept.</sys:String>
+    <sys:String x:Key="msg.exportDone">Document exported.</sys:String>
+    <sys:String x:Key="msg.exportFailed">The document could not be exported.</sys:String>
+    <sys:String x:Key="msg.pdfMissing">The PDF file was not created.</sys:String>
+    <sys:String x:Key="msg.renumbered">Renumber applied and recorded for undo.</sys:String>
+    <sys:String x:Key="msg.undone">The last renumber was undone.</sys:String>
+    <sys:String x:Key="msg.nothingToUndo">There is no renumber operation to undo.</sys:String>
+    <sys:String x:Key="msg.duplicateName">A name with this exact full name already exists in the family.</sys:String>
+    <sys:String x:Key="msg.error">The operation failed.</sys:String>
+    <sys:String x:Key="msg.confirmClearSelection">Clear the entire selection?</sys:String>
+    <sys:String x:Key="msg.startupFailed">DawatiHub could not start.</sys:String>
+    <sys:String x:Key="msg.invalidDate">Use the date format yyyy-MM-dd.</sys:String>
+    <sys:String x:Key="msg.exportedTo">Exported to</sys:String>
+
+    <!-- Audit action labels. The stored audit summary stays canonical English; the UI shows the localised action. -->
+    <sys:String x:Key="audit.category.create">Create category</sys:String>
+    <sys:String x:Key="audit.category.update">Update category</sys:String>
+    <sys:String x:Key="audit.category.archive">Archive category</sys:String>
+    <sys:String x:Key="audit.category.restore">Restore category</sys:String>
+    <sys:String x:Key="audit.family.create">Add family</sys:String>
+    <sys:String x:Key="audit.family.update">Update family</sys:String>
+    <sys:String x:Key="audit.family.archive">Archive family</sys:String>
+    <sys:String x:Key="audit.family.restore">Restore family</sys:String>
+    <sys:String x:Key="audit.name.create">Add name</sys:String>
+    <sys:String x:Key="audit.name.update">Update name</sys:String>
+    <sys:String x:Key="audit.name.archive">Archive name</sys:String>
+    <sys:String x:Key="audit.name.restore">Restore name</sys:String>
+    <sys:String x:Key="audit.selection.category.select">Select category</sys:String>
+    <sys:String x:Key="audit.selection.category.clear">Clear category selection</sys:String>
+    <sys:String x:Key="audit.selection.family.select">Select family</sys:String>
+    <sys:String x:Key="audit.selection.family.clear">Clear family selection</sys:String>
+    <sys:String x:Key="audit.selection.range.select">Select range</sys:String>
+    <sys:String x:Key="audit.selection.range.clear">Clear range selection</sys:String>
+    <sys:String x:Key="audit.selection.clear">Clear selection</sys:String>
+    <sys:String x:Key="audit.serial.renumber">Renumber</sys:String>
+    <sys:String x:Key="audit.serial.undo">Undo renumber</sys:String>
+    <sys:String x:Key="audit.import.complete">Import legacy data</sys:String>
+
+    <sys:String x:Key="status.ready">Ready</sys:String>
+    <sys:String x:Key="status.selected">Selected</sys:String>
+</ResourceDictionary>
