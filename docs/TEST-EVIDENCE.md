@@ -26,6 +26,10 @@ Build succeeded.
     0 Error(s)
 ```
 
+The published branch was additionally cloned from the handover bundle into a clean directory and
+built there: `Build succeeded, 0 warnings, 0 errors`, and `51/51` tests passed again. This proves
+the bundle is a complete, self-contained deliverable and that nothing required was left untracked.
+
 ## Automated tests
 
 ```

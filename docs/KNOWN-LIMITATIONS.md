@@ -91,7 +91,14 @@ with the product has not been reviewed. A bundled, licensed Arabic font is the s
 
 ## 13. Remote delivery of the source — **BLOCKED**
 
-The feature branch exists locally with a clean commit. Pushing to
-`https://github.com/shambrain/Dawati` requires operator credentials that are not present on this
-machine (no PAT, no credential-manager entry, terminal prompts disabled). A Git bundle and the
-exact push commands are provided in the handover; nothing sensitive was pushed.
+The feature branch exists locally with three clean commits. Pushing to
+`https://github.com/shambrain/Dawati` requires an authenticated GitHub session:
+
+- Git Credential Manager is configured (`credential.helper = manager`) and starts a **device-code
+  browser sign-in**, which a human must complete;
+- two attempts ended with `User canceled device code authentication` / `could not read Username`,
+  because no session exists and nobody completed the flow;
+- no PAT is present in the environment or the Windows credential store.
+
+Nothing was force-pushed and no remote ref was changed. A verified Git bundle and the exact
+push commands are in `D:\DawatiForensics\working\handover\`.
