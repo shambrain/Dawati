@@ -265,4 +265,74 @@ public sealed class DocumentTests
             }
         }
     }
+
+    [Fact]
+    public async Task Pdf_page_box_is_exactly_A4_in_points()
+    {
+        var exporter = new EdgePdfExporter();
+        var path = Path.Combine(Path.GetTempPath(), "dawati-tests",
+            Guid.NewGuid().ToString("N") + ".pdf");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+
+        try
+        {
+            await exporter.ExportAsync(new HtmlDocumentRenderer().Render(SampleDocument()), path);
+            var bytes = await File.ReadAllBytesAsync(path);
+
+            // 210 x 297 mm = 595.28 x 841.89 pt. Measuring the real page box proves the export
+            // did not fall back to Letter (612 x 792 pt) or a screen-sized page.
+            Assert.True(
+                PdfTextLayer.HasMediaBox(bytes, 595.28, 841.89),
+                "the PDF page box is not A4 portrait");
+        }
+        finally
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task Pdf_text_layer_maps_glyphs_to_Arabic_presentation_forms_known_limitation()
+    {
+        // MEASURED BEHAVIOUR, not a requirement.
+        //
+        // Edge/Chromium shapes Arabic with HarfBuzz and then writes a /ToUnicode CMap that maps
+        // each shaped glyph back to an Arabic presentation form (U+FB50..U+FEFE), e.g. U+FE8E
+        // "ARABIC LETTER ALEF FINAL FORM", instead of U+0627. The page looks correct and the text
+        // is selectable, but copying or searching it yields presentation forms, so a search for
+        // a stored name does not match the PDF text.
+        //
+        // This test pins that behaviour so an improvement (a renderer that emits logical
+        // characters) is detected instead of silently passing. See
+        // docs/PDF-ENGINE-DECISION.md §"Measured limitation" and docs/KNOWN-LIMITATIONS.md.
+        var exporter = new EdgePdfExporter();
+        var path = Path.Combine(Path.GetTempPath(), "dawati-tests",
+            Guid.NewGuid().ToString("N") + ".pdf");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+
+        try
+        {
+            await exporter.ExportAsync(new HtmlDocumentRenderer().Render(SampleDocument()), path);
+            var codePoints = PdfTextLayer.MappedCodePoints(await File.ReadAllBytesAsync(path));
+
+            var arabic = codePoints.Where(c => c is >= 0x0600 and <= 0x06FF).ToList();
+            var presentation = codePoints.Where(c => c is >= 0xFB50 and <= 0xFEFE).ToList();
+
+            Assert.NotEmpty(arabic);
+            Assert.NotEmpty(presentation);
+
+            // No bidi control characters are baked into the document.
+            Assert.DoesNotContain(codePoints, c => c is >= 0x202A and <= 0x202E or >= 0x2066 and <= 0x2069);
+        }
+        finally
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+    }
 }

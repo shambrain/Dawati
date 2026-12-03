@@ -28,9 +28,16 @@ First run asks for العربية or English and stores the choice in
 `%LOCALAPPDATA%\DawatiHub\settings.json`.
 
 Architecture decisions and evidence: `docs/adr/0001-wpf-desktop-shell.md`,
-`docs/adr/0002-sqlite-local-store.md`, `docs/PDF-ENGINE-DECISION.md`,
-`docs/DAWATIHUB-ARCHITECTURE.md`, `docs/MIGRATION-REPORT.md`.
+`docs/adr/0002-sqlite-local-store.md`, `docs/adr/0003-archive-instead-of-delete.md`,
+`docs/adr/0004-previewable-renumber.md`, `docs/PDF-ENGINE-DECISION.md`,
+`docs/DAWATIHUB-ARCHITECTURE.md`, `docs/MIGRATION-REPORT.md`,
+`docs/TEST-EVIDENCE.md`, `docs/KNOWN-LIMITATIONS.md`.
 The Avalonia preference below is superseded by ADR 0001 (WPF on .NET 10).
+
+> Current known gaps that block a "finished" claim: the Arabic **PDF text layer is not
+> search/copy-faithful** (Edge writes presentation forms; DOCX/HTML are faithful), Word
+> visual review, envelope paper size, label calibration and the source-snapshot choice.
+> See `docs/KNOWN-LIMITATIONS.md` before promising production readiness.
 
 
 

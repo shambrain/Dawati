@@ -86,7 +86,7 @@ is still missing; **OPEN** = not implemented.
 | 18 | Print preview/zoom | WebView2 `PreviewWindow` renders the exact print HTML | preview path in `PreviewWindow.xaml.cs` | PARTIAL (no zoom/page navigation test) |
 | 19 | Label-stock INI | one preset only | `ReportService.LabelPresets` | OPEN |
 | 20 | A4 paper code | mm-based `PageSetup`, `@page size` and `w:pgSz` assertions | `DocumentTests.Html_renderer_uses_physical_millimetres…`, DOCX page-size test | PASS |
-| 21 | Arabic fonts / RTL flags | WPF RTL whole-window, `unicode-bidi: plaintext` per run, DOCX `BiDi`/`RTL` runs | `DocumentTests` RTL/PDF/DOCX assertions, screenshots | PASS (Word visual check pending) |
+| 21 | Arabic fonts / RTL flags | WPF RTL whole-window, `unicode-bidi: plaintext` per run, DOCX `BiDi`/`RTL` runs | `DocumentTests` RTL/PDF/DOCX assertions, screenshots | PARTIAL: DOCX/HTML store the exact logical string (asserted); **PDF search/copy is not faithful** — Edge writes Arabic presentation forms into the PDF text layer (`docs/PDF-ENGINE-DECISION.md`) |
 | 22 | ODBC/SQLCA transactions | SQLite transactions, foreign keys on, integrity checks | `StoreTests.Integrity_check_passes…`, backup/restore | PASS |
 | 23 | Legacy error helper | Localised `ValidationCodes` messages, no record contents in audit | `DomainTests.Family_validation_*`, `StoreTests.Audit_records…` | PARTIAL (no structured log file yet) |
 | 24 | Floppy backup | `BackupService` checksum + verify + restore with safety copy | `StoreTests.Backup_is_checksummed_verified_and_restorable` | PASS |
