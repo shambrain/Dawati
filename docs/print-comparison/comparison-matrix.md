@@ -9,8 +9,8 @@ proof of the page the printer produced. No row may be promoted to PASS on declar
 | Main list | Paper | A4 landscape (declared, paper code 9) | 841.92 × 594.96 pt = 297.01 × 209.89 mm | **BLOCKED** (no original page) |
 | Main list | Margins L/R/T/B | 5.08 / 2.79 / 2.44 / 2.44 mm (declared 200/110/96/96) | Same values in `PageSetup.LegacyMainList`; asserted by test | **BLOCKED** (declaration matches, output unproven) |
 | Main list | Pagination | one page per family (group `newpage=yes`) | 6 families → 6 pages (test) | **BLOCKED** (no original page count) |
-| Main list | Column x/width | recovered per object in `PB-DATAWINDOW-SPEC.json` | not yet compared column-by-column | **NOT TESTED** |
-| Main list | Header/footer/band heights | 212 / 88 / 124 (1/1000 in) | not rendered with legacy band heights | **NOT TESTED** |
+| Main list | Column x/width | recovered per object in `PB-DATAWINDOW-SPEC.json` | every recovered column fits the content box (test); the modern table uses a 12 mm + 240 mm layout, not the exact legacy x-positions | **NOT TESTED** (visual) / **PASS** (definition) |
+| Main list | Header/footer/band heights | 212 / 88 / 124 (1/1000 in) | recorded and asserted, not rendered with the legacy band heights | **NOT TESTED** |
 | Index | Paper | A4 landscape | 297.01 × 209.89 mm | **BLOCKED** |
 | Index | Margins | 10.16 / 2.79 / 2.44 / 2.44 mm (400/110/96/96) | Same in `PageSetup.LegacyIndex`; asserted | **BLOCKED** |
 | Index | Footer `Page X of Y` | present in legacy footer | not asserted in the new index | **OPEN** |

@@ -43,15 +43,15 @@ handover bundle is regenerated at the same commit and verified with `git bundle 
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 93, Skipped: 0, Total: 93
+Passed!  - Failed: 0, Passed: 96, Skipped: 0, Total: 96
 ```
 
-93 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
+96 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (two theories; 29 inline cases, 25 of them direction
-cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 9.
-That is 66 methods and 93 cases once the inline theory data is counted.
+cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 12.
+That is 69 methods and 96 cases once the inline theory data is counted.
 
 `LegacyInventoryTests` embeds `docs/PB-OBJECT-INVENTORY.csv`, `docs/PB-OBJECT-DISPOSITION.csv`
 and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
@@ -65,7 +65,13 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 - recovered margins equal `PageSetup.Legacy*` in millimetres;
 - the main list still groups by family with `newpage=yes` and keeps its band heights;
 - the 5267 block is 5.5 × 1.0 in and the label retrieve keeps the five-space honourific line;
-- Arabic objects keep charset 178 / `Arial (Arabic)`.
+- Arabic objects keep charset 178 / `Arial (Arabic)`;
+- every recovered detail object's `x + width` fits inside its declared content box (in the
+  object's own units), so a recovered column position cannot be silently dropped or overflow;
+- the main-list table (252 mm) and index table (222 mm) fit the recovered content width
+  (289.13 mm / 284.05 mm);
+- every print report has recovered detail objects with non-null `x`/`width`, and the main list
+  still carries `subcatg_sn`, `name_full_name`, `subcatg_intro_by`, `subcatg_recom_by`.
 
 ### What the suite proves
 

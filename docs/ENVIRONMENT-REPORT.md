@@ -108,7 +108,7 @@ dotnet build DawatiHub.sln -v q
 dotnet test  DawatiHub.sln --logger "console;verbosity=minimal"
 ```
 
-Last measured result: **build 0 warnings / 0 errors**, **93 test cases passed, 0 failed,
+Last measured result: **build 0 warnings / 0 errors**, **96 test cases passed, 0 failed,
 0 skipped** (see `docs/TEST-EVIDENCE.md`).
 
 The desktop executable produced by the build is

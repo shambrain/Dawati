@@ -103,6 +103,9 @@ assembly, and compared with the code by `tests/DawatiHub.Tests/LegacyInventoryTe
 | 5267 block: detail height 1000 (1.0 in), text width 5270 (5.27 in) inside 5.5 in stock | `The_5267_label_definition_is_a_five_and_a_half_by_one_inch_block` | pass |
 | Every label retrieve uses the same `mr … full_name … last_word` order and five literal spaces | `Every_label_definition_prints_the_same_five_space_honorific_line` | pass |
 | Arabic objects keep charset 178; envelope uses `Arial (Arabic)` | `Arabic_report_objects_keep_the_recovered_Arabic_charset` | pass |
+| Every recovered detail object's `x + width` fits its declared content box in the object's own units | `Recovered_column_geometry_fits_the_declared_content_box` | pass |
+| The modern main-list (252 mm) and index (222 mm) tables fit the recovered content width | `Modern_report_tables_fit_the_recovered_content_width` | pass |
+| Every print report's column positions are recorded, including the main-list `sn`/`full_name`/`intro_by`/`recom_by` columns | `Recovered_column_positions_are_recorded_for_every_print_report` | pass |
 
 This closes the "geometry was typed into the report by hand" gap. It does **not** close visual
 parity: a definition match still is not a printed-page match.

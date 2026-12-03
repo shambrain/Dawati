@@ -16,7 +16,7 @@ marked complete because the build passes.
 | **RETIRED** | Deliberately not carried forward, with a written reason. |
 | **NOT TESTED** | Implemented or present, but no verification has been executed. |
 
-**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 93
+**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 96
 cases in `tests/DawatiHub.Tests/`. Artifacts are under `D:\DawatiForensics\working\`
 (outside Git). The 297-object inventory was re-extracted from the sealed PBL libraries with
 `tools/PblInventory` because the earlier export CSVs are not on this machine; the result matches

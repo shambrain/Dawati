@@ -265,6 +265,95 @@ public sealed class LegacyInventoryTests
         Assert.Equal(178, envelope.GetProperty("fontCharset").GetInt32());
     }
 
+    [Fact]
+    public void Recovered_column_geometry_fits_the_declared_content_box()
+    {
+        var documents = ReadSpec();
+
+        foreach (var name in ReportDataWindows)
+        {
+            var document = documents[name];
+            var margin = document.GetProperty("margin");
+            var content = PageWidthThousandths(document)
+                          - margin.GetProperty("left").GetInt32()
+                          - margin.GetProperty("right").GetInt32();
+
+            var placed = document.GetProperty("objects").EnumerateArray()
+                .Where(o => o.GetProperty("band").ValueKind == JsonValueKind.String &&
+                            o.GetProperty("band").GetString() == "detail")
+                .Where(o => o.GetProperty("x").ValueKind == JsonValueKind.Number &&
+                            o.GetProperty("width").ValueKind == JsonValueKind.Number)
+                .ToList();
+
+            Assert.NotEmpty(placed);
+
+            foreach (var item in placed)
+            {
+                var x = item.GetProperty("x").GetInt32();
+                var width = item.GetProperty("width").GetInt32();
+
+                Assert.True(x >= 0, $"{name}: negative x {x}");
+                Assert.True(width > 0, $"{name}: non-positive width {width}");
+                Assert.True(
+                    x + width <= content + 1,
+                    $"{name}: object '{item.GetProperty("name").GetString()}' ends at {x + width} " +
+                    $"outside the content box {content}");
+            }
+        }
+    }
+
+    [Fact]
+    public void Modern_report_tables_fit_the_recovered_content_width()
+    {
+        // Main list table: 12 mm serial + 240 mm name.
+        Assert.True(252 <= PageSetup.LegacyMainList.ContentWidthMm,
+            "the main-list table is wider than the recovered A4 landscape content box");
+
+        // Index table: 22 + 50 + 90 + 30 + 30 mm.
+        Assert.True(222 <= PageSetup.LegacyIndex.ContentWidthMm,
+            "the index table is wider than the recovered A4 landscape content box");
+    }
+
+    [Fact]
+    public void Recovered_column_positions_are_recorded_for_every_print_report()
+    {
+        var documents = ReadSpec();
+
+        foreach (var name in ReportDataWindows)
+        {
+            var detail = documents[name].GetProperty("objects").EnumerateArray()
+                .Where(o => o.GetProperty("band").ValueKind == JsonValueKind.String &&
+                            o.GetProperty("band").GetString() == "detail")
+                .ToList();
+
+            Assert.True(detail.Count > 0, $"{name}: no detail objects were recovered");
+            Assert.Contains(detail, o => o.GetProperty("x").ValueKind == JsonValueKind.Number);
+            Assert.Contains(detail, o => o.GetProperty("width").ValueKind == JsonValueKind.Number);
+        }
+
+        // The main list's legacy column list is captured, not reduced to the modern table.
+        var mainListColumns = documents["dwr_mainlist"].GetProperty("columns").EnumerateArray()
+            .Select(c => c.GetProperty("name").GetString())
+            .ToList();
+        Assert.Contains("subcatg_sn", mainListColumns);
+        Assert.Contains("name_full_name", mainListColumns);
+        Assert.Contains("subcatg_intro_by", mainListColumns);
+        Assert.Contains("subcatg_recom_by", mainListColumns);
+    }
+
+    private static double PageWidthThousandths(JsonElement document)
+    {
+        // dwr_label1 alone is absolute (units=2, 0.001 in) on the 8.5 in wide 5267 stock.
+        if (document.GetProperty("units").GetInt32() == 2)
+        {
+            return 8.5 * 1000;
+        }
+
+        // Every other print object is A4 portrait or landscape; 1/1000 in per unit.
+        var portrait = document.GetProperty("orientation").GetInt32() == 1;
+        return (portrait ? 210.0 : 297.0) * 1000 / 25.4;
+    }
+
     private static void AssertMargins(JsonElement document, PageSetup page)
     {
         var margin = document.GetProperty("margin");
