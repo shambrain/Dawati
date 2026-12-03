@@ -135,7 +135,7 @@ tooltip rather than dropping text.
 | Localization completeness | PASS — every referenced key exists in both languages |
 | Navigation structure | PASS — 9 destinations, tags 0..8, accessible names |
 | UI Automation | 10 / 10 steps |
-| Clean clone | recorded in `docs/TEST-EVIDENCE.md` |
+| Clean clone | PASS at `eb9ac9a` — build 0 warnings / 0 errors, 100/100 tests, all seven tools build, synthetic fixture produces 3 / 10 / 23 |
 
 New tests (`UiStructureTests`):
 
