@@ -162,6 +162,10 @@ may be reported as a visual pass until an original sample exists.
 | `Simplified Arabic` | yes (`simpo.ttf`, `simpbdo.ttf`) | used exactly | `BAAAAA+SimplifiedArabic-Bold` subset embedded |
 | `Arial` | yes (`arial.ttf`, `arialbd.ttf`) | used exactly | `Arial-BoldMT` subset embedded |
 
+The recovered `charset="178"` (Arabic) is represented by Unicode text plus the complex-script
+font slot and RTL run properties in DOCX, and by `dir`/`unicode-bidi` in HTML; no legacy code
+page is used, and the stored Arabic is never converted to presentation forms.
+
 `Segoe UI` is **not** used for print objects. It remains the modern UI font only. The recovered
 sizes 16 / 14 / 14 / 14 / 12 / 10 pt and the 700 weights are asserted by
 `DocumentTests.Main_list_uses_the_recovered_print_fonts_and_an_explicit_legacy_alias` and the
