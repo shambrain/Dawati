@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Forensic, read-only PowerBuilder 6 library reader. Deliberately NOT part of DawatiHub.sln:
+    it is a non-shipping evidence tool and must never be referenced by the desktop application.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DawatiHub.PblInventory</RootNamespace>
+    <AssemblyName>PblInventory</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>
