@@ -5,16 +5,28 @@ left-to-right; user-entered names may be Arabic, English or mixed regardless of 
 language; stored strings stay in logical Unicode order; digits, dates and identifiers must not
 flip a field.
 
-**Verdict.** The window-level direction switch is correct and the per-field content-aware
-direction is implemented and unit-tested (25 direction cases). Mixed Arabic/English names render
-in logical order and align to their own script. Clipboard paste, backspace, select-all,
-replacement typing, mixed-script paste and caret position are now automated through UI
-Automation and pass. Arabic IME composition and screen-reader narration are **not automated**
-and remain manual.
+**Verdict.** The Phase 4 shell is genuinely mirrored: the grouped navigation rail moves to the
+right, the active indicator, icons, page header, columns and status bar follow the Arabic reading
+order. The per-field content-aware direction is unchanged and unit-tested (25 direction cases).
+Clipboard paste, backspace, select-all, replacement typing, mixed-script paste, caret position and
+language-switch preservation (destination + text + caret) are automated through UI Automation and
+pass 10/10. Arabic IME composition and screen-reader narration are **not automated** and remain
+manual.
 
 ---
 
 ## 1. What was implemented
+
+### Shell level (Phase 4)
+
+- The root grid inherits `FlowDirection`; the navigation rail is the first logical column, so it
+  appears on the right in Arabic and on the left in English.
+- The active navigation item's accent bar, icon, text and brand-soft background mirror together;
+  the language switch and database status stay in the sidebar footer.
+- The page header, metric cards, two-column page layouts, tables and status bar all use logical
+  alignment, so Arabic does not simply right-align text inside an LTR layout.
+- Switching language keeps the current destination, search text, form values and caret offset;
+  this is measured, not assumed.
 
 ### Window level
 
@@ -96,22 +108,22 @@ override characters, exact Arabic string present) and
 ## 3. UI Automation evidence (automated, 2026-12-03)
 
 `tools/ui-automation-probe.ps1` drives the running WPF application through Windows UI Automation
-and the keyboard, against a **copy** of the evidence database. It records only lengths, offsets
-and booleans — never the names typed.
+and the keyboard, against the **synthetic Phase 4 fixture**. It records only lengths, offsets and
+booleans — never the names typed.
 
 Command:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\ui-automation-probe.ps1 `
-  -ResultPath D:\DawatiForensics\working\ui-evidence\ui-automation-probe.json `
-  -ScreenshotPath D:\DawatiForensics\working\ui-evidence\ui-names-arabic-probe.png
+  -ResultPath D:\DawatiForensics\working\ui-phase4\ui-automation-probe-phase4.json `
+  -ScreenshotPath D:\DawatiForensics\working\ui-phase4\ui-probe-phase4.png
 ```
 
-Result: **8 / 8 steps PASS**, `"pass": true` in the JSON.
+Result: **10 / 10 steps PASS**, `"pass": true` in the JSON.
 
 | Step | Measured | Verdict |
 |---|---|---|
-| Select the Names tab | tab activated through `SelectionItemPattern` | PASS |
+| Select the Names destination | activated through the navigation rail | PASS |
 | Clear `NamePart1Box` | length 0 | PASS |
 | Paste Arabic via the clipboard | exact match, length 9, **caret offset 9** | PASS |
 | Backspace | length 8, exact prefix, **caret offset 8** | PASS |
@@ -119,31 +131,41 @@ Result: **8 / 8 steps PASS**, `"pass": true` in the JSON.
 | Type Latin over the selection | exact `Ahmad`, **caret offset 5** | PASS |
 | Paste mixed `Ahmad …` + Arabic | exact match, length 15 | PASS |
 | Paste the same mixed text into the bidi search box | exact match | PASS |
+| Switch to Arabic | destination, text and **caret offset preserved** | PASS |
+| Switch back to English | text preserved | PASS |
 
-This replaces the earlier "caret/selection not automated" gap for **clipboard paste, backspace,
-select-all, replacement typing, mixed-script paste and caret position**. The caret offset is read
-from the WPF TextPattern selection range, not from a screenshot.
+This closes the earlier "caret/selection not automated" gap for **clipboard paste, backspace,
+select-all, replacement typing, mixed-script paste, caret position and language-switch state**.
+The caret offset is read from the WPF TextPattern selection range, not from a screenshot.
 
 Not automated, and therefore still manual/unverified:
 
 - real Arabic **IME composition** (the probe pastes; it does not compose with an Arabic keyboard);
 - `Home`/`End`/arrow-key behaviour at a script boundary;
-- Narrator/NVDA announcement order.
+- Narrator/NVDA announcement order;
+- high-contrast mode and Windows scaling other than the 125 % host.
 
 ## 3a. Visual evidence (manual)
 
-Screenshots captured from the running application with the real (sealed) evidence database:
+Committed Phase 4 screenshots (synthetic data) in `docs/screenshots/phase4/`:
 
 | File | Mode | What it shows |
 |---|---|---|
-| `D:\DawatiForensics\working\ui-evidence\names-en-bidi2.png` | English (LTR) | Arabic names right-aligned in the grid, Latin names left-aligned; window chrome LTR |
-| `D:\DawatiForensics\working\ui-evidence\names-ar-bidi2.png` | Arabic (RTL) | whole window RTL, tabs and buttons mirrored; Latin names left-aligned inside their cells; Arabic names right-aligned |
-| `D:\DawatiForensics\working\ui-evidence\main-ar-home.png` | Arabic | home screen, language switch |
-| `D:\DawatiForensics\working\ui-evidence\main-en-settings.png` | English | settings |
+| `home-en.png` | English (LTR) | grouped rail on the left, page header, metrics, health, quick actions |
+| `home-ar.png` | Arabic (RTL) | rail on the right, mirrored header and cards, Arabic reading order |
+| `names-en.png` | English (LTR) | master grid + right-hand editor, Arabic names aligned to their own script |
+| `names-ar.png` | Arabic (RTL) | editor on the left, grid columns right-to-left, mixed names unchanged |
+| `home-dark-en.png` / `names-dark-en.png` | English, dark | dark theme with readable surfaces and checkboxes |
+| `home-ar-dark.png` | Arabic, dark | dark theme in RTL |
+| `responsive-home-1440x900-ar.png` | Arabic | 1440 × 900 layout |
+| `responsive-names-1280x720-en.png` | English | 1280 × 720; grid headers legible, long names tooltip |
+| `responsive-documents-1920x1080-en.png` | English | 1920 × 1080 layout |
+
+Older Phase 3 captures remain in `D:\DawatiForensics\working\ui-evidence\`.
 
 Observed: names read in logical order in both modes; no reversed words; the five name parts
 keep their order; the honorific columns keep their position; the status bar count is not
-mirrored incorrectly.
+mirrored incorrectly. The Arabic rail, active indicator and icons all move to the right edge.
 
 ## 4. Known gaps and risks
 
@@ -153,6 +175,7 @@ mirrored incorrectly.
 | Caret at a script boundary while typing | Paste/backspace/select/replacement caret offsets are now asserted, but rapid editing at the Arabic/Latin boundary is not | A focused boundary test with arrow keys, or switch to a fixed-direction editor per field if instability is observed |
 | Screen-reader narrative not recorded | Narrator/NVDA reading order in RTL is unverified | A recorded Narrator pass in both languages |
 | No full keyboard-only walkthrough | Tab selection works via UI Automation, but every tab has not been traversed by keyboard alone | One UIA walkthrough per tab |
+| 100 % / 150 % scaling and high contrast | Not tested; the host is 125 % and changing it needs a sign-out | A separate scaling/high-contrast pass |
 | PDF text layer uses presentation forms | Copy/search of Arabic in the Edge PDF is not faithful; 0/25 stored names were findable in either order. Visual output is correct. A Word DOCX → PDF path was measured to have base letters | See `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`; owner decision on a second backend |
 | Arabic-Indic vs Latin digits | Both are treated as neutral and inherit the container; no preference is stored | Owner decision if a digit style is required in print |
 | Mixed-script run splitting | Relies on the platform bidi algorithm per field; no per-run isolation for an identifier embedded in a name | Add explicit isolates (`U+2066..U+2069`) only if a concrete misordering is observed |

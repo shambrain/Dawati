@@ -86,6 +86,19 @@ the documented totals exactly and every object now has a disposition in
 
 ---
 
+## 5a. Phase 4 UI modernization
+
+| # | Capability | Implementation | Automated proof | Artifact | Status |
+|---|---|---|---|---|---|
+| 35 | Modern application shell with grouped navigation | navigation rail, page header, status bar, `Resources/Theme` design system | `UiStructureTests.All_nine_navigation_destinations_are_present_and_accessible_by_name`; UI Automation 10/10 | `docs/screenshots/phase4/home-en.png`, `home-ar.png` | **PASS** |
+| 36 | Operational Home | metrics, quick actions, health, backup status, activity, empty state | `LoadHomeAsync` + UI automation navigation; visual review | `home-en.png`, `home-ar.png` | **PASS** |
+| 37 | Names master-detail workspace | toolbar, grid, focused editor, counts, tooltips | `UiStructureTests`; UI automation paste/backspace/selection/caret | `names-en.png`, `names-ar.png` | **PASS** |
+| 38 | Light and dark themes | `Light.xaml`/`Dark.xaml`, `ThemeService`, settings choice | build/tests; visual review | `home-dark-en.png`, `names-dark-en.png`, `home-ar-dark.png` | **PASS** (UI only) |
+| 39 | Complete Arabic and English resources | both dictionaries, no missing keys | `UiStructureTests` (caught 3 missing numbering keys) | test output | **PASS** |
+| 40 | Responsive layouts | 1440 × 900, 1280 × 720, 1920 × 1080 at 125 % | DPI-aware captures; visual review | `docs/screenshots/phase4/responsive-*` | **PASS**; 100 %/150 % **NOT TESTED** |
+| 41 | RTL shell and language-switch preservation | mirrored rail, page, text and caret retained | UI automation 10/10 | `home-ar.png`, `names-ar.png` | **PASS** |
+| 42 | Embedded document preview | dedicated preview window retained | `DocumentTests` unchanged | — | **OPEN** (deliberate, protects print pipeline) |
+
 ## 6. Per-object accounting status
 
 The intake reports **297 recovered PowerBuilder objects**. They were re-extracted from the sealed

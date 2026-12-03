@@ -108,8 +108,24 @@ dotnet build DawatiHub.sln -v q
 dotnet test  DawatiHub.sln --logger "console;verbosity=minimal"
 ```
 
-Last measured result: **build 0 warnings / 0 errors**, **96 test cases passed, 0 failed,
+Last measured result: **build 0 warnings / 0 errors**, **100 test cases passed, 0 failed,
 0 skipped** (see `docs/TEST-EVIDENCE.md`).
+
+## 5a. Phase 4 desktop UI
+
+| Item | Value |
+|---|---|
+| Host scaling | **125 %** (1920 × 1200 physical; 1536 × 960 XAML DIPs) |
+| Default window | 1440 × 920 XAML DIPs = 1800 × 1150 physical |
+| Responsive captures | 1440 × 900, 1280 × 720 and 1920 × 1080 physical (see `docs/screenshots/phase4/`) |
+| Theme | native WPF Light/Dark token dictionaries, selected in Settings and persisted |
+| Toolkit evaluation | WPF UI 4.3.0 (MIT, net10) in `tools/WpfUiSpike`; native WPF chosen (ADR 0005) |
+| Screenshot tool | `tools/capture-window.ps1`, per-monitor DPI aware |
+| Synthetic fixture | `tools/SyntheticData` (3 categories / 10 families / 23 names) |
+
+A **100 %** or **150 %** session was not captured: changing the Windows scaling requires a
+sign-out. The 1280 × 720 and 1920 × 1080 captures exercise the same XAML layouts at different
+physical sizes. High-contrast mode is also **NOT TESTED**.
 
 The desktop executable produced by the build is
 `src\DawatiHub.Desktop\bin\Debug\net10.0-windows\DawatiHub.exe`. A running `DawatiHub.exe`
@@ -136,6 +152,9 @@ Non-shipping evidence tools (not in `DawatiHub.sln`; see `tools/README.md`):
 | `tools/ObjectDisposition` | join inventory + rules; fail on an unaccounted object |
 | `tools/PdfDiagnostics` | structural `/ToUnicode` and font inspection |
 | `tools/PdfExtract` | independent PdfPig text extraction |
+| `tools/SyntheticData` | disposable synthetic SQLite fixture |
+| `tools/WpfUiSpike` | bounded WPF UI 4.3.0 evaluation (not shipped) |
+| `tools/capture-window.ps1` | DPI-aware window screenshot |
 | `tools/ui-automation-probe.ps1` | drive the WPF text fields through UI Automation |
 | `tools/word-roundtrip.ps1` | PDF import and DOCX → PDF through Word COM |
 

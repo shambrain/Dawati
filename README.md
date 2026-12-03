@@ -4,7 +4,7 @@
 
 The purpose is to preserve the original application's verified business rules, historical data, Arabic wording, workflows and print behaviour while delivering a modern, maintainable Windows desktop experience.
 
-> **Current state (2026-12-03):** Phase 3 forensic and engineering hardening is published. The application builds and the recorded suite passes **96/96 tests**. This is not yet a production-ready or visually equivalent replacement. The next development phase is the substantial modernization of the desktop UI, alongside the remaining document, data and owner-dependent release gates.
+> **Current state (2026-12-03):** Phase 3 forensic hardening and Phase 4 desktop UI modernization are implemented. The application builds and the recorded suite passes **100/100 tests**. This is not yet a production-ready or visually equivalent replacement: print parity, PDF text fidelity and several owner-dependent decisions remain open.
 
 ## Product and application
 
@@ -14,6 +14,7 @@ The purpose is to preserve the original application's verified business rules, h
 - **Preview:** WebView2 using the canonical HTML document model
 - **Exports:** editable DOCX and fixed-page PDF
 - **Languages:** Arabic RTL and English LTR, with mixed-script name support
+- **Appearance:** grouped navigation rail, shared design system, Light and Dark themes
 
 WPF is the accepted desktop-shell decision in [ADR 0001](docs/adr/0001-wpf-desktop-shell.md). Do not replace the UI framework without a separately tested, owner-reviewed architectural decision.
 
@@ -38,7 +39,19 @@ dotnet test DawatiHub.sln
 dotnet run --project src\DawatiHub.Desktop
 ```
 
-The Phase 3 evidence records **96 passed, 0 failed, 0 skipped**, with a clean-clone build of zero warnings and zero errors. Re-run the build and tests on the current checkout before treating those figures as current machine results.
+The Phase 4 evidence records **100 passed, 0 failed, 0 skipped**, with a clean-clone build of zero warnings and zero errors. Re-run the build and tests on the current checkout before treating those figures as current machine results.
+
+## Phase 4 desktop UI
+
+The shell is no longer a nine-tab strip. It now has a grouped navigation rail that mirrors to the
+right in Arabic, a page header, a shared design system and Light/Dark themes. All nine
+destinations remain functional.
+
+- Before/after and bilingual screenshots: [`docs/screenshots/phase4/`](docs/screenshots/phase4/)
+- Implementation report: [`docs/PHASE-4-IMPLEMENTATION-REPORT.md`](docs/PHASE-4-IMPLEMENTATION-REPORT.md)
+- Toolkit decision: [ADR 0005](docs/adr/0005-phase4-ui-toolkit-and-design-system.md)
+- UI automation: 10/10 steps, including Arabic/English switch preservation
+- UI structure tests: 9 destinations, accessible names, localization completeness
 
 ## Verified Phase 3 evidence
 
@@ -63,7 +76,7 @@ See:
 
 ## Current release gaps — do not mark complete
 
-1. **Desktop UI modernization:** the current WPF shell is still a functional baseline with a top header, nine-tab interface, basic cards, WrapPanels and standard WPF controls. It has not yet received the planned substantial modern desktop redesign. This is the next UI work phase.
+1. **UI verification depth:** the Phase 4 shell and all nine pages are implemented and pass the automated UI structure, localization and UI Automation checks. Owner visual review, Arabic IME composition, Narrator/NVDA, high contrast and 100 %/150 % scaling remain outstanding.
 2. **Original print visual parity:** no original PowerBuilder print artifact has yet been available for measured side-by-side comparison. Recovered geometry is not proof of visual equivalence.
 3. **Arabic PDF text layer:** Edge-generated PDFs display Arabic, but the measured Unicode mapping is not copy/search-faithful. This remains a known FAIL.
 4. **Label content layouts:** eight live variants remain open; stock geometry alone does not implement all content layouts.
@@ -74,11 +87,16 @@ See:
 
 The full status is tracked in [`docs/MISSING-FEATURES.md`](docs/MISSING-FEATURES.md). A successful build or passing automated tests must never be used to claim that these release gates are closed.
 
-## Immediate next phase
+## Next release gates
 
-**Phase 4 — Modern desktop UI.** Modernize the existing WPF application into a polished, coherent, Windows desktop experience with clear navigation, a real design system, improved data-entry workflows, readable tables, accessible controls and complete Arabic RTL / English LTR support.
+The UI modernization is implemented; the next release-critical work is not another redesign:
 
-Keep all existing features and business logic. The modernization must not alter database meaning, stored names, legacy print geometry, report content or the PDF/DOCX document model. See [Phase 4 UI modernization directive](docs/PHASE-4-UI-MODERNIZATION.md).
+- obtain an original legacy print sample and complete the comparison package;
+- decide the envelope size and the PDF backend (Edge print master versus Word as an optional
+  text-faithful backend);
+- calibrate a real printer and label/envelope stock;
+- complete the owner's Word visual review and the Arabic IME/Narrator pass;
+- package, sign and test install/upgrade/restore.
 
 ## Legacy data protection — non-negotiable
 

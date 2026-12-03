@@ -43,15 +43,15 @@ handover bundle is regenerated at the phase tip and verified with `git bundle ve
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 96, Skipped: 0, Total: 96
+Passed!  - Failed: 0, Passed: 100, Skipped: 0, Total: 100
 ```
 
-96 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
+100 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (two theories; 29 inline cases, 25 of them direction
-cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 12.
-That is 69 methods and 96 cases once the inline theory data is counted.
+cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 12,
+`UiStructureTests` 4. That is 73 methods and 100 cases once the inline theory data is counted.
 
 `LegacyInventoryTests` embeds `docs/PB-OBJECT-INVENTORY.csv`, `docs/PB-OBJECT-DISPOSITION.csv`
 and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
@@ -138,6 +138,12 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 - The PDF text layer is measured and found to use Arabic presentation forms — a documented
   limitation pinned by a test so an improvement is noticed (`docs/PDF-ENGINE-DECISION.md`).
 
+**UI structure (`UiStructureTests`, 4)**
+- Every localization key exists in both languages with a non-empty value; every key referenced by
+  XAML or code has a translation; no key is defined twice.
+- All nine destinations exist, are tagged 0..8 and expose a localized accessible name.
+- This suite caught three numbering diagnostic keys that were missing from both dictionaries.
+
 ## Real-data migration
 
 Source: sealed, read-only copy of `MARRIAGE.DB`
@@ -184,29 +190,35 @@ real names.
 
 ## UI evidence
 
-Screenshots in `D:\DawatiForensics\working\ui-evidence\`:
-`main-ar-home.png`, `main-en-settings.png`, `names-ar.png`, `documents-ar.png`,
-`pdf-main-list.png`, `pdf-labels.png`, `names-en-bidi2.png`, `names-ar-bidi2.png`,
-`ui-names-arabic-probe.png`, `blend-2026-unloaded-projects.png`.
+**Phase 4 screenshots (committed, synthetic data only):** `docs/screenshots/phase4/`.
+They include fair before/after images of Home and Names in Arabic and English (before captured
+from a detached worktree at `67ca01b` with the same DPI-aware tool), dark-theme Home and Names,
+and responsive captures at 1440 × 900, 1280 × 720 and 1920 × 1080.
 
-Verified from them and from UI Automation:
-- Arabic mode is a true RTL layout: title right-aligned, tabs ordered right-to-left, Arabic
-  labels, Arabic tab names reported to UIA.
-- English mode is LTR with the same data; Arabic values stay correct.
-- Content-aware direction: Arabic names are right-aligned in the English grid and Latin names are
-  left-aligned in the Arabic grid, with no word reversed (see `docs/RTL-UI-AUDIT.md`).
-- Real counts appear: 4 categories, 797 families, 14,342 names, 74 selected.
-- The Documents tab offers preview, PDF export and editable Word export with an Arabic report
-  picker and a category filter.
+Full captures of every destination in both languages remain outside Git in
+`D:\DawatiForensics\working\ui-phase4\final-<page>-<lang>.png`. The older Phase 3 captures remain
+in `D:\DawatiForensics\working\ui-evidence\`.
 
-### UI Automation probe (2026-12-03)
+### Phase 4 shell and pages
 
-`tools/ui-automation-probe.ps1` against a copy of the evidence database: **8/8 steps PASS**,
-`"pass": true` in `ui-automation-probe.json`.
+- The navigation rail is grouped (Overview, Directory, Preparation, Documents, Data protection,
+  Preferences), mirrors to the right in Arabic, and marks the active destination with an accent
+  bar and brand-soft background.
+- Every navigation item has a localized accessible name; the selected page remains in the UI
+  Automation tree because the default `TabControl` template is retained with empty tab headers.
+- Home, Categories, Families, Names, Selection, Numbering, Documents, Backups and Settings were
+  each rebuilt on the shared card/typography/input/data-grid system.
+- Light and dark themes share one brush contract; the theme swap does not touch documents.
+- Arabic and English resource dictionaries are checked for completeness by `UiStructureTests`.
+
+### UI Automation probe (Phase 4, 2026-12-03)
+
+`tools/ui-automation-probe.ps1` against the synthetic Phase 4 fixture: **10/10 steps PASS**,
+`"pass": true` in `ui-automation-probe-phase4.json`.
 
 | Step | Measured |
 |---|---|
-| Select Names tab | activated via `SelectionItemPattern` |
+| Select Names destination | activated through the navigation rail |
 | Clear `NamePart1Box` | length 0 |
 | Paste Arabic | exact text, length 9, caret offset 9 |
 | Backspace | length 8, exact prefix, caret offset 8 |
@@ -214,8 +226,11 @@ Verified from them and from UI Automation:
 | Type Latin over selection | exact `Ahmad`, caret offset 5 |
 | Paste mixed Arabic/Latin | exact text, length 15 |
 | Paste into the bidi search box | exact text |
+| Switch to Arabic | destination, text and caret offset preserved |
+| Switch back to English | text preserved |
 
-Not covered: Arabic IME composition, arrow/Home/End at a script boundary, Narrator/NVDA.
+Not covered: Arabic IME composition, arrow/Home/End at a script boundary, Narrator/NVDA,
+high-contrast mode, 100 %/150 % Windows scaling.
 
 ### PDF text layer — three readers (2026-12-03)
 
@@ -235,7 +250,10 @@ Word round-trip: `docs/BLEND-WPF-VERIFICATION.md` (Blend) and `tools/word-roundt
 - Owner visual review of the DOCX in Word (Word opens and exports it; the owner has not looked).
 - Printer output on physical label stock, envelope stock or A4 paper; no calibration sheet.
 - A full keyboard-only walkthrough of every tab; Arabic IME composition; a Narrator/NVDA pass.
+- High-contrast mode and Windows text scaling beyond the 125 % host setting.
+- 100 % and 150 % Windows scaling sessions (they require a sign-out).
 - Copy/search inside an interactive PDF viewer (only three programmatic readers were used).
+- An embedded document preview inside the Documents page (the dedicated window is retained).
 - macOS/Linux (the desktop shell is Windows-only by ADR 0001) and Windows 11 (host is Windows 10).
 - Installer, code signing, upgrade and rollback packaging.
 - Concurrent multi-user access.

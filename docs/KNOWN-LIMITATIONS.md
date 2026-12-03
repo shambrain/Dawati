@@ -91,11 +91,11 @@ workstations must edit live records.
 
 ## 11. Keyboard-only and screen-reader coverage — **PARTIAL**
 
-Tab order, `AutomationProperties.Name` on the window and all nine tabs, and full-window RTL/LTR
-switching are implemented and were verified through UI Automation. Clipboard paste, backspace,
-select-all, replacement typing, mixed-script paste and caret position now pass an automated probe
-(8/8, `tools/ui-automation-probe.ps1`). Arabic IME composition, a full keyboard-only traversal of
-every tab and a Narrator/NVDA narration pass have not been executed.
+The Phase 4 shell gives every navigation item a localized accessible name and keeps the selected
+page in the UI Automation tree. Clipboard paste, backspace, select-all, replacement typing,
+mixed-script paste, caret position and language-switch preservation pass an automated probe
+(10/10, `tools/ui-automation-probe.ps1`). Arabic IME composition, a full keyboard-only traversal
+of every page, a Narrator/NVDA narration pass and high-contrast mode have not been executed.
 
 ## 12. Font licensing — **NOT AUDITED**
 
@@ -126,3 +126,10 @@ machine. See `docs/BLEND-WPF-VERIFICATION.md`. Not a reason to change framework.
 The declared development target is Windows 11; the verification host is Windows 10 Pro 22H2
 (build 19045) with VS 2026. Everything reported here was measured on that host. A Windows 11 run
 has not been performed, so Windows 11 behaviour is **NOT TESTED** rather than assumed.
+
+## 16. UI scaling and high contrast — **NOT TESTED**
+
+The host runs at 125 %. Phase 4 layouts were captured at 1440 × 900, 1280 × 720 and 1920 × 1080
+physical sizes on that host, but 100 % and 150 % sessions require a Windows sign-out and were not
+performed. High-contrast mode is also untested. The UI uses scalable tokens and native WPF
+controls, but that is an implementation property, not a measured pass.

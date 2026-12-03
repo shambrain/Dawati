@@ -115,13 +115,15 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 
 ### 10. Keyboard-only and screen-reader coverage is partial
 
-- Tab order, `AutomationProperties.Name` on the window and all nine tabs, and full RTL/LTR
-  switching exist and were checked through UI Automation.
-- Clipboard paste, backspace, select-all, replacement typing, mixed-script paste and caret
-  position now pass an automated probe (8/8 steps, `tools/ui-automation-probe.ps1`).
-- Still manual: Arabic IME composition, a full keyboard-only traversal of every tab, and a
+- The Phase 4 shell gives every navigation item a localized accessible name, keeps the selected
+  page in the UI Automation tree, and draws visible focus in every control template.
+- Clipboard paste, backspace, select-all, replacement typing, mixed-script paste, caret position
+  and Arabic/English switch preservation pass an automated probe (10/10,
+  `tools/ui-automation-probe.ps1`).
+- Still manual: Arabic IME composition, a full keyboard-only traversal of every page, and a
   Narrator/NVDA narration pass.
-- **Closes with:** UIA walkthroughs for each tab plus a recorded Narrator/NVDA pass.
+- **Closes with:** a recorded Arabic IME pass, a per-page keyboard walkthrough and a Narrator/NVDA
+  review.
 
 ### 11. Audit trail is English-only
 
@@ -197,6 +199,23 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 - **Not a product defect and not a reason to change framework.** Recorded in
   `docs/BLEND-WPF-VERIFICATION.md`.
 - **Closes with:** a Blend/Visual Studio version that loads SDK-style .NET 10 WPF projects.
+
+### 22. Document preview is a dedicated window — **OPEN (deliberate)**
+
+- The Documents page presents the report sequence and a clear preview action, but the actual
+  preview opens in `PreviewWindow` rather than inside the page.
+- Keeping the dedicated window means the canonical document and WebView2 preview path are
+  unchanged; embedding a second renderer was judged a print-fidelity risk for this phase.
+- **Closes with:** a reused preview surface that loads the same canonical HTML without changing
+  document geometry, plus golden and print checks.
+
+### 23. 100 % / 150 % scaling and high contrast — **NOT TESTED**
+
+- The host runs at 125 %. The Phase 4 layouts were measured at 1440 × 900, 1280 × 720 and
+  1920 × 1080 physical sizes on that host, but a 100 % or 150 % session requires a Windows
+  sign-out and was not performed.
+- High-contrast mode and Windows text scaling above 125 % are also untested.
+- **Closes with:** a short session at each scaling level and a high-contrast visual check.
 
 ---
 
