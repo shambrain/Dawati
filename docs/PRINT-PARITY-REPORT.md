@@ -2,9 +2,12 @@
 
 > **Phase 5 status.** This Phase 3 report remains the geometry/defect record. Exact
 > original-vs-new parity is still **BLOCKED** — no original PowerBuilder printout is available.
-> See `docs/PRINT-PARITY-MATRIX.md` and `docs/PHASE-5-PRINT-REPLICATION-REPORT.md` for the current
-> per-report status and the label-design implementation. Do not read the geometry matches below as
-> visual parity.
+> The main-list rows in §2/§4 describe the Phase 3 flowing-table build (6 pages); the Phase 5
+> fixed-coordinate main list is documented in `docs/MAIN-FAMILY-LIST-REPLICATION.md` and its
+> synthetic fixture produces 8 pages with a 30-name family across 3 pages. Both remain A4
+> landscape. See `docs/PRINT-PARITY-MATRIX.md` and
+> `docs/PHASE-5-PRINT-REPLICATION-REPORT.md` for current status. Do not read the geometry matches
+> below as visual parity.
 
 **Question.** Does DawatiHub print the same physical pages the PowerBuilder application was
 configured to print, and where it does not, is the cause the generator, the viewer, the fonts
@@ -84,7 +87,7 @@ than only the model.
 | A4 page box | `Pdf_page_box_is_exactly_A4_in_points` | pass (tolerance 1.5 pt) |
 | Physical millimetre page size in HTML | `Html_renderer_uses_physical_millimetres_for_a_landscape_page` | pass |
 | DOCX page size 11906 × 16838 twips, landscape | `Docx_renderer_writes_a_landscape_section_for_the_legacy_main_list` | pass |
-| Main list = one page per selected family | `Main_list_report_contains_one_page_per_selected_family` | pass (6 families → 6 pages) |
+| Main list = family starts on a new page; large family continues | `Main_list_report_contains_one_fixed_page_per_selected_family`, `Main_list_starts_every_family_on_a_new_page_and_repeats_only_the_page_header` | pass (synthetic 3/9/10/30/2 → 8 pages; 30-name family 9/12/9) |
 | 5267 label block 139.7 × 25.4 mm, 6 × 1 | `Label_report_uses_the_exact_5267_stock_geometry` | pass |
 | Label grid anchored to physical page edge, not RTL inline start | `Label_grid_is_anchored_to_the_physical_page_edge_not_the_rtl_inline_start` | pass |
 | All 97 stock geometries fit their declared sheet | `Every_legacy_label_preset_fits_its_declared_sheet` | pass |
@@ -105,12 +108,12 @@ assembly, and compared with the code by `tests/DawatiHub.Tests/LegacyInventoryTe
 | `dwr_mainlist`, `dwr_index`, `dw_missing_sno` margins equal `PageSetup.Legacy*` in millimetres | `Recovered_margins_match_the_modern_page_setups_in_millimetres` | pass |
 | Envelope declares A4 portrait 110/110/96/96 while the menu offers C5 | `The_envelope_definition_is_A4_portrait_while_the_menu_offers_C5` | pass (documents both facts; owner decision remains) |
 | Main list groups by `(subcatg_sn, name_ctg, name_s_ctg)` with `newpage=yes` | `The_main_list_still_groups_by_family_and_starts_a_new_page_per_family` | pass |
-| Main-list band heights 212 / 124 / 88 (1/1000 in) | same | pass |
+| Main-list band heights 212 / 380 / 124 / 88 in the declared `units=0` space; mapped to 22.88 / 41.011 / 13.383 / 9.497 mm by `LegacyMainListLayout` | same + `Main_list_is_true_A4_landscape_with_the_recovered_band_heights` | pass (definition level; scale is a strong inference) |
 | 5267 block: detail height 1000 (1.0 in), text width 5270 (5.27 in) inside 5.5 in stock | `The_5267_label_definition_is_a_five_and_a_half_by_one_inch_block` | pass |
 | Every label retrieve uses the same `mr … full_name … last_word` order and five literal spaces | `Every_label_definition_prints_the_same_five_space_honorific_line` | pass |
 | Arabic objects keep charset 178; envelope uses `Arial (Arabic)` | `Arabic_report_objects_keep_the_recovered_Arabic_charset` | pass |
 | Every recovered detail object's `x + width` fits its declared content box in the object's own units | `Recovered_column_geometry_fits_the_declared_content_box` | pass |
-| The modern main-list (252 mm) and index (222 mm) tables fit the recovered content width | `Modern_report_tables_fit_the_recovered_content_width` | pass |
+| The fixed main-list objects stay inside the 289.13 mm content width and the A4 sheet; the index table still fits its recovered content width | `Main_list_never_places_text_outside_the_A4_sheet_or_under_the_footer`, `Modern_report_tables_fit_the_recovered_content_width` | pass |
 | Every print report's column positions are recorded, including the main-list `sn`/`full_name`/`intro_by`/`recom_by` columns | `Recovered_column_positions_are_recorded_for_every_print_report` | pass |
 
 This closes the "geometry was typed into the report by hand" gap. It does **not** close visual

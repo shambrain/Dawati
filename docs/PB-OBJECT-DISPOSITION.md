@@ -82,7 +82,7 @@ two-up geometry and physical stock are not recorded in the PBL.
 | `dwr_label2` | DataWindow | REIMPLEMENTED | LabelDesigns.Label2 |
 | `dwr_label2_new` | DataWindow | REIMPLEMENTED | LabelDesigns.Label2New |
 | `dwr_label2x8` | DataWindow | BLOCKED-OWNER | None |
-| `dwr_mainlist` | DataWindow | REIMPLEMENTED | ReportService.BuildMainListAsync + PageSetup.LegacyMainList |
+| `dwr_mainlist` | DataWindow | REIMPLEMENTED | LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync |
 | `f_dberror` | Function | REIMPLEMENTED-EXTENDED | ValidationCodes + localized messages |
 | `m_main` | Menu | REIMPLEMENTED | MainWindow nine tabs + language switch |
 | `m_prn` | Menu | REIMPLEMENTED | PreviewWindow toolbar |

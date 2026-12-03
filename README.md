@@ -4,7 +4,7 @@
 
 The purpose is to preserve the original application's verified business rules, historical data, Arabic wording, workflows and print behaviour while delivering a modern, maintainable Windows desktop experience.
 
-> **Current state (2026-12-03):** Phase 3 forensic hardening, Phase 4.1 top navigation and the Phase 5 label-design/print-catalogue work are implemented. The application builds and the recorded suite passes **102/102 tests**. This is not a production-ready or visually equivalent replacement: original print references, PDF text fidelity, physical calibration and several owner-dependent decisions remain open.
+> **Current state (2026-12-03):** Phase 3 forensic hardening, Phase 4.1 top navigation, the Phase 5 label-design/print-catalogue work and the fixed-coordinate A4 main list are implemented. The application builds and the recorded suite passes **118/118 tests**. This is not a production-ready or visually equivalent replacement: original print references, PDF text fidelity, physical calibration and several owner-dependent decisions remain open.
 
 ## Product and application
 
@@ -61,6 +61,7 @@ The recovered DataWindow definitions and the live one-line label designs are now
 product. **Exact original-vs-new print parity is still blocked** because no original PowerBuilder
 printout is available on this machine.
 
+- Fixed-coordinate main list (recovered `dwr_mainlist`, pagination, 5,001-record proof): [`docs/MAIN-FAMILY-LIST-REPLICATION.md`](docs/MAIN-FAMILY-LIST-REPLICATION.md)
 - Print reference catalogue: [`docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md`](docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md)
 - Parity matrix: [`docs/PRINT-PARITY-MATRIX.md`](docs/PRINT-PARITY-MATRIX.md)
 - Environment/driver record: [`docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md`](docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md)

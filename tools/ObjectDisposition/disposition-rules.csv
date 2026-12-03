@@ -19,7 +19,7 @@ dwr_label1x7,DataWindow,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.Buil
 dwr_label2,DataWindow,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,"Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice"
 dwr_label2_new,DataWindow,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,"Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice"
 dwr_label2x8,DataWindow,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
-dwr_mainlist,DataWindow,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
+dwr_mainlist,DataWindow,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
 f_dberror,Function,REIMPLEMENTED-EXTENDED,ValidationCodes + localized messages,StoreTests.Audit_records_the_operations_without_storing_record_contents,Structured log file still missing
 m_main,Menu,REIMPLEMENTED,MainWindow nine tabs + language switch,FEATURE-PARITY-MATRIX rows 1-19,Legacy Arabic main menu
 m_prn,Menu,REIMPLEMENTED,PreviewWindow toolbar,FEATURE-PARITY-MATRIX row 19,Print and print setup actions
@@ -41,7 +41,7 @@ w_label2x7,Window,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but 
 w_label3,Window,BLOCKED-OWNER,None,"Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2","Owner must confirm the stock and two-up arrangement before rebuilding"
 w_main,Window,REIMPLEMENTED,MainWindow,FEATURE-PARITY-MATRIX row 1,Legacy MDI frame replaced by tabs
 w_maincat,Window,REIMPLEMENTED,Categories tab,StoreTests.Duplicate_category_code_is_rejected,Category maintenance
-w_mainlist,Window,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
+w_mainlist,Window,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
 w_missing_no_list,Window,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
 w_namedetail,Window,REIMPLEMENTED,Names tab,StoreTests.Duplicate_full_name_in_the_same_family_is_rejected_but_allowed_in_another,Five-part name editor with full-name diff
 w_print,Window,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions

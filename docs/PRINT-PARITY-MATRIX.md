@@ -10,7 +10,7 @@ artifact/owner decision; **NOT TESTED** = no execution.
 
 | Report / output | Recovered definition | Original reference | New output measured | Visual / physical parity | Status |
 |---|---|---|---|---|---|
-| Main list (`dwr_mainlist`) | A4 landscape, L/R/T/B 200/110/96/96, bands 212/88/124, group by family `newpage=yes` | **none** | `/MediaBox` 297.01 × 209.89 mm; 6 families → 6 pages; margins asserted | **BLOCKED** | **PARTIAL** |
+| Main list (`dwr_mainlist`) | A4 landscape, L/R/T/B 200/110/96/96, bands 212/380/124/88, group by family `newpage=yes`; scale 0.107925 mm/unit (**strong inference**) | **none** | `/MediaBox` 297.01 × 209.89 mm; fixed pages; synthetic fixture 8 pages; 30-name family 9/12/9 across 3 pages; 5,001 names → 417 pages; every record reconciled | **BLOCKED** | **PARTIAL** — fixed geometry and completeness pass; visual parity not claimed |
 | Index (`dwr_index`) | A4 landscape, 400/110/96/96, bands 328/92/120 | **none** | 297.01 × 209.89 mm; margins asserted | **BLOCKED** | **PARTIAL** |
 | Missing numbers (`dw_missing_sno`) | A4 landscape, 110/110/96/96, bands 280/88 | **none** | 297.01 × 209.89 mm; gaps/duplicates tested | **BLOCKED** | **PARTIAL** |
 | Envelope (`dwr_envelope1`) | A4 portrait 110/110/96/96; menu says C5 | **none** | C5 landscape 228.94 × 161.88 mm | **BLOCKED** | **BLOCKED-OWNER** (A4 vs C5) |
@@ -31,10 +31,16 @@ artifact/owner decision; **NOT TESTED** = no execution.
   page boxes, margins, pagination, the single print line and the recovered label fonts.
 - A4, 5267, label 1x7/2/2new and the recovered fonts are represented in the document model and both
   renderers.
+- `dwr_mainlist` is now a dedicated fixed-coordinate layout, not a flowing table: every recovered
+  object has its own physical position, the first page holds 9 rows and each continuation 12, and
+  the builder refuses to drop an object or a record. See `docs/MAIN-FAMILY-LIST-REPLICATION.md`.
 
 ## What is not proven
 
 - That any printed page matches the legacy printout. No original reference exists.
+- The `units=0` main-list scale of 0.107925 mm/unit is a strong inference from the 2679-unit
+  design width and the 289.13 mm printable width. It is not stored in the DataWindow and has not
+  been confirmed against an original printout.
 - The physical label stock used with the live label windows. The stock was selected in the printer
   driver and is not in the PBL.
 - Glyph appearance for Monotype Koufi and MCS Arafat: neither font is installed on this machine.

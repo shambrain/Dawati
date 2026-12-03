@@ -3,9 +3,12 @@
 **Source:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).
 **Source SHA-256:** `8BF7C157FE0506606A90D43EBB45449F3F2A1AA3B83D50D87DE1A8A9B44BFA49`
 
-Coordinates remain in PowerBuilder units: `units=0` is 1/1000 inch, `units=2` is
-0.001 inch. They are **not** re-estimated from screenshots. Font faces, sizes, weights,
-charsets, expressions and grouping are copied verbatim.
+Coordinates remain in the unit declared by each DataWindow. `units=2` is 1/1000 inch.
+`units=0` is PowerBuilder units, **not** 1/1000 inch. For `dwr_mainlist` the 2679-unit
+design width maps to the 289.13 mm printable width of the recovered A4 landscape page,
+so 1 unit = 0.107925 mm and bands 212/380/124/88 become 22.88/41.011/13.383/9.497 mm.
+They are **not** re-estimated from screenshots. Font faces, sizes, weights, charsets,
+expressions and grouping are copied verbatim.
 
 > **Status:** definition-level catalogue only. No original PowerBuilder printout is
 > available on this machine, so visual/physical parity remains **BLOCKED**. The

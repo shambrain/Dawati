@@ -46,9 +46,12 @@ public static class Program
         markdown.AppendLine($"**Source:** `docs/PB-DATAWINDOW-SPEC.json` (recovered `.srd` source).");
         markdown.AppendLine($"**Source SHA-256:** `{specHash}`");
         markdown.AppendLine();
-        markdown.AppendLine("Coordinates remain in PowerBuilder units: `units=0` is 1/1000 inch, `units=2` is");
-        markdown.AppendLine("0.001 inch. They are **not** re-estimated from screenshots. Font faces, sizes, weights,");
-        markdown.AppendLine("charsets, expressions and grouping are copied verbatim.");
+        markdown.AppendLine("Coordinates remain in the unit declared by each DataWindow. `units=2` is 1/1000 inch.");
+        markdown.AppendLine("`units=0` is PowerBuilder units, **not** 1/1000 inch. For `dwr_mainlist` the 2679-unit");
+        markdown.AppendLine("design width maps to the 289.13 mm printable width of the recovered A4 landscape page,");
+        markdown.AppendLine("so 1 unit = 0.107925 mm and bands 212/380/124/88 become 22.88/41.011/13.383/9.497 mm.");
+        markdown.AppendLine("They are **not** re-estimated from screenshots. Font faces, sizes, weights, charsets,");
+        markdown.AppendLine("expressions and grouping are copied verbatim.");
         markdown.AppendLine();
         markdown.AppendLine("> **Status:** definition-level catalogue only. No original PowerBuilder printout is");
         markdown.AppendLine("> available on this machine, so visual/physical parity remains **BLOCKED**. The");

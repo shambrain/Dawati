@@ -213,7 +213,7 @@ The two defective stocks are legacy data defects and are preserved, not correcte
 
 | Report | Grouping | Numbering |
 |---|---|---|
-| `dwr_mainlist` | `(subcatg_sn, name_ctg, name_s_ctg)` with `newpage=yes` → **one page per family** | `cumulativeSum` — continuous across the report |
+| `dwr_mainlist` | `(subcatg_sn, name_ctg, name_s_ctg)` with `newpage=yes` → **each family starts a new page; a large family continues onto further pages** | `cumulativeSum(1 for group 1)` — restarts at 1 for each family and continues across that family's continuation pages |
 | `dwr_envelope1` | by `full_name`, `newpage=yes` | — |
 | `dwr_index` | — | footer `'Page ' + page() + ' of ' + pageCount()` (English) |
 

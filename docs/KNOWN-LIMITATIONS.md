@@ -27,8 +27,10 @@ measured, what is missing, and what would close it.
 Word **is** installed (2021, 16.0.15601.20142) and was automated. `diag-index.docx` opened
 without a repair prompt and exported to a 30-page A4 landscape PDF. The DOCX is also verified
 structurally (OpenXML: `BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips,
-exact text). The remaining step is the owner's visual review of page setup, table direction and
-run direction in Word.
+exact text). The main-list fixture `fixture-mainlist.docx` opened and exported to **8 pages**,
+matching the HTML/Edge page count; its PDF text maps 73 base Arabic code points and 0
+presentation forms. The remaining step is the owner's visual review of the fixed-frame page
+placement, table direction and run direction in Word.
 
 ## 3. Envelope paper size — **UNRESOLVED**
 
@@ -153,3 +155,17 @@ original fonts or an owner-approved substitute.
 `dw_labelx2` / `w_label3` has two compute objects side by side and `rows_per_detail=2`; the stock
 and row/column arrangement are not recorded in the PBL. It is left out of the offered label designs
 rather than approximated. The exact owner question is in `docs/PRINT-PARITY-MATRIX.md`.
+
+## 20. Main-list PowerBuilder-unit scale - **STRONG INFERENCE, NOT CONFIRMED**
+
+dwr_mainlist declares units=0 (PowerBuilder units), not 1/1000 inch. The implemented scale is
+289.13 mm / 2679 design units = 0.107925 mm/unit, derived from the recovered design width and the
+A4 landscape printable width. It makes every recovered font fit its object and is the only scale
+tested that does. It is not stored in the PBL and has not been confirmed against an original
+printout. See `docs/MAIN-FAMILY-LIST-REPLICATION.md` section 1.
+
+## 21. Main-list visual/physical parity - **BLOCKED**
+
+The fixed layout, 9/12 pagination, 5,001-record completeness and A4 page box pass automated tests.
+No original dwr_mainlist preview, print or scan exists here, so visual parity, baselines, column
+edges and printer offsets are **BLOCKED**, not passed.

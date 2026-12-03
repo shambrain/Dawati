@@ -20,7 +20,8 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 
 - **Measured (2026-12-03, three independent readers):** in the main-list PDF, Edge 158 maps
   **69 of 120** glyph→Unicode entries to Arabic **presentation forms** (U+FB50..U+FEFE) and only
-  29 to base letters. In the label PDF, 25 of 25 stored names were **not findable in either
+  29 to base letters. The 54-name synthetic fixture reproduces this: **36 presentation forms**
+  and 30 base letters. In the label PDF, 25 of 25 stored names were **not findable in either
   reading order**.
 - **Effect:** the page prints correctly, but searching for a stored name inside the Edge PDF
   does not match and copy returns shaped characters.
@@ -58,8 +59,9 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 ### 4. No visual comparison against a real legacy printout
 
 - No original PowerBuilder print sample (`.psr`, `.prn`, scanned page) exists on this machine,
-  so "visually faithful to the original" is **unproven**, even though geometry matches the
-  recovered properties.
+  so "visually faithful to the original" is **unproven**. The main list now uses every recovered
+  coordinate instead of a generic table, but the 0.107925 mm/unit scale is a strong inference and
+  has not been checked against the original page.
 - **Closes with:** one printed page from the old system (or a scan) for main list, index,
   one label sheet and one envelope, then a side-by-side measurement.
 

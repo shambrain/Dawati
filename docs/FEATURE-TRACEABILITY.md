@@ -83,10 +83,10 @@ is still missing; **OPEN** = not implemented.
 | 10 | Missing serial report | `ReportService` MissingNumbers (gaps, duplicates, trailing gap) | `DocumentTests.Missing_number_report_*` + `missing-numbers.pdf` | PASS |
 | 11 | Serial gap fill | Preview → apply in one transaction → audit → undo, undo refused if data changed | `StoreTests.Renumber_preview_apply_and_undo…`, `Undo_is_refused…` | PASS |
 | 12 | Delete cascade on subcategory | Archive with impact preview, cascade removed, refusal while names exist | `StoreTests.Family_archive_is_refused…`, `Category_archive_keeps_every_related_row` | PASS |
-| 13 | Main list | `ReportService` MainList, A4 landscape, one page per selected family | `main-list.pdf` (6 pages, 297×210 mm), `DocumentTests.Main_list_*` | PASS |
+| 13 | Main list | `LegacyMainListLayout` fixed A4 landscape coordinates, one family start per page, 9 first / 12 continuation rows, all records | `fixture-mainlist.pdf` (synthetic, 8 pages, 297×210 mm), `DocumentTests.Main_list_*` | PARTIAL (fixed geometry + completeness pass; original visual parity BLOCKED) |
 | 14 | Index | `ReportService` Index | `index.docx` produced (23,454 bytes) | PARTIAL (no golden parity check) |
 | 15 | Label output | `LabelPreset.Laser5267` 139.7 × 25.4 mm, 6×1 | `DocumentTests.Label_report_uses_the_exact_5267_stock_geometry`, `labels-v2.pdf` | PARTIAL (needs calibration sheet) |
-| 16 | Label variants (`w_label2_new`, `1x7`, `1x8`, `2x7`) | only the 5267 block reconstructed; all 97 stock geometries available as presets | `Label_stock_catalogue_preserves_every_legacy_definition` | OPEN (variant content layouts) |
+| 16 | Label variants (`w_label2_new`, `1x7`, `1x8`, `2x7`) | one-line designs for 1x7/2/2new with recovered fonts; 5267 block; 97 stock presets; `dw_labelx2` owner-blocked | `Label_designs_expose_only_the_live_recovered_variants`, `Label_stock_catalogue_preserves_every_legacy_definition` | PARTIAL (owner stock/two-up decisions) |
 | 17 | Envelope | C5 229×162 mm, 74 pages, configurable page size in the model | `envelope-v2.pdf` | PARTIAL (A4-vs-23×16 conflict unresolved) |
 | 18 | Print preview/zoom | WebView2 `PreviewWindow` renders the exact print HTML | preview path in `PreviewWindow.xaml.cs` | PARTIAL (no zoom/page navigation test) |
 | 19 | Label-stock INI | all 97 stocks decoded to `LabelStockCatalog`; 2 defective stocks excluded from presets | `Label_stock_catalogue_preserves_every_legacy_definition`, `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them` | PASS (geometry) / BLOCKED (calibration) |

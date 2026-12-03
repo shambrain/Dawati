@@ -28,9 +28,9 @@ Build succeeded.
 
 The current tree was cloned from the local repository into a clean temporary directory
 (`D:\DawatiForensics\working\clean-clone-phase5-final`) at commit `f3ccbc9` and built and tested
-there: `Build succeeded, 0 warnings, 0 errors`, and `102/102` tests passed. All eight
+there: `Build succeeded, 0 warnings, 0 errors`, and `118/118` tests passed. All nine
 non-shipping tools (`PblInventory`, `DwSpec`, `ObjectDisposition`, `PdfDiagnostics`, `PdfExtract`,
-`SyntheticData`, `WpfUiSpike`, `PrintCatalogue`) built with 0 errors. `ObjectDisposition`
+`SyntheticData`, `WpfUiSpike`, `PrintCatalogue`, `MainListFixture`) built with 0 errors. `ObjectDisposition`
 regenerated `docs/PB-OBJECT-DISPOSITION.csv` byte-identically (SHA-256 `D3DC9A35…FE6ED1`),
 `PrintCatalogue` regenerated both catalogue files byte-identically, and `SyntheticData` produced
 the expected 3 categories / 10 families / 23 names. This proves the committed tree is
@@ -45,15 +45,15 @@ handover bundle is regenerated at the phase tip and verified with `git bundle ve
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 102, Skipped: 0, Total: 102
+Passed!  - Failed: 0, Passed: 118, Skipped: 0, Total: 118
 ```
 
-102 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
+118 test cases, all passing, no skips, ~7 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (two theories; 29 inline cases, 25 of them direction
-cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 23, `LegacyInventoryTests` 12,
-`UiStructureTests` 4. That is 75 methods and 102 cases once the inline theory data is counted.
+cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 39, `LegacyInventoryTests` 12,
+`UiStructureTests` 4. That is 91 methods and 118 cases once the inline theory data is counted.
 
 `LegacyInventoryTests` embeds `docs/PB-OBJECT-INVENTORY.csv`, `docs/PB-OBJECT-DISPOSITION.csv`
 and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
@@ -70,8 +70,8 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 - Arabic objects keep charset 178 / `Arial (Arabic)`;
 - every recovered detail object's `x + width` fits inside its declared content box (in the
   object's own units), so a recovered column position cannot be silently dropped or overflow;
-- the main-list table (252 mm) and index table (222 mm) fit the recovered content width
-  (289.13 mm / 284.05 mm);
+- the index table (222 mm) fits the recovered content width (284.05 mm), and the fixed main-list
+  objects stay inside the 289.13 mm content width and the A4 sheet;
 - every print report has recovered detail objects with non-null `x`/`width`, and the main list
   still carries `subcatg_sn`, `name_full_name`, `subcatg_intro_by`, `subcatg_recom_by`.
 
@@ -115,7 +115,7 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 - Legacy date parser accepts the unload form and ISO dates.
 - The `import.complete` audit entry records counts and no names.
 
-**Documents (`DocumentTests`, 19)**
+**Documents (`DocumentTests`, 39)**
 - HTML contains `dir="rtl"`, `unicode-bidi: plaintext`, physical mm page size, the logical
   Arabic string and no bidi control characters; content is HTML-escaped.
 - A landscape page is emitted as `size: 297mm 210mm` with the recovered
@@ -124,7 +124,25 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
   page setups against the recovered L/R/T/B values, so the earlier transposition cannot return.
 - DOCX contains `BiDi`, `BiDiVisual`, `RightToLeftText`, `w:pgSz` 11906 × 16838 twips (A4), the
   exact logical Arabic string, and a landscape section for the main list.
-- Main list has one page per selected family and is explicit when nothing is selected.
+- The main list is a fixed-coordinate `FixedPagesBlock`, not a flowing table:
+  - the embedded recovered spec pins units, paper, margins, 212/380/124/88 bands, grouping,
+    retrieve order, the 2679-unit design width and the title/name/number object geometry;
+  - every object is placed at its millimetre coordinate (title 121.531/13.664/151.958/10.361,
+    first name 6.051/66.763/250.601/12.088, footer 6.591/198.494);
+  - the title is 16 pt Arial (Arabic) bold, the group/detail text 14 pt Simplified Arabic bold,
+    the number 12 pt Arial bold and the footer 10 pt Arial (Arabic) bold;
+  - 9 names fit the first page and 12 fit each continuation page; a 30-name family is 9/12/9
+    with the group header only on its first page and numbers 1–30 continuous across the family;
+  - 5,001 names produce 5,001 detail rows, 5,001 distinct numbers and 417 pages through both the
+    pure layout builder and a real SQLite store with a paged read;
+  - every item is inside the A4 sheet and above the footer; an overlong name produces a warning
+    instead of dropping its record;
+  - the HTML has one `fixed-page` per page, physical `left/top/width/height`, `white-space: pre`
+    and `dir="auto"`; the DOCX has page-anchored `framePr` for every object, exact page size and
+    page breaks;
+  - the Edge export is a true A4 landscape page (`/MediaBox` 841.89 × 595.28 pt) with 3 pages for
+    the 22-name synthetic case.
+- An empty main list remains an explicit heading + message.
 - Missing-number report lists interior gaps and a trailing gap caused by duplicates.
 - Label report uses the exact 5267 geometry (139.7 × 25.4 mm, 6 rows × 1 column) and is anchored
   to the physical page edge so Arabic and English print at the same position.
@@ -142,6 +160,16 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
   595.28 × 841.89 pt (= 210 × 297 mm), i.e. a true A4 page and not Letter.
 - The PDF text layer is measured and found to use Arabic presentation forms — a documented
   limitation pinned by a test so an improvement is noticed (`docs/PDF-ENGINE-DECISION.md`).
+
+### Synthetic main-list print fixture
+
+`tools/MainListFixture` creates a disposable database with five invented families: 3, 9, 10, 30
+and 2 names. The export pipeline produced **8 pages** (1 + 1 + 3 + 2 + 1) in both Edge PDF and
+Microsoft Word 2021's DOCX→PDF export. The 30-name family shows 9 / 12 / 9 rows with continuous
+numbers 1–30 and the group header only on its first page. Edge's PDF embeds
+`AAAAAA+Arial-BoldMT` and `BAAAAA+SimplifiedArabic-Bold`; Word's PDF embeds `Arial-BoldMT` and
+`SimplifiedArabic-Bold` and maps **73 base Arabic** code points with **0 presentation forms**.
+See `docs/MAIN-FAMILY-LIST-REPLICATION.md`.
 
 **UI structure (`UiStructureTests`, 4)**
 - Every localization key exists in both languages with a non-empty value; every key referenced by

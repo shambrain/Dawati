@@ -31,8 +31,8 @@ root,29,dwr_label1.srd,.srd,dwr_label1,DataWindow,source,REIMPLEMENTED,LabelPres
 root,30,dwr_label1.dwo,.dwo,dwr_label1,DataWindow,compiled,REIMPLEMENTED,LabelPresets.Laser5267,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Only self-describing legacy label object
 root,31,dwr_index.srd,.srd,dwr_index,DataWindow,source,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
 root,32,dwr_index.dwo,.dwo,dwr_index,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
-root,33,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
-root,34,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
+root,33,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
+root,34,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
 root,35,w_print.win,.win,w_print,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 root,36,w_print.srw,.srw,w_print,Window,source,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 root,37,w_print_anc.win,.win,w_print_anc,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Zoom and navigation toolbar
@@ -41,8 +41,8 @@ root,39,m_prn.men,.men,m_prn,Menu,compiled,REIMPLEMENTED,PreviewWindow toolbar,F
 root,40,m_prn.srm,.srm,m_prn,Menu,source,REIMPLEMENTED,PreviewWindow toolbar,FEATURE-PARITY-MATRIX row 19,Print and print setup actions
 root,41,m_prn_anc.men,.men,m_prn_anc,Menu,compiled,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
 root,42,m_prn_anc.srm,.srm,m_prn_anc,Menu,source,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
-root,43,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
-root,44,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
+root,43,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
+root,44,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
 root,45,w_index.win,.win,w_index,Window,compiled,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 root,46,w_index.srw,.srw,w_index,Window,source,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 root,47,w_label1.win,.win,w_label1,Window,compiled,REIMPLEMENTED,Documents tab 5267 label action,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Absolute stock rebuilt
@@ -141,8 +141,8 @@ backup,36,dwr_label1.srd,.srd,dwr_label1,DataWindow,source,REIMPLEMENTED,LabelPr
 backup,37,dwr_label1.dwo,.dwo,dwr_label1,DataWindow,compiled,REIMPLEMENTED,LabelPresets.Laser5267,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Only self-describing legacy label object
 backup,38,dwr_index.srd,.srd,dwr_index,DataWindow,source,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
 backup,39,dwr_index.dwo,.dwo,dwr_index,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
-backup,40,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
-backup,41,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
+backup,40,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
+backup,41,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
 backup,42,w_print.win,.win,w_print,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 backup,43,w_print.srw,.srw,w_print,Window,source,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 backup,44,w_print_anc.win,.win,w_print_anc,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Zoom and navigation toolbar
@@ -151,8 +151,8 @@ backup,46,m_prn.men,.men,m_prn,Menu,compiled,REIMPLEMENTED,PreviewWindow toolbar
 backup,47,m_prn.srm,.srm,m_prn,Menu,source,REIMPLEMENTED,PreviewWindow toolbar,FEATURE-PARITY-MATRIX row 19,Print and print setup actions
 backup,48,m_prn_anc.men,.men,m_prn_anc,Menu,compiled,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
 backup,49,m_prn_anc.srm,.srm,m_prn_anc,Menu,source,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
-backup,50,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
-backup,51,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
+backup,50,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
+backup,51,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
 backup,52,w_index.win,.win,w_index,Window,compiled,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 backup,53,w_index.srw,.srw,w_index,Window,source,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 backup,54,w_label1.win,.win,w_label1,Window,compiled,REIMPLEMENTED,Documents tab 5267 label action,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Absolute stock rebuilt
@@ -225,8 +225,8 @@ newmariiage,29,dwr_label1.srd,.srd,dwr_label1,DataWindow,source,REIMPLEMENTED,La
 newmariiage,30,dwr_label1.dwo,.dwo,dwr_label1,DataWindow,compiled,REIMPLEMENTED,LabelPresets.Laser5267,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Only self-describing legacy label object
 newmariiage,31,dwr_index.srd,.srd,dwr_index,DataWindow,source,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
 newmariiage,32,dwr_index.dwo,.dwo,dwr_index,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
-newmariiage,33,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
-newmariiage,34,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
+newmariiage,33,dwr_mainlist.srd,.srd,dwr_mainlist,DataWindow,source,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
+newmariiage,34,dwr_mainlist.dwo,.dwo,dwr_mainlist,DataWindow,compiled,REIMPLEMENTED,LegacyMainListLayout fixed coordinates + ReportService.BuildMainListAsync,DocumentTests.Main_list_places_every_recovered_object_at_its_physical_coordinate,Group by family with newpage=yes; original visual parity blocked
 newmariiage,35,w_print.win,.win,w_print,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 newmariiage,36,w_print.srw,.srw,w_print,Window,source,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Sheet dispatcher replaced by report actions
 newmariiage,37,w_print_anc.win,.win,w_print_anc,Window,compiled,REIMPLEMENTED,PreviewWindow,FEATURE-PARITY-MATRIX row 19,Zoom and navigation toolbar
@@ -235,8 +235,8 @@ newmariiage,39,m_prn.men,.men,m_prn,Menu,compiled,REIMPLEMENTED,PreviewWindow to
 newmariiage,40,m_prn.srm,.srm,m_prn,Menu,source,REIMPLEMENTED,PreviewWindow toolbar,FEATURE-PARITY-MATRIX row 19,Print and print setup actions
 newmariiage,41,m_prn_anc.men,.men,m_prn_anc,Menu,compiled,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
 newmariiage,42,m_prn_anc.srm,.srm,m_prn_anc,Menu,source,REIMPLEMENTED,PreviewWindow zoom and navigation,FEATURE-PARITY-MATRIX row 19,Ancestor print menu
-newmariiage,43,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
-newmariiage,44,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
+newmariiage,43,w_mainlist.win,.win,w_mainlist,Window,compiled,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
+newmariiage,44,w_mainlist.srw,.srw,w_mainlist,Window,source,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_fixed_page_per_selected_family,Preview plus PDF and DOCX
 newmariiage,45,w_index.win,.win,w_index,Window,compiled,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 newmariiage,46,w_index.srw,.srw,w_index,Window,source,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 newmariiage,47,w_label1.win,.win,w_label1,Window,compiled,REIMPLEMENTED,Documents tab 5267 label action,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Absolute stock rebuilt

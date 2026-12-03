@@ -69,18 +69,46 @@ selectors displayed CLR type names. It now resolves the selected value through a
 gives the value its own content direction. The Documents page shows real stock and design names in
 both languages.
 
+### 1.5 Fixed-coordinate main family list
+
+The main list is no longer a generic heading/paragraph/table document. `LegacyMainListLayout`
+reproduces the recovered `dwr_mainlist` as a fixed A4 landscape page:
+
+- all 21 printed objects (22 recovered; the empty `st_coname` is correctly not printed) are placed
+  at their own millimetre coordinates, with the recovered font, point size, weight, charset and
+  alignment;
+- the page header, group header, 124-unit detail band and footer are the recovered 212 / 380 /
+  124 / 88 units, mapped at 0.107925 mm/unit because 2679 design units fill the 289.13 mm
+  printable width (a strong inference, since `units=0` is not 1/1000 inch);
+- 9 rows fit the first page of a family and 12 fit each continuation page; the group header
+  prints once, the page header/footer print on every page, and the row number restarts at 1 per
+  family and continues across continuation pages;
+- the retrieve is `mark='1'`, ordered by `subcatg.sn, name.ctg, name.s_ctg, name.full_name`;
+- `GetAllSelectedAsync` reads every selected row in pages; the 5,000-name ceiling is removed;
+- the builder reconciles the printed row count with the input and throws if an object is outside
+  the sheet or under the footer.
+
+HTML uses physical `left/top/width/height` in millimetres and `white-space: pre` (the five literal
+spaces survive). DOCX uses page-anchored `w:framePr` frames with the same coordinates; Word 2021
+reports 8 pages for the 8-page synthetic fixture. The details and per-claim status are in
+`docs/MAIN-FAMILY-LIST-REPLICATION.md`.
+
 ## 2. Evidence produced
 
 | Item | Result |
 |---|---|
 | Build | 0 warnings / 0 errors |
-| Tests | **102 / 102** passing |
+| Tests | **118 / 118** passing |
 | Label font metadata — HTML | `font-family:'MCS Arafat S_U normal.'` and `font-size:24pt` asserted |
 | Label font metadata — DOCX | `w:ascii="MCS Arafat S_U normal."` and `w:sz w:val="48"` asserted |
 | Catalogue | 24 DataWindows / 11 print reports transcribed |
 | Dispositions | 297/297 accounted; 0 OPEN; 28 owner-blocked |
 | Screenshots | `docs/screenshots/phase4.1/documents-labels-{en,ar}.png` |
-| PDF text layer | **FAIL** — unchanged; see `docs/PDF-TEXT-LAYER-DIAGNOSIS.md` |
+| Main-list fixed layout | 22 recovered objects at millimetre coordinates; 9/12 pagination; 5,001 names → 5,001 rows / 417 pages |
+| Synthetic main-list fixture | 5 families / 54 names → **8 pages** in Edge PDF and Word 2021 DOCX→PDF; 30-name family 9/12/9 |
+| Main-list fonts | Edge embeds `Arial-BoldMT` + `SimplifiedArabic-Bold`; no Segoe UI in print objects |
+| Word PDF text | 73 base Arabic mappings, 0 presentation forms (the Word alternative remains an owner decision) |
+| PDF text layer | **FAIL** — unchanged Edge defect; see `docs/PDF-TEXT-LAYER-DIAGNOSIS.md` |
 
 ## 3. Blocked on the original environment
 
@@ -119,10 +147,10 @@ The safe acquisition procedure and required fields are in
 | 2 | All confirmed live label content layouts implemented | **PARTIAL** — six one-line stems implemented; `dw_labelx2`/`w_label3` blocked |
 | 3 | Every report has an original reference or a documented block | **BLOCKED** — documented in `PRINT-PARITY-MATRIX.md` |
 | 4 | Original and new documents measured visually | **BLOCKED** — no original artifact |
-| 5 | Geometry/text/pagination meet physical tolerances | **PARTIAL** — definition and A4 geometry verified; physical comparison blocked |
+| 5 | Geometry/text/pagination meet physical tolerances | **PARTIAL** — main-list fixed geometry, 9/12 pagination and 5,001-record completeness are automated; physical comparison blocked |
 | 6 | Arabic and English render correctly | **PARTIAL** — screen and logical text verified; printed visual parity blocked |
 | 7 | PDF copy/search preserves logical Unicode | **FAIL** — unchanged Edge text-layer defect |
-| 8 | DOCX editable and passes Word review | **PARTIAL** — structure/recovered fonts and Word open/export pass; owner visual review pending |
+| 8 | DOCX editable and passes Word review | **PARTIAL** — fixed frames, recovered fonts, 8-page Word export and 73/73 base-Arabic text mappings pass; owner visual review pending |
 | 9 | No original database/source modified | **PASS** — read-only evidence; no legacy binary/database written |
 | 10 | Full suite from a clean clone | **PASS** — `f3ccbc9`: 0 warnings, 102/102 tests, eight tools, catalogue/disposition byte-identical |
 | 11 | Evidence and verified bundle updated | **PASS** — this work unit |
