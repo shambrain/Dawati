@@ -27,10 +27,10 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory at commit
-`d7ed2f5` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `72/72` tests
+`301919a` and built and tested there: `Build succeeded, 0 warnings, 0 errors`, and `72/72` tests
 passed. This proves the committed tree is self-contained and that nothing required is untracked.
-(The earlier handover bundle at `c0fcddc` proved 51/51; the bundle must be regenerated for the
-next delivery.)
+The handover bundle was regenerated at the same commit and cloned and tested separately
+(`72/72`).
 
 ## Automated tests
 
