@@ -16,7 +16,7 @@ marked complete because the build passes.
 | **RETIRED** | Deliberately not carried forward, with a written reason. |
 | **NOT TESTED** | Implemented or present, but no verification has been executed. |
 
-**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 96
+**Evidence basis.** Behaviour comes from `docs/LEGACY-BEHAVIOUR-REFERENCE.md`. Tests are the 100
 cases in `tests/DawatiHub.Tests/`. Artifacts are under `D:\DawatiForensics\working\`
 (outside Git). The 297-object inventory was re-extracted from the sealed PBL libraries with
 `tools/PblInventory` because the earlier export CSVs are not on this machine; the result matches
@@ -90,14 +90,16 @@ the documented totals exactly and every object now has a disposition in
 
 | # | Capability | Implementation | Automated proof | Artifact | Status |
 |---|---|---|---|---|---|
-| 35 | Modern application shell with grouped navigation | navigation rail, page header, status bar, `Resources/Theme` design system | `UiStructureTests.All_nine_navigation_destinations_are_present_and_accessible_by_name`; UI Automation 10/10 | `docs/screenshots/phase4/home-en.png`, `home-ar.png` | **PASS** |
+| 35 | Modern application shell | five-area horizontal top bar, page header, contextual sub-navigation, status bar, `Resources/Theme` design system | `UiStructureTests.All_nine_navigation_destinations_are_present_and_accessible_by_name`; navigation probe 10/10 per language; UI Automation 11/11 | `docs/screenshots/phase4.1/home-en.png`, `home-ar.png` | **PASS** |
 | 36 | Operational Home | metrics, quick actions, health, backup status, activity, empty state | `LoadHomeAsync` + UI automation navigation; visual review | `home-en.png`, `home-ar.png` | **PASS** |
 | 37 | Names master-detail workspace | toolbar, grid, focused editor, counts, tooltips | `UiStructureTests`; UI automation paste/backspace/selection/caret | `names-en.png`, `names-ar.png` | **PASS** |
 | 38 | Light and dark themes | `Light.xaml`/`Dark.xaml`, `ThemeService`, settings choice | build/tests; visual review | `home-dark-en.png`, `names-dark-en.png`, `home-ar-dark.png` | **PASS** (UI only) |
 | 39 | Complete Arabic and English resources | both dictionaries, no missing keys | `UiStructureTests` (caught 3 missing numbering keys) | test output | **PASS** |
-| 40 | Responsive layouts | 1440 × 900, 1280 × 720, 1920 × 1080 at 125 % | DPI-aware captures; visual review | `docs/screenshots/phase4/responsive-*` | **PASS**; 100 %/150 % **NOT TESTED** |
-| 41 | RTL shell and language-switch preservation | mirrored rail, page, text and caret retained | UI automation 10/10 | `home-ar.png`, `names-ar.png` | **PASS** |
-| 42 | Embedded document preview | dedicated preview window retained | `DocumentTests` unchanged | — | **OPEN** (deliberate, protects print pipeline) |
+| 40 | Responsive layouts | 1440 × 900, 1280 × 720, 1920 × 1080 and 1120 × 720 minimum at 125 % | DPI-aware captures; navigation probe; visual review | `docs/screenshots/phase4.1/` | **PASS**; 100 %/150 % **NOT TESTED** |
+| 41 | RTL shell and language-switch preservation | mirrored top bar and contextual selector; page, text and caret retained | UI automation 11/11; navigation probe 10/10 in Arabic | `home-ar.png`, `names-ar-1280.png` | **PASS** |
+| 42 | Contextual sub-navigation | Records → Categories/Families/Names; Preparation → Selection/Numbering; System → Backups/Settings | `UiStructureTests`; navigation probe; screenshots | `categories-*.png`, `selection-*.png`, `settings-*-min.png` | **PASS** |
+| 43 | Keyboard focus order | primary order then utilities; contextual order per area; arrow keys follow visual direction | measured with `SendKeys` + UI Automation focus in both languages | report §6 | **PASS** (navigation); full content walkthrough **NOT TESTED** |
+| 44 | Embedded document preview | dedicated preview window retained | `DocumentTests` unchanged | — | **OPEN** (deliberate, protects print pipeline) |
 
 ## 6. Per-object accounting status
 

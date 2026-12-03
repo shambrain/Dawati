@@ -14,7 +14,7 @@ The purpose is to preserve the original application's verified business rules, h
 - **Preview:** WebView2 using the canonical HTML document model
 - **Exports:** editable DOCX and fixed-page PDF
 - **Languages:** Arabic RTL and English LTR, with mixed-script name support
-- **Appearance:** grouped navigation rail, shared design system, Light and Dark themes
+- **Appearance:** compact horizontal top navigation with contextual sub-navigation, shared design system, Light and Dark themes
 
 WPF is the accepted desktop-shell decision in [ADR 0001](docs/adr/0001-wpf-desktop-shell.md). Do not replace the UI framework without a separately tested, owner-reviewed architectural decision.
 
@@ -43,15 +43,17 @@ The Phase 4 evidence records **100 passed, 0 failed, 0 skipped**, with a clean-c
 
 ## Phase 4 desktop UI
 
-The shell is no longer a nine-tab strip. It now has a grouped navigation rail that mirrors to the
-right in Arabic, a page header, a shared design system and Light/Dark themes. All nine
-destinations remain functional.
+The shell is no longer a nine-tab strip. It now has a compact five-area horizontal top bar
+(Overview, Records, Preparation, Documents, System) with contextual sub-navigation, a shared design
+system, Light/Dark themes and a mirrored Arabic layout. All nine destinations remain functional.
 
-- Before/after and bilingual screenshots: [`docs/screenshots/phase4/`](docs/screenshots/phase4/)
+- Before/after and bilingual screenshots: [`docs/screenshots/phase4.1/`](docs/screenshots/phase4.1/)
+- Navigation refinement report: [`docs/PHASE-4.1-NAVIGATION-REFINEMENT.md`](docs/PHASE-4.1-NAVIGATION-REFINEMENT.md)
 - Implementation report: [`docs/PHASE-4-IMPLEMENTATION-REPORT.md`](docs/PHASE-4-IMPLEMENTATION-REPORT.md)
 - Toolkit decision: [ADR 0005](docs/adr/0005-phase4-ui-toolkit-and-design-system.md)
-- UI automation: 10/10 steps, including Arabic/English switch preservation
-- UI structure tests: 9 destinations, accessible names, localization completeness
+- UI automation: 11/11 steps, including navigation persistence and Arabic/English switch
+- Navigation probe: 10/10 in each language
+- UI structure tests: 5 primary areas, 7 contextual pages, all nine destinations accessible
 
 ## Verified Phase 3 evidence
 

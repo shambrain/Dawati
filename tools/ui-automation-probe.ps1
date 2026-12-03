@@ -68,13 +68,18 @@ Start-Sleep -Milliseconds 500
 $root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
 $steps = New-Object System.Collections.Generic.List[object]
 
-# 1. Activate the Names destination through the navigation rail.
+# 1. Activate the Records area, then the Names destination through the contextual selector.
+$area = Find-ById $root 'NavRecords'
+if ($area) {
+    $area.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 800
+}
 $nav = Find-ById $root 'NavNames'
 if ($nav) {
     $nav.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
     Start-Sleep -Seconds 2
 }
-$steps.Add([ordered]@{ step = 'select Names destination'; ok = ($null -ne $nav) })
+$steps.Add([ordered]@{ step = 'select Records area and Names destination'; ok = ($null -ne $area) -and ($null -ne $nav) })
 
 $box = Find-ById $root 'NamePart1Box'
 if (-not $box) { throw 'NamePart1Box was not found' }
@@ -168,9 +173,38 @@ if ($search) {
     })
 }
 
-# 9. Switching language must preserve the page, the typed value and the caret offset.
-$beforeSwitch = Get-Value $box
-$caretBeforeSwitch = Get-CaretOffset $box
+# 9. Navigating away and back must preserve unsaved form and filter values.
+$partBefore = Get-Value $box
+$searchBefore = Get-Value $search
+$preparation = Find-ById $root 'NavPreparation'
+if ($preparation) {
+    $preparation.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 800
+}
+$records = Find-ById $root 'NavRecords'
+if ($records) {
+    $records.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 800
+}
+$names = Find-ById $root 'NavNames'
+if ($names) {
+    $names.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 800
+}
+$boxBack = Find-ById $root 'NamePart1Box'
+$searchBack = Find-ById $root 'NameSearchBox'
+$partAfter = if ($boxBack) { Get-Value $boxBack } else { $null }
+$searchAfter = if ($searchBack) { Get-Value $searchBack } else { $null }
+$steps.Add([ordered]@{
+    step = 'navigate away and back preserves typed values'
+    partPreserved = ($partAfter -ceq $partBefore)
+    searchPreserved = ($searchAfter -ceq $searchBefore)
+    ok = ($partAfter -ceq $partBefore) -and ($searchAfter -ceq $searchBefore)
+})
+
+# 10. Switching language must preserve the page, the typed value and the caret offset.
+$beforeSwitch = Get-Value $boxBack
+$caretBeforeSwitch = Get-CaretOffset $boxBack
 $arabicButton = Find-ById $root 'LanguageArabicButton'
 if ($arabicButton) {
     $arabicButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()

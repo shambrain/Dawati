@@ -6,6 +6,11 @@
     <sys:String x:Key="app.subtitle">دعوات الزواج وترتيب الأسماء</sys:String>
 
     <sys:String x:Key="nav.home">الرئيسية</sys:String>
+    <sys:String x:Key="nav.area.overview">نظرة عامة</sys:String>
+    <sys:String x:Key="nav.area.records">السجلات</sys:String>
+    <sys:String x:Key="nav.area.preparation">التحضير</sys:String>
+    <sys:String x:Key="nav.area.documents">المستندات</sys:String>
+    <sys:String x:Key="nav.area.system">النظام</sys:String>
     <sys:String x:Key="nav.categories">الفئات</sys:String>
     <sys:String x:Key="nav.families">العائلات</sys:String>
     <sys:String x:Key="nav.names">الأسماء</sys:String>
@@ -223,6 +228,7 @@
     <sys:String x:Key="shell.tagline">دعوات الزفاف وترتيب الأسماء</sys:String>
     <sys:String x:Key="shell.language">اللغة</sys:String>
     <sys:String x:Key="shell.localDatabase">قاعدة بيانات محلية</sys:String>
+    <sys:String x:Key="shell.themeToggle">تبديل السمة الفاتحة والداكنة</sys:String>
 
     <sys:String x:Key="nav.group.overview">نظرة عامة</sys:String>
     <sys:String x:Key="nav.group.directory">الدليل</sys:String>

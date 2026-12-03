@@ -111,13 +111,14 @@ dotnet test  DawatiHub.sln --logger "console;verbosity=minimal"
 Last measured result: **build 0 warnings / 0 errors**, **100 test cases passed, 0 failed,
 0 skipped** (see `docs/TEST-EVIDENCE.md`).
 
-## 5a. Phase 4 desktop UI
+## 5a. Phase 4.1 desktop UI
 
 | Item | Value |
 |---|---|
 | Host scaling | **125 %** (1920 × 1200 physical; 1536 × 960 XAML DIPs) |
 | Default window | 1440 × 920 XAML DIPs = 1800 × 1150 physical |
-| Responsive captures | 1440 × 900, 1280 × 720 and 1920 × 1080 physical (see `docs/screenshots/phase4/`) |
+| Navigation | five-area horizontal top bar with contextual sub-navigation |
+| Responsive captures | 1440 × 900, 1280 × 720, 1920 × 1080 and 1120 × 720 minimum (see `docs/screenshots/phase4.1/`) |
 | Theme | native WPF Light/Dark token dictionaries, selected in Settings and persisted |
 | Toolkit evaluation | WPF UI 4.3.0 (MIT, net10) in `tools/WpfUiSpike`; native WPF chosen (ADR 0005) |
 | Screenshot tool | `tools/capture-window.ps1`, per-monitor DPI aware |

@@ -6,13 +6,18 @@
     <sys:String x:Key="app.subtitle">Marriage invitations and name arrangement</sys:String>
 
     <sys:String x:Key="nav.home">Home</sys:String>
+    <sys:String x:Key="nav.area.overview">Overview</sys:String>
+    <sys:String x:Key="nav.area.records">Records</sys:String>
+    <sys:String x:Key="nav.area.preparation">Preparation</sys:String>
+    <sys:String x:Key="nav.area.documents">Documents</sys:String>
+    <sys:String x:Key="nav.area.system">System</sys:String>
     <sys:String x:Key="nav.categories">Categories</sys:String>
     <sys:String x:Key="nav.families">Families</sys:String>
     <sys:String x:Key="nav.names">Names</sys:String>
     <sys:String x:Key="nav.selection">Selection</sys:String>
     <sys:String x:Key="nav.numbering">Numbering</sys:String>
     <sys:String x:Key="nav.documents">Documents</sys:String>
-    <sys:String x:Key="nav.backup">Backup</sys:String>
+    <sys:String x:Key="nav.backup">Backups</sys:String>
     <sys:String x:Key="nav.settings">Settings</sys:String>
 
     <sys:String x:Key="common.add">Add</sys:String>
@@ -227,6 +232,7 @@
     <sys:String x:Key="shell.tagline">Marriage invitations and name arrangement</sys:String>
     <sys:String x:Key="shell.language">Language</sys:String>
     <sys:String x:Key="shell.localDatabase">Local database</sys:String>
+    <sys:String x:Key="shell.themeToggle">Toggle light and dark theme</sys:String>
 
     <sys:String x:Key="nav.group.overview">Overview</sys:String>
     <sys:String x:Key="nav.group.directory">Directory</sys:String>

@@ -1,4 +1,9 @@
-# Phase 4 UI screenshots
+# Phase 4 UI screenshots (historical)
+
+> **Superseded by Phase 4.1.** These images show the Phase 4 sidebar shell. The current shell is
+> the five-area horizontal top bar documented in `docs/screenshots/phase4.1/` and
+> `docs/PHASE-4.1-NAVIGATION-REFINEMENT.md`. The page content and dark-theme evidence here remain
+> useful history.
 
 All images were captured from the **running** WPF application, not from XAML mockups. They use a
 disposable synthetic database created by `tools/SyntheticData` (3 categories, 10 families, 23

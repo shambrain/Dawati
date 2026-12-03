@@ -142,7 +142,8 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
 **UI structure (`UiStructureTests`, 4)**
 - Every localization key exists in both languages with a non-empty value; every key referenced by
   XAML or code has a translation; no key is defined twice.
-- All nine destinations exist, are tagged 0..8 and expose a localized accessible name.
+- The five primary areas and seven contextual items cover all nine destinations, and every item has
+  a localized accessible name.
 - This suite caught three numbering diagnostic keys that were missing from both dictionaries.
 
 ## Real-data migration
@@ -191,20 +192,22 @@ real names.
 
 ## UI evidence
 
-**Phase 4 screenshots (committed, synthetic data only):** `docs/screenshots/phase4/`.
-They include fair before/after images of Home and Names in Arabic and English (before captured
-from a detached worktree at `67ca01b` with the same DPI-aware tool), dark-theme Home and Names,
-and responsive captures at 1440 × 900, 1280 × 720 and 1920 × 1080.
+**Phase 4.1 screenshots (committed, synthetic data only):** `docs/screenshots/phase4.1/`.
+They show the five-area top bar and contextual selectors in English and Arabic at 1440 × 900,
+1280 × 720, 1920 × 1080 and the 1120 × 720 minimum. The Phase 4 sidebar images remain in
+`docs/screenshots/phase4/` as history.
 
 Full captures of every destination in both languages remain outside Git in
-`D:\DawatiForensics\working\ui-phase4\final-<page>-<lang>.png`. The older Phase 3 captures remain
-in `D:\DawatiForensics\working\ui-evidence\`.
+`D:\DawatiForensics\working\ui-phase4\`. The older Phase 3 captures remain in
+`D:\DawatiForensics\working\ui-evidence\`.
 
-### Phase 4 shell and pages
+### Phase 4.1 top navigation
 
-- The navigation rail is grouped (Overview, Directory, Preparation, Documents, Data protection,
-  Preferences), mirrors to the right in Arabic, and marks the active destination with an accent
-  bar and brand-soft background.
+- Five primary areas: Overview, Records, Preparation, Documents, System.
+- Contextual selectors: Records → Categories/Families/Names; Preparation → Selection/Numbering;
+  System → Backups/Settings.
+- The top bar mirrors in Arabic (Overview rightmost, System leftmost, utilities opposite) and fits
+  at the minimum supported width without an overflow menu.
 - Every navigation item has a localized accessible name; the selected page remains in the UI
   Automation tree because the default `TabControl` template is retained with empty tab headers.
 - Home, Categories, Families, Names, Selection, Numbering, Documents, Backups and Settings were
@@ -212,14 +215,14 @@ in `D:\DawatiForensics\working\ui-evidence\`.
 - Light and dark themes share one brush contract; the theme swap does not touch documents.
 - Arabic and English resource dictionaries are checked for completeness by `UiStructureTests`.
 
-### UI Automation probe (Phase 4, 2026-12-03)
+### UI Automation probe (Phase 4.1, 2026-12-03)
 
-`tools/ui-automation-probe.ps1` against the synthetic Phase 4 fixture: **10/10 steps PASS**,
-`"pass": true` in `ui-automation-probe-phase4.json`.
+`tools/ui-automation-probe.ps1` against the synthetic fixture: **11/11 steps PASS**,
+`"pass": true` in `ui-automation-probe-phase4.1.json`.
 
 | Step | Measured |
 |---|---|
-| Select Names destination | activated through the navigation rail |
+| Select Records → Names | primary area, then contextual page |
 | Clear `NamePart1Box` | length 0 |
 | Paste Arabic | exact text, length 9, caret offset 9 |
 | Backspace | length 8, exact prefix, caret offset 8 |
@@ -227,8 +230,24 @@ in `D:\DawatiForensics\working\ui-evidence\`.
 | Type Latin over selection | exact `Ahmad`, caret offset 5 |
 | Paste mixed Arabic/Latin | exact text, length 15 |
 | Paste into the bidi search box | exact text |
+| Navigate to Preparation and back | form and search values preserved |
 | Switch to Arabic | destination, text and caret offset preserved |
 | Switch back to English | text preserved |
+
+### Navigation probe
+
+`tools/navigation-probe.ps1` selects every destination and compares the page title with the
+navigation item's own accessible label:
+
+| Run | Result |
+|---|---|
+| English | **10 / 10** — nine destinations + primary visual order |
+| Arabic | **10 / 10** — nine destinations + mirrored visual order |
+
+Keyboard focus was measured with `SendKeys`: primary order
+`Overview → Records → Preparation → Documents → System`, then the language buttons, in both
+languages; arrow keys follow the visual direction. Contextual order is
+`Categories → Families → Names` in both languages.
 
 Not covered: Arabic IME composition, arrow/Home/End at a script boundary, Narrator/NVDA,
 high-contrast mode, 100 %/150 % Windows scaling.

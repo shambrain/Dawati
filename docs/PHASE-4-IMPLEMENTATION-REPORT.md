@@ -1,5 +1,11 @@
 # Phase 4 — modern desktop UI implementation report
 
+> **Phase 4.1 revision.** The permanent navigation rail described in this report was replaced by
+> the approved five-area horizontal top bar with contextual sub-navigation. See
+> `docs/PHASE-4.1-NAVIGATION-REFINEMENT.md` and `docs/screenshots/phase4.1/`. The page content,
+> design system, themes, accessibility work, tests and document-safety statements below remain
+> accurate; the sidebar screenshots in `docs/screenshots/phase4/` are historical.
+
 **Baseline:** `67ca01bb158d95360956b6ea7ec7284df4903159`
 **Branch:** `work/phase4-modern-ui`
 **Status:** implementation complete; release gates below separate what is proven from what is
@@ -39,7 +45,7 @@ consequences: `docs/adr/0005-phase4-ui-toolkit-and-design-system.md`.
 The earlier claim that WPF UI broke the RTL window chrome was a **DPI-unaware screenshot artifact**
 and is corrected in the ADR.
 
-## 3. Shell and navigation
+## 3. Shell and navigation (Phase 4; superseded by 4.1) (Phase 4; superseded by 4.1)
 
 | Element | Implementation |
 |---|---|

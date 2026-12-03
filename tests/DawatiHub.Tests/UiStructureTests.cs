@@ -88,30 +88,52 @@ public sealed class UiStructureTests
         var document = XDocument.Load(Path.Combine(
             RepositoryRoot(), "src", "DawatiHub.Desktop", "MainWindow.xaml"));
 
-        var navItems = document.Descendants(Presentation + "RadioButton")
-            .Where(e => (string?)e.Attribute("GroupName") == "Nav")
+        var primary = document.Descendants(Presentation + "RadioButton")
+            .Where(e => (string?)e.Attribute("GroupName") == "PrimaryNav")
+            .ToList();
+
+        var sub = document.Descendants(Presentation + "RadioButton")
+            .Where(e => (string?)e.Attribute("GroupName") == "SubNav")
             .ToList();
 
         var tabs = document.Descendants(Presentation + "TabItem").ToList();
 
-        Assert.Equal(9, navItems.Count);
+        Assert.Equal(5, primary.Count);
+        Assert.Equal(7, sub.Count);
         Assert.Equal(9, tabs.Count);
 
-        var tags = navItems
-            .Select(e => (string?)e.Attribute("Tag"))
-            .Where(t => t is not null)
-            .Select(t => int.Parse(t!))
+        Assert.Equal(
+            new[] { "overview", "records", "preparation", "documents", "system" },
+            primary.Select(e => (string?)e.Attribute("Tag")).ToArray());
+
+        var subTags = sub
+            .Select(e => int.Parse((string)e.Attribute("Tag")!))
             .OrderBy(t => t)
-            .ToList();
+            .ToArray();
 
-        Assert.Equal(Enumerable.Range(0, 9), tags);
+        // Home (0) and Documents (6) are primary-only; the seven sub items cover the rest.
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 7, 8 }, subTags);
+        Assert.Equal(
+            Enumerable.Range(0, 9),
+            subTags.Concat(new[] { 0, 6 }).OrderBy(t => t));
 
-        foreach (var item in navItems)
+        foreach (var item in primary)
         {
             var name = (string?)item.Attribute("AutomationProperties.Name");
-            Assert.False(string.IsNullOrWhiteSpace(name), "a navigation item has no accessible name");
+            Assert.False(string.IsNullOrWhiteSpace(name), "a primary navigation item has no accessible name");
+            Assert.StartsWith("{DynamicResource nav.area.", name, StringComparison.Ordinal);
+        }
+
+        foreach (var item in sub)
+        {
+            var name = (string?)item.Attribute("AutomationProperties.Name");
+            Assert.False(string.IsNullOrWhiteSpace(name), "a contextual navigation item has no accessible name");
             Assert.StartsWith("{DynamicResource nav.", name, StringComparison.Ordinal);
         }
+
+        Assert.Contains(
+            document.Descendants(Presentation + "Border"),
+            e => (string?)e.Attribute(Xaml + "Name") == "SubNavBar");
     }
 
     [Fact]

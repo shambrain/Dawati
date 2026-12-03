@@ -143,9 +143,42 @@ public partial class MainWindow : Window
         "page.settings.description"
     };
 
-    private void Nav_Checked(object sender, RoutedEventArgs e)
+    private bool _syncingNavigation;
+
+    private readonly Dictionary<string, int> _lastPageByArea = new(StringComparer.Ordinal)
     {
-        if (!IsLoaded)
+        ["overview"] = 0,
+        ["records"] = 1,
+        ["preparation"] = 4,
+        ["documents"] = 6,
+        ["system"] = 7
+    };
+
+    private static string AreaForPage(int index) => index switch
+    {
+        0 => "overview",
+        >= 1 and <= 3 => "records",
+        >= 4 and <= 5 => "preparation",
+        6 => "documents",
+        _ => "system"
+    };
+
+    private void PrimaryNav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded || _syncingNavigation)
+        {
+            return;
+        }
+
+        if (sender is RadioButton { Tag: string area } && _lastPageByArea.TryGetValue(area, out var index))
+        {
+            MainTabs.SelectedIndex = index;
+        }
+    }
+
+    private void SubNav_Checked(object sender, RoutedEventArgs e)
+    {
+        if (!IsLoaded || _syncingNavigation)
         {
             return;
         }
@@ -187,20 +220,79 @@ public partial class MainWindow : Window
 
     private void SyncNavigation()
     {
-        var items = new[]
+        if (MainTabs is null || SubNavBar is null)
         {
-            NavHome, NavCategories, NavFamilies, NavNames, NavSelection,
-            NavNumbering, NavDocuments, NavBackup, NavSettings
-        };
+            return;
+        }
 
         var index = MainTabs.SelectedIndex;
-        for (var i = 0; i < items.Length; i++)
+        if (index < 0)
         {
-            if (i == index && items[i].IsChecked != true)
+            index = 0;
+        }
+
+        var area = AreaForPage(index);
+        _lastPageByArea[area] = index;
+
+        _syncingNavigation = true;
+        try
+        {
+            var primary = area switch
             {
-                items[i].IsChecked = true;
+                "overview" => NavOverview,
+                "records" => NavRecords,
+                "preparation" => NavPreparation,
+                "documents" => NavDocuments,
+                _ => NavSystem
+            };
+
+            if (primary.IsChecked != true)
+            {
+                primary.IsChecked = true;
+            }
+
+            ShowSubNavigation(area);
+
+            var sub = index switch
+            {
+                1 => NavCategories,
+                2 => NavFamilies,
+                3 => NavNames,
+                4 => NavSelection,
+                5 => NavNumbering,
+                7 => NavBackup,
+                8 => NavSettings,
+                _ => null
+            };
+
+            if (sub is not null && sub.IsChecked != true)
+            {
+                sub.IsChecked = true;
             }
         }
+        finally
+        {
+            _syncingNavigation = false;
+        }
+    }
+
+    private void ShowSubNavigation(string area)
+    {
+        var records = area == "records";
+        var preparation = area == "preparation";
+        var system = area == "system";
+
+        SubNavBar.Visibility = records || preparation || system
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        NavCategories.Visibility = records ? Visibility.Visible : Visibility.Collapsed;
+        NavFamilies.Visibility = records ? Visibility.Visible : Visibility.Collapsed;
+        NavNames.Visibility = records ? Visibility.Visible : Visibility.Collapsed;
+        NavSelection.Visibility = preparation ? Visibility.Visible : Visibility.Collapsed;
+        NavNumbering.Visibility = preparation ? Visibility.Visible : Visibility.Collapsed;
+        NavBackup.Visibility = system ? Visibility.Visible : Visibility.Collapsed;
+        NavSettings.Visibility = system ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void HomeShortcut_Click(object sender, RoutedEventArgs e)
@@ -213,6 +305,11 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------------ theme
 
+    private void ThemeToggle_Click(object sender, RoutedEventArgs e)
+    {
+        ApplyTheme(ThemeService.Current == "Dark" ? "Light" : "Dark");
+    }
+
     private void ThemeLight_Checked(object sender, RoutedEventArgs e) => ApplyTheme("Light");
 
     private void ThemeDark_Checked(object sender, RoutedEventArgs e) => ApplyTheme("Dark");
@@ -224,15 +321,15 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (string.Equals(App.Settings.Theme, theme, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(App.Settings.Theme, theme, StringComparison.OrdinalIgnoreCase))
         {
-            ThemeService.Apply(theme, System.Windows.Application.Current);
-            return;
+            App.Settings.Theme = theme;
+            App.Settings.Save();
         }
 
-        App.Settings.Theme = theme;
-        App.Settings.Save();
         ThemeService.Apply(theme, System.Windows.Application.Current);
+        ThemeLightRadio.IsChecked = ThemeService.Current != "Dark";
+        ThemeDarkRadio.IsChecked = ThemeService.Current == "Dark";
         SetStatus(L("status.ready"));
     }
 
@@ -254,9 +351,6 @@ public partial class MainWindow : Window
     private void ApplyLanguage()
     {
         RootGrid.FlowDirection = LocalizationService.FlowDirection;
-        SidebarBorder.BorderThickness = LocalizationService.IsArabic
-            ? new Thickness(1, 0, 0, 0)
-            : new Thickness(0, 0, 1, 0);
 
         SidebarDatabaseText.Text = Path.GetFileName(_services.Store.DatabasePath);
         SidebarDatabaseText.ToolTip = _services.Store.DatabasePath;

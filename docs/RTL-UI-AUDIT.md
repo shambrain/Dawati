@@ -5,28 +5,29 @@ left-to-right; user-entered names may be Arabic, English or mixed regardless of 
 language; stored strings stay in logical Unicode order; digits, dates and identifiers must not
 flip a field.
 
-**Verdict.** The Phase 4 shell is genuinely mirrored: the grouped navigation rail moves to the
-right, the active indicator, icons, page header, columns and status bar follow the Arabic reading
-order. The per-field content-aware direction is unchanged and unit-tested (25 direction cases).
-Clipboard paste, backspace, select-all, replacement typing, mixed-script paste, caret position and
-language-switch preservation (destination + text + caret) are automated through UI Automation and
-pass 10/10. Arabic IME composition and screen-reader narration are **not automated** and remain
-manual.
+**Verdict.** The Phase 4.1 shell is genuinely mirrored: the five-area horizontal top bar reverses
+its visual order in Arabic, the brand moves to the right, the contextual selector sits at the
+reading start under the page title, and the utility controls move to the opposite end. The
+per-field content-aware direction is unchanged and unit-tested (25 direction cases). Clipboard
+paste, backspace, select-all, replacement typing, mixed-script paste, caret position, navigation
+persistence and language-switch preservation are automated and pass 11/11. Arabic IME composition
+and screen-reader narration are **not automated** and remain manual.
 
 ---
 
 ## 1. What was implemented
 
-### Shell level (Phase 4)
+### Shell level (Phase 4.1)
 
-- The root grid inherits `FlowDirection`; the navigation rail is the first logical column, so it
-  appears on the right in Arabic and on the left in English.
-- The active navigation item's accent bar, icon, text and brand-soft background mirror together;
-  the language switch and database status stay in the sidebar footer.
-- The page header, metric cards, two-column page layouts, tables and status bar all use logical
-  alignment, so Arabic does not simply right-align text inside an LTR layout.
-- Switching language keeps the current destination, search text, form values and caret offset;
-  this is measured, not assumed.
+- The primary top bar is a five-item `RadioButton` group. In Arabic it is mirrored: Overview is
+  rightmost, System is leftmost, and the brand/utilities swap ends.
+- The contextual selector (Records, Preparation, System) mirrors as well: Categories is rightmost
+  in Records, then Families, then Names.
+- The selected state uses a symmetric underline and brand-soft surface, so it survives mirroring.
+- Switching language keeps the destination, contextual page, search text, form values and caret
+  offset; this is measured, not assumed.
+- The top bar fits all five destinations and the utilities at the minimum supported width
+  (1120 × 720 XAML DIPs) without an overflow menu.
 
 ### Window level
 
@@ -115,15 +116,15 @@ Command:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\ui-automation-probe.ps1 `
-  -ResultPath D:\DawatiForensics\working\ui-phase4\ui-automation-probe-phase4.json `
+  -ResultPath D:\DawatiForensics\working\ui-phase4\ui-automation-probe-phase4.1.json `
   -ScreenshotPath D:\DawatiForensics\working\ui-phase4\ui-probe-phase4.png
 ```
 
-Result: **10 / 10 steps PASS**, `"pass": true` in the JSON.
+Result: **11 / 11 steps PASS**, `"pass": true` in the JSON.
 
 | Step | Measured | Verdict |
 |---|---|---|
-| Select the Names destination | activated through the navigation rail | PASS |
+| Select Records → Names | primary area then contextual page | PASS |
 | Clear `NamePart1Box` | length 0 | PASS |
 | Paste Arabic via the clipboard | exact match, length 9, **caret offset 9** | PASS |
 | Backspace | length 8, exact prefix, **caret offset 8** | PASS |
@@ -131,12 +132,27 @@ Result: **10 / 10 steps PASS**, `"pass": true` in the JSON.
 | Type Latin over the selection | exact `Ahmad`, **caret offset 5** | PASS |
 | Paste mixed `Ahmad …` + Arabic | exact match, length 15 | PASS |
 | Paste the same mixed text into the bidi search box | exact match | PASS |
+| Navigate to Preparation and back | form and search values preserved | PASS |
 | Switch to Arabic | destination, text and **caret offset preserved** | PASS |
 | Switch back to English | text preserved | PASS |
 
+The navigation probe (`tools/navigation-probe.ps1`) adds a destination-level check:
+
+| Run | Result |
+|---|---|
+| English | **10 / 10** — nine destinations + primary visual order |
+| Arabic | **10 / 10** — nine destinations + mirrored visual order |
+
+Keyboard focus was measured on the running app: primary order is
+`Overview → Records → Preparation → Documents → System`, then the language buttons, in both
+languages; arrow keys follow the visual direction (Right in English, Left in Arabic). The
+contextual order is `Categories → Families → Names` (and the Preparation/System equivalents) in
+both languages.
+
 This closes the earlier "caret/selection not automated" gap for **clipboard paste, backspace,
-select-all, replacement typing, mixed-script paste, caret position and language-switch state**.
-The caret offset is read from the WPF TextPattern selection range, not from a screenshot.
+select-all, replacement typing, mixed-script paste, caret position, navigation persistence and
+language-switch state**. The caret offset is read from the WPF TextPattern selection range, not
+from a screenshot.
 
 Not automated, and therefore still manual/unverified:
 
@@ -147,7 +163,7 @@ Not automated, and therefore still manual/unverified:
 
 ## 3a. Visual evidence (manual)
 
-Committed Phase 4 screenshots (synthetic data) in `docs/screenshots/phase4/`:
+Committed Phase 4.1 screenshots (synthetic data) in `docs/screenshots/phase4.1/`; the Phase 4 sidebar images remain in `docs/screenshots/phase4/` as history.
 
 | File | Mode | What it shows |
 |---|---|---|
