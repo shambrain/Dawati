@@ -17,6 +17,8 @@ PB6-SQLANY/
 *.csv
 !docs/ARCHIVE-MANIFEST.csv
 !docs/PB-OBJECT-INVENTORY.csv
+!docs/PB-OBJECT-DISPOSITION.csv
+!docs/print-comparison/artifact-manifest.csv
 *.tsv
 *.xls
 *.xlsx

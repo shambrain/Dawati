@@ -12,6 +12,12 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Derived legacy evidence: object metadata and print geometry only, never records. -->
+    <EmbeddedResource Include="..\..\docs\PB-OBJECT-INVENTORY.csv" LogicalName="DawatiHub.Tests.PB-OBJECT-INVENTORY.csv" />
+    <EmbeddedResource Include="..\..\docs\PB-OBJECT-DISPOSITION.csv" LogicalName="DawatiHub.Tests.PB-OBJECT-DISPOSITION.csv" />
+    <EmbeddedResource Include="..\..\docs\PB-DATAWINDOW-SPEC.json" LogicalName="DawatiHub.Tests.PB-DATAWINDOW-SPEC.json" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\DawatiHub.Domain\DawatiHub.Domain.csproj" />
     <ProjectReference Include="..\..\src\DawatiHub.Application\DawatiHub.Application.csproj" />
     <ProjectReference Include="..\..\src\DawatiHub.Infrastructure\DawatiHub.Infrastructure.csproj" />
