@@ -145,6 +145,26 @@ public sealed class HtmlDocumentRenderer
           .Append(Mm(grid.Columns * grid.CellWidthMm + Math.Max(0, grid.Columns - 1) * grid.GutterXMm))
           .Append("mm;\">\n");
 
+        var typography = new StringBuilder();
+        if (!string.IsNullOrWhiteSpace(grid.FontFamily))
+        {
+            typography.Append("font-family:'")
+                      .Append(grid.FontFamily.Replace("'", string.Empty))
+                      .Append("','Segoe UI',sans-serif;");
+        }
+
+        if (grid.FontSizePt is { } size)
+        {
+            typography.Append("font-size:")
+                      .Append(size.ToString("0.###", CultureInfo.InvariantCulture))
+                      .Append("pt;");
+        }
+
+        if (grid.Alignment is "left" or "center" or "right")
+        {
+            typography.Append("text-align:").Append(grid.Alignment).Append(';');
+        }
+
         for (var r = 0; r < grid.Rows; r++)
         {
             sb.Append("<tr>");
@@ -156,7 +176,8 @@ public sealed class HtmlDocumentRenderer
                 if (index < grid.Cells.Count)
                 {
                     var cell = grid.Cells[index];
-                    sb.Append("<div class=\"label-primary\" dir=\"auto\">").Append(Escape(cell.Primary)).Append("</div>");
+                    sb.Append("<div class=\"label-primary\" style=\"").Append(typography.ToString())
+                      .Append("\" dir=\"auto\">").Append(Escape(cell.Primary)).Append("</div>");
                     if (!string.IsNullOrEmpty(cell.Secondary))
                     {
                         sb.Append("<div class=\"label-secondary\" dir=\"auto\">").Append(Escape(cell.Secondary)).Append("</div>");

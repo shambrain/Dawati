@@ -67,7 +67,7 @@ public static class Program
               DawatiHub.Migration reconcile --catg <catg.csv> --subcatg <subcatg.csv> --name <name.csv>
                                             --database <dawati.db>
               DawatiHub.Migration export --database <dawati.db> --report mainlist|index|labels|envelope|missing
-                                         --format pdf|docx|html --out <file> [--preset laser-5267] [--category <id>]
+                                         --format pdf|docx|html --out <file> [--preset laser-5267] [--design laser-5267|label-1x7|label-2|label-2-new] [--category <id>]
 
             The input files are the dbunload ASCII extracts produced from a disposable copy of
             the legacy database. Every source row is staged verbatim before promotion, and
@@ -231,9 +231,10 @@ public static class Program
 
         var categoryId = options.TryGetValue("category", out var category) ? category : null;
         var preset = options.TryGetValue("preset", out var labelPreset) ? labelPreset : null;
+        var design = options.TryGetValue("design", out var labelDesign) ? labelDesign : null;
 
         var reports = new ReportService(store!);
-        var model = await reports.BuildAsync(new ReportRequest(reportType.Value, categoryId, preset));
+        var model = await reports.BuildAsync(new ReportRequest(reportType.Value, categoryId, preset, design));
         var documents = new DocumentExportService(
             new HtmlDocumentRenderer(),
             new DocxDocumentRenderer(),

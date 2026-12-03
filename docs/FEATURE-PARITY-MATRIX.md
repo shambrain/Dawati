@@ -55,7 +55,7 @@ the documented totals exactly and every object now has a disposition in
 | 14 | `dwr_mainlist` — one page per family, continuous numbering | Main-list template preserving grouping and numbering | `ReportService.BuildMainListAsync`; `PageSetup.LegacyMainList` | `DocumentTests.Main_list_report_contains_one_page_per_selected_family`, `Main_list_report_is_empty_and_explicit_when_nothing_is_selected`, `Legacy_report_margins_keep_the_recovered_left_right_top_bottom_order` | `main-list-v2.pdf` (6 pages, A4 landscape) | **PARTIAL** — no golden comparison to a legacy printout |
 | 15 | `dwr_index` — footer `Page X of Y`, mislabelled serial column | Index template; do not reproduce the mislabel | `ReportService.BuildIndexAsync`; `PageSetup.LegacyIndex` | `DocumentTests` page-size + margin tests | `index-v2.pdf`, `index.docx` | **PARTIAL** — no golden page-footer assertion yet |
 | 16 | `dwr_label1` — absolute 5267 stock, 6×1 | Label output with measured geometry and the legacy print line | `LabelPresets.Laser5267`; `NameFormatting.ComposePrintLine` | `DocumentTests.Label_report_uses_the_exact_5267_stock_geometry`, `The_5267_stock_keeps_the_legacy_ini_geometry_and_the_legacy_block_is_separate` | `labels-v2.pdf` (Letter, 13 pages) | **PARTIAL** — physical calibration not done |
-| 17 | `w_label2_new`, `w_label1x7`, `w_label1x8`, `w_label2x7`, `dw_labelx2`, `dwr_label2x8`, `w_label2`, `w_label3` | Preserve live variants; ask before reviving dead ones | only the 5267 block is reconstructed; all 97 stocks now available as geometry presets | `Label_stock_catalogue_preserves_every_legacy_definition`, `Every_legacy_label_preset_fits_its_declared_sheet` | `label-stocks-decoded.csv` (outside Git) | **OPEN** — 8 live variants (44 objects) have no content layout; 2 dead windows are BLOCKED-OWNER |
+| 17 | `w_label2_new`, `w_label1x7`, `w_label1x8`, `w_label2x7`, `dw_labelx2`, `dwr_label2x8`, `w_label2`, `w_label3` | Preserve live variants; ask before reviving dead ones | one-line designs for 1x7, 2, 2new and 5267 use the recovered fonts; 97 stock geometries available | `Label_designs_expose_only_the_live_recovered_variants`, `Label_design_fonts_reach_the_html_and_the_docx` | `docs/screenshots/phase4.1/documents-labels-*.png` | **PARTIAL** — `dw_labelx2`/`w_label3` two-up design and stock are owner-blocked; 2 dead windows remain blocked |
 | 18 | `w_envelope1` — object A4 portrait, menu C5 | Envelope output with confirmed size | `PageSetup.C5`, `ReportService.BuildEnvelopeAsync` | `DocumentTests` PDF geometry | `envelope-v2.pdf` (74 pages, 228.94×161.88 mm) | **PARTIAL** — A4-vs-C5 conflict unresolved |
 | 19 | `w_print`, `w_print_anc` — preview + zoom | Preview with page count, zoom, bounds | `PreviewWindow` (WebView2) renders the exact print HTML | none automated | screenshot | **PARTIAL** — no zoom/page-navigation test |
 | 20 | `pblab60.ini` — 97 stocks, 2 units, 20 A4, 2 defective | Recreate still-used stocks as presets; keep defective ones as evidence | `LabelStock` + `LabelStockCatalog` + `LabelPresets.FromLegacyStocks` | `Label_stock_catalogue_preserves_every_legacy_definition`, `Label_stock_catalogue_flags_the_two_defective_A4_definitions_and_never_offers_them`, `Every_legacy_label_preset_fits_its_declared_sheet` | `src/DawatiHub.Documents/LabelStocks/pblab60-stocks.json` | **PASS** (geometry) / **BLOCKED** (printer calibration) |
@@ -110,10 +110,10 @@ disposition**:
 
 | Disposition | Objects |
 |---|---:|
-| REIMPLEMENTED | 201 |
+| REIMPLEMENTED | 233 |
 | REIMPLEMENTED-EXTENDED | 24 |
-| OPEN (live label variants) | 44 |
-| BLOCKED-OWNER (dead code) | 16 |
+| OPEN (live label variants) | 0 |
+| BLOCKED-OWNER (dead code + two-up label) | 28 |
 | NOT-APPLICABLE (application/project/OLE blob) | 12 |
 | **Total** | **297** |
 

@@ -13,7 +13,11 @@ public enum ReportType
     MissingNumbers
 }
 
-public sealed record ReportRequest(ReportType Type, string? CategoryId = null, string? LabelPresetName = null);
+public sealed record ReportRequest(
+    ReportType Type,
+    string? CategoryId = null,
+    string? LabelPresetName = null,
+    string? LabelDesignKey = null);
 
 public sealed record LabelPreset(
     string Key,
@@ -27,6 +31,66 @@ public sealed record LabelPreset(
     double GutterYMm = 0)
 {
     public int PerPage => Columns * Rows;
+}
+
+/// <summary>
+/// One recovered label content design. The stock stays a separate, printer-dependent choice;
+/// these values come from the corresponding legacy DataWindow (font, size and alignment).
+/// </summary>
+public sealed record LabelDesign(
+    string Key,
+    string DisplayName,
+    string LegacyObject,
+    string FontFamily,
+    double FontSizePt,
+    string Alignment);
+
+public static class LabelDesigns
+{
+    public static readonly LabelDesign Laser5267 = new(
+        "laser-5267",
+        "5267 6-up — Monotype Koufi 20 pt",
+        "dwr_label1",
+        "Monotype Koufi",
+        20,
+        "right");
+
+    public static readonly LabelDesign Label1x7 = new(
+        "label-1x7",
+        "Label 1x7 — MCS Arafat 24 pt",
+        "dwr_label1x7",
+        "MCS Arafat S_U normal.",
+        24,
+        "right");
+
+    public static readonly LabelDesign Label2 = new(
+        "label-2",
+        "Label 2 — MCS Arafat 24 pt",
+        "dwr_label2",
+        "MCS Arafat S_U normal.",
+        24,
+        "right");
+
+    public static readonly LabelDesign Label2New = new(
+        "label-2-new",
+        "Label 2 new — Simplified Arabic 23 pt",
+        "dwr_label2_new",
+        "Simplified Arabic",
+        23,
+        "right");
+
+    /// <summary>
+    /// <c>dw_labelx2</c> (w_label3) is deliberately not offered yet: it contains two compute
+    /// objects side by side and <c>rows_per_detail=2</c>, and the legacy stock it was printed on
+    /// is not recorded in the PBL. Without an original output the two-up arrangement cannot be
+    /// reconstructed without guessing. It remains an owner-evidence item.
+    /// </summary>
+    public static IReadOnlyList<LabelDesign> Live { get; } =
+        new[] { Laser5267, Label1x7, Label2, Label2New };
+
+    public static LabelDesign ByKey(string? key)
+        => Live.FirstOrDefault(d => string.Equals(d.Key, key, StringComparison.OrdinalIgnoreCase))
+           ?? Laser5267;
 }
 
 public static class LabelPresets
@@ -115,7 +179,7 @@ public sealed class ReportService(IDataStore store)
         {
             ReportType.MainList => await BuildMainListAsync(request.CategoryId, cancellationToken),
             ReportType.Index => await BuildIndexAsync(request.CategoryId, cancellationToken),
-            ReportType.Labels => await BuildLabelsAsync(request.CategoryId, request.LabelPresetName, cancellationToken),
+            ReportType.Labels => await BuildLabelsAsync(request.CategoryId, request.LabelPresetName, request.LabelDesignKey, cancellationToken),
             ReportType.Envelope => await BuildEnvelopeAsync(request.CategoryId, cancellationToken),
             ReportType.MissingNumbers => await BuildMissingNumbersAsync(cancellationToken),
             _ => throw new ArgumentOutOfRangeException(nameof(request))
@@ -220,9 +284,14 @@ public sealed class ReportService(IDataStore store)
         return new DocumentModel(ReportText.IndexTitle, PageSetup.LegacyIndex, new[] { section });
     }
 
-    private async Task<DocumentModel> BuildLabelsAsync(string? categoryId, string? presetKey, CancellationToken ct)
+    private async Task<DocumentModel> BuildLabelsAsync(
+        string? categoryId,
+        string? presetKey,
+        string? designKey,
+        CancellationToken ct)
     {
         var preset = LabelPresets.ByKey(presetKey);
+        var design = LabelDesigns.ByKey(designKey);
         var selected = (await store.GetSelectedAsync(5000, ct))
             .Where(s => categoryId is null || s.Category.Id == categoryId)
             .OrderBy(s => s.Category.Code, StringComparer.Ordinal)
@@ -247,7 +316,10 @@ public sealed class ReportService(IDataStore store)
                     preset.CellWidthMm,
                     preset.CellHeightMm,
                     preset.GutterXMm,
-                    preset.GutterYMm)
+                    preset.GutterYMm,
+                    design.FontFamily,
+                    design.FontSizePt,
+                    design.Alignment)
             }));
         }
 

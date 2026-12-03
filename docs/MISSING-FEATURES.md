@@ -63,16 +63,20 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 - **Closes with:** one printed page from the old system (or a scan) for main list, index,
   one label sheet and one envelope, then a side-by-side measurement.
 
-### 5. Label variant layouts are not rebuilt
+### 5. Label variant layouts are partly rebuilt
 
-- Implemented: the absolute `5267` block (5.5 × 1.0 in, 6 × 1) and all **97 stock geometries**
-  as presets.
-- Not implemented as content layouts: `w_label2_new`, `w_label1x7`, `w_label1x8`,
-  `w_label2x7`, `dw_labelx2`, `dwr_label2x8`.
-- Two of these (`w_label1x8`, `w_label2x7`) are **dead code** in the shipped build; they must
-  not be revived without owner confirmation.
-- **Closes with:** owner confirmation of which variants were actually used, then a template per
-  live variant plus a golden test.
+- Implemented: the absolute `5267` block (5.5 × 1.0 in, 6 × 1), all **97 stock geometries** as
+  presets, and one-line design templates for `w_label1x7`, `w_label2` and `w_label2_new` with the
+  recovered fonts (MCS Arafat 24 pt, Simplified Arabic 23 pt) and the legacy print line.
+- Not implemented: `dw_labelx2` / `w_label3`. Its recovered definition has two compute objects and
+  `rows_per_detail=2`; the physical stock and two-up arrangement are not recorded in the PBL. It is
+  **BLOCKED-OWNER**, not silently approximated.
+- Two variants (`w_label1x8`, `w_label2x7`) and their DataWindows are **dead code** in the shipped
+  build; they must not be revived without owner confirmation.
+- The physical stock for the live one-line designs was selected in the printer driver; the owner
+  must confirm which stock each window used before a physical comparison.
+- **Closes with:** owner confirmation of the stock/two-up arrangement, then a golden print test per
+  live variant.
 
 ### 6. Physical print calibration is absent
 
@@ -103,11 +107,12 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 ### 9. All 297 objects are now accounted for — **RESOLVED**
 
 - `docs/PB-OBJECT-DISPOSITION.md` gives every one of the 297 recovered objects an explicit
-  disposition (201 REIMPLEMENTED, 24 EXTENDED, 44 OPEN, 16 BLOCKED-OWNER, 12 NOT-APPLICABLE).
+  disposition (233 REIMPLEMENTED, 24 EXTENDED, 0 OPEN, 28 BLOCKED-OWNER, 12 NOT-APPLICABLE).
 - The completeness invariant is enforced by `tools/ObjectDisposition` and
   `LegacyInventoryTests`.
-- The remaining work is the **44 OPEN objects**: eight live label variants with no content
-  layout (see #5), and the 16 dead-code objects waiting on the owner (see #5).
+- The remaining work is the **28 BLOCKED-OWNER objects**: the two dead-code windows and their
+  DataWindows, plus `dw_labelx2`/`w_label3`, whose two-up geometry and physical stock require the
+  owner's confirmation.
 
 ---
 
@@ -218,6 +223,34 @@ yet deliver — or delivers without adequate proof. Ordered by consequence, not 
 - **Closes with:** a short session at each scaling level and a high-contrast visual check.
 
 ---
+
+## Phase 5 print blockers
+
+### 24. Original print environment is inaccessible — **BLOCKED**
+
+- The legacy application is installed on another laptop, not on this machine; there is no legacy VM,
+  no path and no credentials to it here.
+- No original print preview, print job, `.psr`, `.prn` or scanned page was acquired. No visual or
+  physical parity row can be promoted to PASS.
+- The safe acquisition procedure and required record fields are in
+  `docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md`; the evidence table is
+  `docs/PRINT-PARITY-MATRIX.md`.
+
+### 25. Recovered label fonts are not installed — **BLOCKED-OWNER**
+
+- `Monotype Koufi` and `MCS Arafat S_U normal.` are not installed on this machine; Simplified
+  Arabic and Arial are.
+- HTML/DOCX now carry the recovered font names, but exact glyph appearance and embedding/licensing
+  require the original fonts or an owner-approved substitute.
+- **Closes with:** the owner supplying the licensed fonts, a font licence review, and a print
+  comparison.
+
+### 26. Label 3 two-up arrangement is unconfirmed — **BLOCKED-OWNER**
+
+- `dw_labelx2` / `w_label3` contains two compute objects side by side and `rows_per_detail=2`; the
+  physical stock and row/column arrangement are not recorded in the PBL.
+- The exact question is in `docs/PRINT-PARITY-MATRIX.md`. It is not implemented as a guessed
+  one-line label.
 
 ## Deliberately retired (not missing)
 

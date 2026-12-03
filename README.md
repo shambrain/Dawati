@@ -4,7 +4,7 @@
 
 The purpose is to preserve the original application's verified business rules, historical data, Arabic wording, workflows and print behaviour while delivering a modern, maintainable Windows desktop experience.
 
-> **Current state (2026-12-03):** Phase 3 forensic hardening and Phase 4 desktop UI modernization are implemented. The application builds and the recorded suite passes **100/100 tests**. This is not yet a production-ready or visually equivalent replacement: print parity, PDF text fidelity and several owner-dependent decisions remain open.
+> **Current state (2026-12-03):** Phase 3 forensic hardening, Phase 4.1 top navigation and the Phase 5 label-design/print-catalogue work are implemented. The application builds and the recorded suite passes **102/102 tests**. This is not a production-ready or visually equivalent replacement: original print references, PDF text fidelity, physical calibration and several owner-dependent decisions remain open.
 
 ## Product and application
 
@@ -55,11 +55,25 @@ system, Light/Dark themes and a mirrored Arabic layout. All nine destinations re
 - Navigation probe: 10/10 in each language
 - UI structure tests: 5 primary areas, 7 contextual pages, all nine destinations accessible
 
+## Phase 5 print replication
+
+The recovered DataWindow definitions and the live one-line label designs are now represented in the
+product. **Exact original-vs-new print parity is still blocked** because no original PowerBuilder
+printout is available on this machine.
+
+- Print reference catalogue: [`docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md`](docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md)
+- Parity matrix: [`docs/PRINT-PARITY-MATRIX.md`](docs/PRINT-PARITY-MATRIX.md)
+- Environment/driver record: [`docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md`](docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md)
+- Phase 5 report: [`docs/PHASE-5-PRINT-REPLICATION-REPORT.md`](docs/PHASE-5-PRINT-REPLICATION-REPORT.md)
+- Implemented label designs: 5267 (Monotype Koufi 20 pt), 1x7 and 2 (MCS Arafat 24 pt), 2new
+  (Simplified Arabic 23 pt); the 2-up `w_label3` remains owner-blocked.
+- PDF Arabic copy/search remains **FAIL**; DOCX remains the text-faithful editable artifact.
+
 ## Verified Phase 3 evidence
 
 The published Phase 3 baseline is commit [`67ca01b`](https://github.com/shambrain/Dawati/commit/67ca01bb158d95360956b6ea7ec7284df4903159).
 
-- **297/297 recovered PowerBuilder objects** have explicit dispositions: 201 reimplemented, 24 extended, 44 open, 16 blocked on owner evidence, and 12 not applicable.
+- **297/297 recovered PowerBuilder objects** have explicit dispositions: 233 reimplemented, 24 extended, 0 open, 28 blocked on owner evidence, and 12 not applicable.
 - The legacy label-stock catalogue contains **97 definitions**. Two defective A4 definitions are retained as evidence but excluded from offered presets.
 - A recovered PowerBuilder margin-order defect was corrected and pinned by regression tests.
 - Arabic/English direction handling has expanded automated coverage and UI Automation evidence.
@@ -81,7 +95,7 @@ See:
 1. **UI verification depth:** the Phase 4 shell and all nine pages are implemented and pass the automated UI structure, localization and UI Automation checks. Owner visual review, Arabic IME composition, Narrator/NVDA, high contrast and 100 %/150 % scaling remain outstanding.
 2. **Original print visual parity:** no original PowerBuilder print artifact has yet been available for measured side-by-side comparison. Recovered geometry is not proof of visual equivalence.
 3. **Arabic PDF text layer:** Edge-generated PDFs display Arabic, but the measured Unicode mapping is not copy/search-faithful. This remains a known FAIL.
-4. **Label content layouts:** eight live variants remain open; stock geometry alone does not implement all content layouts.
+4. **Label content layouts:** six live one-line designs are implemented with their recovered fonts; `dw_labelx2`/`w_label3` remains blocked on the owner's stock/two-up confirmation. Dead 1×8/2×7 windows remain retired unless the owner confirms use.
 5. **Physical print calibration:** printer-specific offsets and real stock calibration remain outstanding.
 6. **Owner decisions:** envelope A4 versus C5 and confirmation of the source snapshot (including v10) remain open.
 7. **Word visual review:** structural and round-trip checks exist, but owner review of representative DOCX documents remains pending.

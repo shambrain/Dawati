@@ -11,11 +11,11 @@
     <sys:Double x:Key="Space6">24</sys:Double>
     <sys:Double x:Key="Space7">32</sys:Double>
 
-    <Thickness x:Key="PagePadding">28,22,28,22</Thickness>
-    <Thickness x:Key="CardPadding">20</Thickness>
-    <Thickness x:Key="CompactCardPadding">16</Thickness>
+    <Thickness x:Key="PagePadding">20,10,20,12</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
+    <Thickness x:Key="CompactCardPadding">12</Thickness>
 
-    <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">10</CornerRadius>
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
     <CornerRadius x:Key="PillCornerRadius">999</CornerRadius>
 
@@ -23,10 +23,10 @@
     <sys:Double x:Key="FontSizeCaption">11.5</sys:Double>
     <sys:Double x:Key="FontSizeSmall">12.5</sys:Double>
     <sys:Double x:Key="FontSizeBase">14</sys:Double>
-    <sys:Double x:Key="FontSizeSection">16</sys:Double>
-    <sys:Double x:Key="FontSizePageTitle">25</sys:Double>
-    <sys:Double x:Key="FontSizeHero">29</sys:Double>
-    <sys:Double x:Key="FontSizeMetric">30</sys:Double>
+    <sys:Double x:Key="FontSizeSection">15</sys:Double>
+    <sys:Double x:Key="FontSizePageTitle">22</sys:Double>
+    <sys:Double x:Key="FontSizeHero">25</sys:Double>
+    <sys:Double x:Key="FontSizeMetric">28</sys:Double>
 
     <FontFamily x:Key="AppFontFamily">Segoe UI</FontFamily>
     <FontFamily x:Key="IconFontFamily">Segoe MDL2 Assets</FontFamily>

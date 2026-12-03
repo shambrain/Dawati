@@ -90,7 +90,8 @@ public sealed class LegacyInventoryTests
     {
         var disposition = ReadCsv(DispositionResource);
 
-        // Only the two dead-code windows and their two DataWindows may wait on the owner.
+        // Only the two dead-code windows, their two DataWindows, and the unresolved two-up
+        // dw_labelx2/w_label3 pair wait on the owner.
         var blocked = disposition
             .Where(r => r["disposition"] == "BLOCKED-OWNER")
             .Select(r => r["stem"])
@@ -99,10 +100,10 @@ public sealed class LegacyInventoryTests
             .ToArray();
 
         Assert.Equal(
-            new[] { "dw_label2x7", "dwr_label2x8", "w_label1x8", "w_label2x7" },
+            new[] { "dw_label2x7", "dw_labelx2", "dwr_label2x8", "w_label1x8", "w_label2x7", "w_label3" },
             blocked);
 
-        // Live label variants that are not rebuilt are OPEN, never silently claimed as done.
+        // The one-line live label designs are now implemented; none remains merely OPEN.
         var open = disposition
             .Where(r => r["disposition"] == "OPEN")
             .Select(r => r["stem"])
@@ -110,9 +111,7 @@ public sealed class LegacyInventoryTests
             .OrderBy(s => s, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(
-            new[] { "dw_labelx2", "dwr_label1x7", "dwr_label2", "dwr_label2_new", "w_label1x7", "w_label2", "w_label2_new", "w_label3" },
-            open);
+        Assert.Empty(open);
     }
 
     [Fact]

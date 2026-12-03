@@ -246,6 +246,65 @@ public sealed class DocumentTests
     }
 
     [Fact]
+    public void Label_designs_expose_only_the_live_recovered_variants()
+    {
+        Assert.Equal(
+            new[] { "laser-5267", "label-1x7", "label-2", "label-2-new" },
+            LabelDesigns.Live.Select(d => d.Key).ToArray());
+
+        Assert.Equal("Monotype Koufi", LabelDesigns.ByKey("laser-5267").FontFamily);
+        Assert.Equal(20, LabelDesigns.ByKey("laser-5267").FontSizePt);
+        Assert.Equal("MCS Arafat S_U normal.", LabelDesigns.ByKey("label-1x7").FontFamily);
+        Assert.Equal(24, LabelDesigns.ByKey("label-1x7").FontSizePt);
+        Assert.Equal("Simplified Arabic", LabelDesigns.ByKey("label-2-new").FontFamily);
+        Assert.Equal(23, LabelDesigns.ByKey("label-2-new").FontSizePt);
+
+        // dw_labelx2 has two compute objects and rows_per_detail=2; its stock is not recorded.
+        Assert.DoesNotContain(LabelDesigns.Live, d => d.LegacyObject == "dw_labelx2");
+    }
+
+    [Fact]
+    public async Task Label_design_fonts_reach_the_html_and_the_docx()
+    {
+        await using var test = await TestStore.CreateAsync();
+        var category = await test.CreateCategoryAsync();
+        var family = await test.CreateFamilyAsync(category.Id, "عائلة", 1);
+        await test.CreateNameAsync(family.Id, "أحمد علي", "أحمد", "علي");
+        await test.Selection.SelectFamilyAsync(family.Id, true);
+
+        var reports = new ReportService(test.Store);
+        var model = await reports.BuildAsync(
+            new ReportRequest(ReportType.Labels, null, "laser-5267", "label-1x7"));
+
+        var grid = Assert.IsType<LabelGridBlock>(model.Sections[0].Blocks.Single());
+        Assert.Equal("MCS Arafat S_U normal.", grid.FontFamily);
+        Assert.Equal(24, grid.FontSizePt);
+
+        var html = new HtmlDocumentRenderer().Render(model);
+        Assert.Contains("font-family:'MCS Arafat S_U normal.'", html);
+        Assert.Contains("font-size:24pt", html);
+
+        var path = Path.Combine(Path.GetTempPath(), "dawati-tests", Guid.NewGuid().ToString("N") + ".docx");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        try
+        {
+            new DocxDocumentRenderer().Render(model, path);
+            using var document = WordprocessingDocument.Open(path, false);
+            var xml = document.MainDocumentPart!.Document?.OuterXml ?? string.Empty;
+
+            Assert.Contains("MCS Arafat S_U normal.", xml);
+            Assert.Contains("w:val=\"48\"", xml);
+        }
+        finally
+        {
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+    }
+
+    [Fact]
     public async Task Label_report_paginates_six_per_page_for_the_5267_block()
     {
         await using var test = await TestStore.CreateAsync();

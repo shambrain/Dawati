@@ -113,3 +113,23 @@ the Edge **print master**, and the **DOCX / HTML exports remain the text-faithfu
 - DOCX fidelity is verified structurally (OpenXML assertions) and by opening/exporting it with Word 2021 without repair. The **owner's visual review in Word is still pending**.
 - The Edge PDF text layer is defective (see above). The Word path is measured but not adopted.
 - Fonts: the PDF uses the fonts available to Edge. Arabic-capable system fonts are assumed; embedding depends on the browser's font handling and has not been licence-audited.
+
+## Phase 5 status — 2026-12-03
+
+**Still FAIL. No new PDF backend was adopted.**
+
+- The failing regression test remains; the Edge `/ToUnicode` defect is unchanged.
+- The recovered label fonts are now carried into the HTML and DOCX label cells (Monotype Koufi,
+  MCS Arafat, Simplified Arabic), but that improves visual font selection only. It does not make the
+  PDF text layer logical.
+- Candidate evaluation for a replacement:
+  - **HarfBuzzSharp 15.0.0** is available on NuGet and can shape glyph clusters. It is not a PDF
+    writer; a cluster-level `/ToUnicode` writer would still have to be built.
+  - An **`/ActualText` layer** over shaped glyphs is a possible direction, but it has not been
+    implemented or measured, and it must be tested with more than one extractor and a real
+    copy/search operation.
+  - **Word DOCX → PDF** still produces base letters but extraction order is visual; it is not
+    accepted as the final text-faithful backend.
+  - **LibreOffice** is not installed, so that comparison remains NOT TESTED.
+- Acceptance criterion 7 in `docs/PHASE-5-PRINT-REPLICATION-REPORT.md` is therefore **FAIL**, not
+  partial or passed. Do not mark it complete because the page looks correct.

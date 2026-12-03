@@ -133,3 +133,23 @@ The host runs at 125 %. Phase 4 layouts were captured at 1440 × 900, 1280 × 72
 physical sizes on that host, but 100 % and 150 % sessions require a Windows sign-out and were not
 performed. High-contrast mode is also untested. The UI uses scalable tokens and native WPF
 controls, but that is an implementation property, not a measured pass.
+
+## 17. Original print environment — **BLOCKED**
+
+The legacy application is on another laptop; this machine has no legacy VM, path or credentials.
+No original print preview, print job, `.psr`, `.prn` or scan has been acquired, so visual/physical
+print parity cannot be measured. The acquisition protocol is in
+`docs/PRINT-ENVIRONMENT-AND-DRIVER-RECORD.md`; the parity matrix marks every original column
+BLOCKED.
+
+## 18. Recovered label fonts — **BLOCKED-OWNER**
+
+`Monotype Koufi` and `MCS Arafat S_U normal.` are not installed on this machine. The HTML and DOCX
+now carry the recovered font names, but exact glyph appearance and embedding/licensing need the
+original fonts or an owner-approved substitute.
+
+## 19. Label 3 two-up arrangement — **BLOCKED-OWNER**
+
+`dw_labelx2` / `w_label3` has two compute objects side by side and `rows_per_detail=2`; the stock
+and row/column arrangement are not recorded in the PBL. It is left out of the offered label designs
+rather than approximated. The exact owner question is in `docs/PRINT-PARITY-MATRIX.md`.

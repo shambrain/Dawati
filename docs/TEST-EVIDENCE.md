@@ -44,15 +44,15 @@ handover bundle is regenerated at the phase tip and verified with `git bundle ve
 
 ```
 dotnet test DawatiHub.sln
-Passed!  - Failed: 0, Passed: 100, Skipped: 0, Total: 100
+Passed!  - Failed: 0, Passed: 102, Skipped: 0, Total: 102
 ```
 
-100 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
+102 test cases, all passing, no skips, ~4 s. They run against synthetic fixtures and temporary
 files only — no real record is used by the suite.
 
 Test methods by class: `DomainTests` 15 (two theories; 29 inline cases, 25 of them direction
-cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 21, `LegacyInventoryTests` 12,
-`UiStructureTests` 4. That is 73 methods and 100 cases once the inline theory data is counted.
+cases), `StoreTests` 16, `ImporterTests` 5, `DocumentTests` 23, `LegacyInventoryTests` 12,
+`UiStructureTests` 4. That is 75 methods and 102 cases once the inline theory data is counted.
 
 `LegacyInventoryTests` embeds `docs/PB-OBJECT-INVENTORY.csv`, `docs/PB-OBJECT-DISPOSITION.csv`
 and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
@@ -131,6 +131,9 @@ and `docs/PB-DATAWINDOW-SPEC.json` and asserts:
   `trim(mr) + ' ' + trim(full_name) + '     ' + trim(last_word)`, including the five literal
   spaces, instead of splitting the trailing honorific onto a second line.
 - The 5267 label sheet paginates six cells per page (7 selected names → 6 + 1).
+- The live one-line label designs carry the recovered fonts: Monotype Koufi 20 pt for 5267, MCS
+  Arafat 24 pt for 1x7/2, Simplified Arabic 23 pt for 2new. The HTML `font-family`/`font-size` and
+  the DOCX run fonts/sizes are asserted; `dw_labelx2` is deliberately not offered.
 - All **97** legacy label stocks decode from `pblab60.ini` (20 exact A4, 39 exact Letter,
   36 continuous, 2 defective A4); every preset fits its declared sheet; the two defective stocks
   are never offered; the 5267 stock's own 4 × 20 grid and the legacy 6 × 1 block are both kept.
@@ -248,6 +251,25 @@ Keyboard focus was measured with `SendKeys`: primary order
 `Overview → Records → Preparation → Documents → System`, then the language buttons, in both
 languages; arrow keys follow the visual direction. Contextual order is
 `Categories → Families → Names` in both languages.
+
+### Phase 5 label designs and print catalogue
+
+- `LabelDesigns.Live` offers four recovered one-line designs: 5267 (Monotype Koufi 20 pt),
+  1x7 and 2 (MCS Arafat 24 pt), 2new (Simplified Arabic 23 pt). The Documents page has a
+  **Label design** selector beside the stock selector.
+- `DocumentTests.Label_design_fonts_reach_the_html_and_the_docx` asserts the HTML font declaration
+  and the DOCX run font/half-point size; `Label_designs_expose_only_the_live_recovered_variants`
+  keeps the dead 1x8/2x7 windows and the unresolved 2-up design out of the offered set.
+- `tools/PrintCatalogue` transcribes 24 recovered DataWindows into
+  `docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md` and `docs/PRINT-CATALOGUE.json` (geometry, bands,
+  fonts, columns, expressions).
+- Object disposition: 233 REIMPLEMENTED, 24 EXTENDED, **0 OPEN**, 28 BLOCKED-OWNER,
+  12 NOT-APPLICABLE. The 28 blocked objects are the two dead windows/DataWindows plus
+  `dw_labelx2`/`w_label3`.
+- **Not a parity claim:** no original PowerBuilder printout is available. See
+  `docs/PRINT-PARITY-MATRIX.md` and `docs/PHASE-5-PRINT-REPLICATION-REPORT.md`.
+- Fonts: Monotype Koufi and MCS Arafat are not installed on this host; the HTML/DOCX now carry the
+  recovered names but glyph appearance remains owner/licence dependent.
 
 Not covered: Arabic IME composition, arrow/Home/End at a script boundary, Narrator/NVDA,
 high-contrast mode, 100 %/150 % Windows scaling.

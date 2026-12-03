@@ -78,6 +78,17 @@ presentation forms. No third-party dependency, so its result does not depend on 
 dotnet run --project tools\PdfDiagnostics -- <file.pdf> [output.json]
 ```
 
+## PrintCatalogue
+
+Reads `docs/PB-DATAWINDOW-SPEC.json` and writes the human-readable print-reference catalogue plus
+an optional JSON copy. Coordinates and fonts stay in the recovered PowerBuilder form; nothing is
+re-estimated from screenshots.
+
+```powershell
+dotnet run --project tools\PrintCatalogue -- `
+  docs\PB-DATAWINDOW-SPEC.json docs\LEGACY-PRINT-REFERENCE-CATALOGUE.md docs\PRINT-CATALOGUE.json
+```
+
 ## PdfExtract
 
 Extracts page text with PdfPig 0.1.16 — the independent second reader. It prints code points, not

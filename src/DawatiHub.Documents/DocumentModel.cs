@@ -73,7 +73,10 @@ public sealed record LabelGridBlock(
     double CellWidthMm,
     double CellHeightMm,
     double GutterXMm = 0,
-    double GutterYMm = 0) : DocumentBlock;
+    double GutterYMm = 0,
+    string? FontFamily = null,
+    double? FontSizePt = null,
+    string? Alignment = null) : DocumentBlock;
 
 public sealed record SpacerBlock(double HeightMm) : DocumentBlock;
 

@@ -50,30 +50,30 @@ root,48,w_label1.srw,.srw,w_label1,Window,source,REIMPLEMENTED,Documents tab 526
 root,49,marriage_pr.srj,.srj,marriage_pr,Project,source,NOT-APPLICABLE,DawatiHub.sln,ARCHITECTURE-AND-STACK,PowerBuilder project file has no runtime behaviour
 root,50,w_envelope1.win,.win,w_envelope1,Window,compiled,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
 root,51,w_envelope1.srw,.srw,w_envelope1,Window,source,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
-root,52,w_label2.win,.win,w_label2,Window,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-root,53,w_label2.srw,.srw,w_label2,Window,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-root,54,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
-root,55,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
+root,52,w_label2.win,.win,w_label2,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,53,w_label2.srw,.srw,w_label2,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,54,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
+root,55,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
 root,56,w_autosno_change.win,.win,w_autosno_change,Window,compiled,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 root,57,w_autosno_change.srw,.srw,w_autosno_change,Window,source,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 root,58,w_missing_no_list.win,.win,w_missing_no_list,Window,compiled,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
 root,59,w_missing_no_list.srw,.srw,w_missing_no_list,Window,source,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
-root,60,w_label3.win,.win,w_label3,Window,compiled,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-root,61,w_label3.srw,.srw,w_label3,Window,source,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-root,62,w_label2_new.win,.win,w_label2_new,Window,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-root,63,w_label2_new.srw,.srw,w_label2_new,Window,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-root,64,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
-root,65,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
+root,60,w_label3.win,.win,w_label3,Window,compiled,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+root,61,w_label3.srw,.srw,w_label3,Window,source,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+root,62,w_label2_new.win,.win,w_label2_new,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,63,w_label2_new.srw,.srw,w_label2_new,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,64,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
+root,65,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
 root,66,w_label2x7.win,.win,w_label2x7,Window,compiled,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
 root,67,w_label2x7.srw,.srw,w_label2x7,Window,source,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
 root,68,w_label1x8.win,.win,w_label1x8,Window,compiled,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
 root,69,w_label1x8.srw,.srw,w_label1x8,Window,source,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
 root,70,dwr_label2x8.srd,.srd,dwr_label2x8,DataWindow,source,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
 root,71,dwr_label2x8.dwo,.dwo,dwr_label2x8,DataWindow,compiled,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
-root,72,w_label1x7.win,.win,w_label1x7,Window,compiled,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
-root,73,w_label1x7.srw,.srw,w_label1x7,Window,source,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
-root,74,dwr_label1x7.srd,.srd,dwr_label1x7,DataWindow,source,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
-root,75,dwr_label1x7.dwo,.dwo,dwr_label1x7,DataWindow,compiled,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
+root,72,w_label1x7.win,.win,w_label1x7,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,73,w_label1x7.srw,.srw,w_label1x7,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+root,74,dwr_label1x7.srd,.srd,dwr_label1x7,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
+root,75,dwr_label1x7.dwo,.dwo,dwr_label1x7,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
 root,76,dw_delete_name.dwo,.dwo,dw_delete_name,DataWindow,compiled,REIMPLEMENTED-EXTENDED,NameService.SetArchivedAsync,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Legacy hard delete replaced by archive with impact preview
 root,77,dw_ctg_select.srd,.srd,dw_ctg_select,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
 root,78,dw_ctg_select.dwo,.dwo,dw_ctg_select,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
@@ -85,8 +85,8 @@ root,83,dw_name.srd,.srd,dw_name,DataWindow,source,REIMPLEMENTED,NameRecord + Na
 root,84,dw_missing_sno.srd,.srd,dw_missing_sno,DataWindow,source,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 root,85,dw_missing_sno.dwo,.dwo,dw_missing_sno,DataWindow,compiled,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 root,86,dw_name_help.dwo,.dwo,dw_name_help,DataWindow,compiled,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
-root,87,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
-root,88,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
+root,87,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
+root,88,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
 root,89,dw_name_help.srd,.srd,dw_name_help,DataWindow,source,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
 root,90,dw_select_category.dwo,.dwo,dw_select_category,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
 root,91,dw_select_category.srd,.srd,dw_select_category,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
@@ -162,20 +162,20 @@ backup,57,dwr_envelope1.srd,.srd,dwr_envelope1,DataWindow,source,REIMPLEMENTED,R
 backup,58,dwr_envelope1.dwo,.dwo,dwr_envelope1,DataWindow,compiled,REIMPLEMENTED,ReportService.BuildEnvelopeAsync,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Paper size A4-vs-C5 remains an owner decision
 backup,59,w_envelope1.win,.win,w_envelope1,Window,compiled,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
 backup,60,w_envelope1.srw,.srw,w_envelope1,Window,source,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
-backup,61,w_label2.win,.win,w_label2,Window,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-backup,62,w_label2.srw,.srw,w_label2,Window,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-backup,63,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
-backup,64,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
+backup,61,w_label2.win,.win,w_label2,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+backup,62,w_label2.srw,.srw,w_label2,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+backup,63,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
+backup,64,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
 backup,65,w_autosno_change.win,.win,w_autosno_change,Window,compiled,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 backup,66,w_autosno_change.srw,.srw,w_autosno_change,Window,source,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 backup,67,w_missing_no_list.win,.win,w_missing_no_list,Window,compiled,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
 backup,68,w_missing_no_list.srw,.srw,w_missing_no_list,Window,source,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
-backup,69,w_label3.win,.win,w_label3,Window,compiled,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-backup,70,w_label3.srw,.srw,w_label3,Window,source,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-backup,71,w_label2_new.win,.win,w_label2_new,Window,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-backup,72,w_label2_new.srw,.srw,w_label2_new,Window,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-backup,73,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
-backup,74,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
+backup,69,w_label3.win,.win,w_label3,Window,compiled,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+backup,70,w_label3.srw,.srw,w_label3,Window,source,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+backup,71,w_label2_new.win,.win,w_label2_new,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+backup,72,w_label2_new.srw,.srw,w_label2_new,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+backup,73,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
+backup,74,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
 backup,75,dw_delete_name.dwo,.dwo,dw_delete_name,DataWindow,compiled,REIMPLEMENTED-EXTENDED,NameService.SetArchivedAsync,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Legacy hard delete replaced by archive with impact preview
 backup,76,dw_ctg_select.srd,.srd,dw_ctg_select,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
 backup,77,dw_ctg_select.dwo,.dwo,dw_ctg_select,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
@@ -187,8 +187,8 @@ backup,82,dw_name.srd,.srd,dw_name,DataWindow,source,REIMPLEMENTED,NameRecord + 
 backup,83,dw_missing_sno.srd,.srd,dw_missing_sno,DataWindow,source,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 backup,84,dw_missing_sno.dwo,.dwo,dw_missing_sno,DataWindow,compiled,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 backup,85,dw_name_help.dwo,.dwo,dw_name_help,DataWindow,compiled,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
-backup,86,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
-backup,87,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
+backup,86,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
+backup,87,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
 backup,88,dw_name_help.srd,.srd,dw_name_help,DataWindow,source,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
 backup,89,dw_select_category.dwo,.dwo,dw_select_category,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
 backup,90,dw_select_category.srd,.srd,dw_select_category,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
@@ -244,30 +244,30 @@ newmariiage,48,w_label1.srw,.srw,w_label1,Window,source,REIMPLEMENTED,Documents 
 newmariiage,49,marriage_pr.srj,.srj,marriage_pr,Project,source,NOT-APPLICABLE,DawatiHub.sln,ARCHITECTURE-AND-STACK,PowerBuilder project file has no runtime behaviour
 newmariiage,50,w_envelope1.win,.win,w_envelope1,Window,compiled,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
 newmariiage,51,w_envelope1.srw,.srw,w_envelope1,Window,source,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
-newmariiage,52,w_label2.win,.win,w_label2,Window,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-newmariiage,53,w_label2.srw,.srw,w_label2,Window,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-newmariiage,54,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
-newmariiage,55,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
+newmariiage,52,w_label2.win,.win,w_label2,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,53,w_label2.srw,.srw,w_label2,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,54,dwr_label2.srd,.srd,dwr_label2,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
+newmariiage,55,dwr_label2.dwo,.dwo,dwr_label2,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
 newmariiage,56,w_autosno_change.win,.win,w_autosno_change,Window,compiled,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 newmariiage,57,w_autosno_change.srw,.srw,w_autosno_change,Window,source,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumber_preview_apply_and_undo_restore_the_exact_previous_serials,Preview before renumber
 newmariiage,58,w_missing_no_list.win,.win,w_missing_no_list,Window,compiled,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
 newmariiage,59,w_missing_no_list.srw,.srw,w_missing_no_list,Window,source,REIMPLEMENTED-EXTENDED,Numbering tab,Numbering_diagnostics_* and Missing_number_report_*,Explicit gap report instead of a hanging loop
-newmariiage,60,w_label3.win,.win,w_label3,Window,compiled,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-newmariiage,61,w_label3.srw,.srw,w_label3,Window,source,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
-newmariiage,62,w_label2_new.win,.win,w_label2_new,Window,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-newmariiage,63,w_label2_new.srw,.srw,w_label2_new,Window,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
-newmariiage,64,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
-newmariiage,65,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
+newmariiage,60,w_label3.win,.win,w_label3,Window,compiled,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+newmariiage,61,w_label3.srw,.srw,w_label3,Window,source,BLOCKED-OWNER,None,Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2,Owner must confirm the stock and two-up arrangement before rebuilding
+newmariiage,62,w_label2_new.win,.win,w_label2_new,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,63,w_label2_new.srw,.srw,w_label2_new,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,64,dwr_label2_new.srd,.srd,dwr_label2_new,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
+newmariiage,65,dwr_label2_new.dwo,.dwo,dwr_label2_new,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice
 newmariiage,66,w_label2x7.win,.win,w_label2x7,Window,compiled,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
 newmariiage,67,w_label2x7.srw,.srw,w_label2x7,Window,source,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
 newmariiage,68,w_label1x8.win,.win,w_label1x8,Window,compiled,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
 newmariiage,69,w_label1x8.srw,.srw,w_label1x8,Window,source,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
 newmariiage,70,dwr_label2x8.srd,.srd,dwr_label2x8,DataWindow,source,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
 newmariiage,71,dwr_label2x8.dwo,.dwo,dwr_label2x8,DataWindow,compiled,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
-newmariiage,72,w_label1x7.win,.win,w_label1x7,Window,compiled,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
-newmariiage,73,w_label1x7.srw,.srw,w_label1x7,Window,source,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
-newmariiage,74,dwr_label1x7.srd,.srd,dwr_label1x7,DataWindow,source,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
-newmariiage,75,dwr_label1x7.dwo,.dwo,dwr_label1x7,DataWindow,compiled,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
+newmariiage,72,w_label1x7.win,.win,w_label1x7,Window,compiled,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,73,w_label1x7.srw,.srw,w_label1x7,Window,source,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+newmariiage,74,dwr_label1x7.srd,.srd,dwr_label1x7,DataWindow,source,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
+newmariiage,75,dwr_label1x7.dwo,.dwo,dwr_label1x7,DataWindow,compiled,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice
 newmariiage,76,dw_delete_name.dwo,.dwo,dw_delete_name,DataWindow,compiled,REIMPLEMENTED-EXTENDED,NameService.SetArchivedAsync,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Legacy hard delete replaced by archive with impact preview
 newmariiage,77,dw_ctg_select.srd,.srd,dw_ctg_select,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
 newmariiage,78,dw_ctg_select.dwo,.dwo,dw_ctg_select,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
@@ -279,8 +279,8 @@ newmariiage,83,dw_name.srd,.srd,dw_name,DataWindow,source,REIMPLEMENTED,NameReco
 newmariiage,84,dw_missing_sno.srd,.srd,dw_missing_sno,DataWindow,source,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 newmariiage,85,dw_missing_sno.dwo,.dwo,dw_missing_sno,DataWindow,compiled,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 newmariiage,86,dw_name_help.dwo,.dwo,dw_name_help,DataWindow,compiled,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
-newmariiage,87,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
-newmariiage,88,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
+newmariiage,87,dw_labelx2.dwo,.dwo,dw_labelx2,DataWindow,compiled,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
+newmariiage,88,dw_labelx2.srd,.srd,dw_labelx2,DataWindow,source,BLOCKED-OWNER,None,Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2,Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding
 newmariiage,89,dw_name_help.srd,.srd,dw_name_help,DataWindow,source,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
 newmariiage,90,dw_select_category.dwo,.dwo,dw_select_category,DataWindow,compiled,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection
 newmariiage,91,dw_select_category.srd,.srd,dw_select_category,DataWindow,source,REIMPLEMENTED,Selection tab category filter,StoreTests.Selection_by_family_selects_only_that_family,Category picker used by selection

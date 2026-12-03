@@ -73,15 +73,22 @@ public sealed class DocxDocumentRenderer
     private static Paragraph PageBreak()
         => new(new Run(new Break { Type = BreakValues.Page }));
 
-    private static Paragraph Paragraph(string text, bool bold, int sizeHalfPoints, bool center)
+    private static Paragraph Paragraph(
+        string text,
+        bool bold,
+        int sizeHalfPoints,
+        bool center,
+        string? fontFamily = null,
+        JustificationValues? justification = null)
     {
+        var font = string.IsNullOrWhiteSpace(fontFamily) ? FontName : fontFamily;
         var properties = new ParagraphProperties(
             new BiDi(),
             new SpacingBetweenLines { Before = "40", After = "120" },
-            new Justification { Val = center ? JustificationValues.Center : JustificationValues.Right });
+            new Justification { Val = justification ?? (center ? JustificationValues.Center : JustificationValues.Right) });
 
         var runProperties = new RunProperties(
-            new RunFonts { Ascii = FontName, HighAnsi = FontName, ComplexScript = FontName },
+            new RunFonts { Ascii = font, HighAnsi = font, ComplexScript = font },
             new Bold { Val = OnOffValue.FromBoolean(bold) },
             new FontSize { Val = sizeHalfPoints.ToString() },
             new FontSizeComplexScript { Val = sizeHalfPoints.ToString() },
@@ -204,14 +211,26 @@ public sealed class DocxDocumentRenderer
                     new TableCellWidth { Width = ((int)(grid.CellWidthMm * TwipsPerMm)).ToString(), Type = TableWidthUnitValues.Dxa },
                     new TableCellVerticalAlignment { Val = TableVerticalAlignmentValues.Center });
 
+                var labelSize = (int)Math.Round((grid.FontSizePt ?? 11) * 2);
+                var labelJustification = grid.Alignment switch
+                {
+                    "left" => JustificationValues.Left,
+                    "center" => JustificationValues.Center,
+                    _ => JustificationValues.Right
+                };
+
                 var paragraphs = new List<Paragraph>
                 {
-                    Paragraph(cell.Primary, bold: false, sizeHalfPoints: 22, center: false)
+                    Paragraph(cell.Primary, bold: false, sizeHalfPoints: labelSize,
+                              center: false, fontFamily: grid.FontFamily,
+                              justification: labelJustification)
                 };
 
                 if (!string.IsNullOrEmpty(cell.Secondary))
                 {
-                    paragraphs.Add(Paragraph(cell.Secondary, bold: false, sizeHalfPoints: 16, center: false));
+                    paragraphs.Add(Paragraph(cell.Secondary, bold: false, sizeHalfPoints: 16,
+                                             center: false, fontFamily: grid.FontFamily,
+                                             justification: labelJustification));
                 }
 
                 var tableCell = new TableCell(cellProperties);

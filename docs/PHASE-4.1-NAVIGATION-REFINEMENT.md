@@ -47,14 +47,40 @@ Five primary areas, with all nine original destinations preserved:
 
 ## 3. Top-bar design
 
-- One permanent 64-DIP horizontal row above the content.
-- Deveg logo and DawatiHub identity at the reading start.
+- One permanent **56-DIP** horizontal row above the content.
+- Deveg logo and DawatiHub identity at the reading start; the redundant tagline was removed.
 - Five primary destinations with Fluent/MDL2 icons and localized labels.
 - Selected state: brand-soft surface, a 3-DIP underline and a stronger label weight.
 - Language switch, light/dark theme toggle and the current database chip stay in the same top
   chrome; they never push navigation items into a hamburger or overflow menu.
 - No close buttons, drag reordering or browser-style document tabs.
 - The top bar is a real navigation control (`RadioButton` group), not clickable text.
+
+### 3a. Compactness revision (operator review)
+
+The first Phase 4.1 capture still had a tall header (title above description, 28-DIP page padding,
+20-DIP card padding), which left a large empty band above the working content. The operator asked
+for a flatter, more compact, clearer layout. The shell was tightened without removing information:
+
+| Element | Before | After |
+|---|---|---|
+| Top bar height | 64 DIP | **56 DIP** |
+| Brand | logo + title + tagline | logo + title |
+| Page header | title row + description row + sub-nav | **title and description on one row**, sub-nav below |
+| Header padding | 28 / 18 / 28 / 10 | **20 / 10 / 20 / 6** |
+| Page padding | 28 / 22 / 28 / 22 | **20 / 10 / 20 / 12** |
+| Card padding | 20 | **16** |
+| Sub-nav gap | 14 | **6** |
+| Page title / description | 25 / 14 pt | **22 / 12.5 pt** |
+
+The Names screenshot before this revision started its search card around y = 311; the compact
+version starts it around y = 230 at the same 1440 × 900 layout. No destination, field or action was
+removed. The minimum-width 1120 × 720 capture still shows all five primary destinations and the
+utilities without clipping.
+
+The Documents page also gained the recovered label-stock and label-design selectors. The custom
+ComboBox template was corrected to honour `DisplayMemberPath` and to give the selected value its
+own content direction, so stock/design names are readable in Arabic instead of showing type names.
 
 ## 4. Arabic / English
 
@@ -95,6 +121,9 @@ dotnet test  DawatiHub.sln  -> 100 passed, 0 failed, 0 skipped
 
 Clean clone at `1a81e80`: build 0 warnings / 0 errors, 100/100 tests, and all seven non-shipping
 tools build.
+
+The Phase 5 branch adds two label-design tests (recovered fonts), so the current suite is **102**
+tests; the 100 Phase 4.1 tests are unchanged.
 
 The 100-test suite is unchanged. `UiStructureTests` was updated for the new structure:
 

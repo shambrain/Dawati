@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Non-shipping evidence tool. It converts the recovered DataWindow specification into a
+    readable print-reference catalogue. It reads metadata only and never opens a database,
+    PBL/PBD or record export.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DawatiHub.PrintCatalogue</RootNamespace>
+    <AssemblyName>PrintCatalogue</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>

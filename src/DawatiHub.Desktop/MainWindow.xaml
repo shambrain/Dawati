@@ -98,7 +98,7 @@
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1"
                 Padding="20,0">
-            <Grid Height="64">
+            <Grid Height="56">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
@@ -106,22 +106,18 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="34" Height="34" CornerRadius="9"
+                    <Border Width="30" Height="30" CornerRadius="8"
                             Background="{DynamicResource SurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="1">
-                        <Image Source="/Assets/Deveg_logo.png" Stretch="Uniform" Margin="5" />
+                        <Image Source="/Assets/Deveg_logo.png" Stretch="Uniform" Margin="4" />
                     </Border>
-                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource app.title}"
-                                   FlowDirection="LeftToRight"
-                                   FontSize="15" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Text="{DynamicResource shell.tagline}"
-                                   Style="{StaticResource MutedText}"
-                                   FontSize="11"
-                                   TextTrimming="CharacterEllipsis" />
-                    </StackPanel>
+                    <TextBlock Text="{DynamicResource app.title}"
+                               FlowDirection="LeftToRight"
+                               FontSize="14" FontWeight="SemiBold"
+                               Margin="9,0,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1"
@@ -207,76 +203,82 @@
         </Border>
 
         <!-- =================================================== PAGE HEADER -->
-        <Border Grid.Row="1" Padding="28,18,28,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel>
-                    <TextBlock x:Name="PageTitleText" Style="{StaticResource PageTitle}" />
-                    <TextBlock x:Name="PageDescriptionText" Style="{StaticResource PageDescription}" />
+        <Border Grid.Row="1" Padding="20,10,20,6">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                    <Border x:Name="SubNavBar"
-                            Background="{DynamicResource SurfaceAltBrush}"
-                            CornerRadius="10"
-                            Padding="3"
-                            HorizontalAlignment="Left"
-                            Margin="0,14,0,0"
-                            Visibility="Collapsed">
-                        <StackPanel Orientation="Horizontal">
-                            <RadioButton x:Name="NavCategories" GroupName="SubNav" Tag="1"
-                                         Content="{DynamicResource nav.categories}"
-                                         AutomationProperties.Name="{DynamicResource nav.categories}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavFamilies" GroupName="SubNav" Tag="2"
-                                         Content="{DynamicResource nav.families}"
-                                         AutomationProperties.Name="{DynamicResource nav.families}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavNames" GroupName="SubNav" Tag="3"
-                                         Content="{DynamicResource nav.names}"
-                                         AutomationProperties.Name="{DynamicResource nav.names}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavSelection" GroupName="SubNav" Tag="4"
-                                         Content="{DynamicResource nav.selection}"
-                                         AutomationProperties.Name="{DynamicResource nav.selection}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavNumbering" GroupName="SubNav" Tag="5"
-                                         Content="{DynamicResource nav.numbering}"
-                                         AutomationProperties.Name="{DynamicResource nav.numbering}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavBackup" GroupName="SubNav" Tag="7"
-                                         Content="{DynamicResource nav.backup}"
-                                         AutomationProperties.Name="{DynamicResource nav.backup}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                            <RadioButton x:Name="NavSettings" GroupName="SubNav" Tag="8"
-                                         Content="{DynamicResource nav.settings}"
-                                         AutomationProperties.Name="{DynamicResource nav.settings}"
-                                         Style="{StaticResource SubNavItem}"
-                                         Checked="SubNav_Checked" Visibility="Collapsed" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                    <TextBlock x:Name="PageTitleText" Style="{StaticResource PageTitle}"
+                               VerticalAlignment="Bottom" />
+                    <TextBlock Grid.Column="1" x:Name="PageDescriptionText"
+                               Style="{StaticResource PageDescription}"
+                               Margin="14,0,0,3"
+                               VerticalAlignment="Bottom" />
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="16,0,0,0">
-                    <Border Style="{StaticResource Badge}" Margin="0,0,8,0">
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}"
-                                     Margin="0,0,6,0" VerticalAlignment="Center" />
-                            <TextBlock Text="{DynamicResource status.ready}" Style="{StaticResource BadgeText}" />
-                        </StackPanel>
-                    </Border>
-                    <Border x:Name="HeaderSelectedBadge" Style="{StaticResource Badge}" Visibility="Collapsed">
-                        <TextBlock x:Name="HeaderSelectedText" Style="{StaticResource BadgeText}" />
-                    </Border>
-                </StackPanel>
-            </Grid>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="16,0,0,0">
+                        <Border Style="{StaticResource Badge}" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}"
+                                         Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource status.ready}" Style="{StaticResource BadgeText}" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="HeaderSelectedBadge" Style="{StaticResource Badge}" Visibility="Collapsed">
+                            <TextBlock x:Name="HeaderSelectedText" Style="{StaticResource BadgeText}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="SubNavBar"
+                        Background="{DynamicResource SurfaceAltBrush}"
+                        CornerRadius="8"
+                        Padding="2"
+                        HorizontalAlignment="Left"
+                        Margin="0,6,0,0"
+                        Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="NavCategories" GroupName="SubNav" Tag="1"
+                                     Content="{DynamicResource nav.categories}"
+                                     AutomationProperties.Name="{DynamicResource nav.categories}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavFamilies" GroupName="SubNav" Tag="2"
+                                     Content="{DynamicResource nav.families}"
+                                     AutomationProperties.Name="{DynamicResource nav.families}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavNames" GroupName="SubNav" Tag="3"
+                                     Content="{DynamicResource nav.names}"
+                                     AutomationProperties.Name="{DynamicResource nav.names}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavSelection" GroupName="SubNav" Tag="4"
+                                     Content="{DynamicResource nav.selection}"
+                                     AutomationProperties.Name="{DynamicResource nav.selection}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavNumbering" GroupName="SubNav" Tag="5"
+                                     Content="{DynamicResource nav.numbering}"
+                                     AutomationProperties.Name="{DynamicResource nav.numbering}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavBackup" GroupName="SubNav" Tag="7"
+                                     Content="{DynamicResource nav.backup}"
+                                     AutomationProperties.Name="{DynamicResource nav.backup}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                        <RadioButton x:Name="NavSettings" GroupName="SubNav" Tag="8"
+                                     Content="{DynamicResource nav.settings}"
+                                     AutomationProperties.Name="{DynamicResource nav.settings}"
+                                     Style="{StaticResource SubNavItem}"
+                                     Checked="SubNav_Checked" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
         </Border>
 
             <TabControl Grid.Row="2" x:Name="MainTabs"
@@ -318,7 +320,7 @@
                                 </StackPanel>
                             </Grid>
 
-                            <Grid Grid.Row="1" Margin="0,20,0,0">
+                            <Grid Grid.Row="1" Margin="0,8,0,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
@@ -396,7 +398,7 @@
                             </Grid>
 
                             <Border x:Name="HomeEmptyState" Grid.Row="2" Style="{StaticResource Card}"
-                                    Margin="0,16,0,0"
+                                    Margin="0,10,0,0"
                                     Background="{DynamicResource BrandSoftBrush}"
                                     BorderBrush="{DynamicResource BrandBorderBrush}"
                                     Visibility="Collapsed">
@@ -413,7 +415,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Grid Grid.Row="3" Margin="0,16,0,0">
+                            <Grid Grid.Row="3" Margin="0,10,0,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
@@ -470,7 +472,7 @@
                                 </Border>
                             </Grid>
 
-                            <Border Grid.Row="4" Style="{StaticResource Card}" Margin="0,16,0,0" Padding="0">
+                            <Border Grid.Row="4" Style="{StaticResource Card}" Margin="0,10,0,0" Padding="0">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
@@ -561,7 +563,7 @@
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>
-                                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                <Border Style="{StaticResource Card}" Margin="0,8,0,0">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource categories.impact}" Style="{StaticResource CardHeader}" />
                                         <TextBlock x:Name="CategoryImpactText" Style="{StaticResource MutedText}" />
@@ -599,7 +601,7 @@
                             </WrapPanel>
                         </Border>
 
-                        <Grid Grid.Row="1" Margin="0,12,0,0">
+                        <Grid Grid.Row="1" Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="340" />
@@ -666,7 +668,7 @@
                                             </WrapPanel>
                                         </StackPanel>
                                     </Border>
-                                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                                    <Border Style="{StaticResource Card}" Margin="0,8,0,0">
                                         <StackPanel>
                                             <TextBlock Text="{DynamicResource categories.impact}" Style="{StaticResource CardHeader}" />
                                             <TextBlock x:Name="FamilyImpactText" Style="{StaticResource MutedText}" />
@@ -713,7 +715,7 @@
                             </WrapPanel>
                         </Border>
 
-                        <Grid Grid.Row="1" Margin="0,12,0,0">
+                        <Grid Grid.Row="1" Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="360" />
@@ -922,7 +924,7 @@
                             </Border>
                         </Grid>
 
-                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="0">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -979,7 +981,7 @@
                             </Grid>
                         </Border>
 
-                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0"
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0"
                                 Background="{DynamicResource WarningSoftBrush}" BorderBrush="{DynamicResource WarningBrush}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7BA;" Style="{StaticResource IconText}" FontSize="18"
@@ -993,7 +995,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+                        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="0">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -1034,11 +1036,11 @@
                                     <TextBlock Text="{DynamicResource documents.type}" Style="{StaticResource CardHeader}" />
                                     <TextBlock Text="{DynamicResource documents.reportType}" Style="{StaticResource FieldLabel}" />
                                     <ComboBox x:Name="DocumentType" Margin="0,0,0,12" SelectionChanged="DocumentType_SelectionChanged">
-                                        <ComboBoxItem Tag="MainList" Content="{DynamicResource documents.mainList}" />
-                                        <ComboBoxItem Tag="Index" Content="{DynamicResource documents.index}" />
-                                        <ComboBoxItem Tag="Labels" Content="{DynamicResource documents.labels}" />
-                                        <ComboBoxItem Tag="Envelope" Content="{DynamicResource documents.envelope}" />
-                                        <ComboBoxItem Tag="MissingNumbers" Content="{DynamicResource documents.missing}" />
+                                        <ComboBoxItem x:Name="DocumentTypeMainList" Tag="MainList" />
+                                        <ComboBoxItem x:Name="DocumentTypeIndex" Tag="Index" />
+                                        <ComboBoxItem x:Name="DocumentTypeLabels" Tag="Labels" />
+                                        <ComboBoxItem x:Name="DocumentTypeEnvelope" Tag="Envelope" />
+                                        <ComboBoxItem x:Name="DocumentTypeMissing" Tag="MissingNumbers" />
                                     </ComboBox>
 
                                     <Grid>
@@ -1056,6 +1058,11 @@
                                             <ComboBox x:Name="DocumentPreset" DisplayMemberPath="DisplayName" Margin="0,0,0,12" />
                                         </StackPanel>
                                     </Grid>
+
+                                    <TextBlock x:Name="DocumentLabelDesignLabel" Text="{DynamicResource documents.labelDesign}"
+                                               Style="{StaticResource FieldLabel}" Visibility="Collapsed" />
+                                    <ComboBox x:Name="DocumentLabelDesign" DisplayMemberPath="DisplayName"
+                                              Margin="0,0,0,12" Visibility="Collapsed" />
 
                                     <TextBlock Text="{DynamicResource documents.output}" FontWeight="SemiBold" FontSize="12.5" />
                                     <TextBlock x:Name="DocumentOutputText" Style="{StaticResource MutedText}" Margin="0,2,0,14"
@@ -1151,7 +1158,7 @@
                             </Border>
                         </Grid>
 
-                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+                        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="0">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -1188,11 +1195,11 @@
                                         <Button Content="العربية" Click="Arabic_Click" MinWidth="130" Margin="0,0,8,0" />
                                         <Button Content="English" Click="English_Click" MinWidth="130" />
                                     </WrapPanel>
-                                    <TextBlock Text="{DynamicResource settings.hint}" Style="{StaticResource MutedText}" Margin="0,12,0,0" />
+                                    <TextBlock Text="{DynamicResource settings.hint}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
                                 </StackPanel>
                             </Border>
 
-                            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <Border Style="{StaticResource Card}" Margin="0,8,0,0">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource settings.appearance}" Style="{StaticResource CardHeader}" />
                                     <TextBlock Text="{DynamicResource settings.theme}" Style="{StaticResource FieldLabel}" />
@@ -1208,7 +1215,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <Border Style="{StaticResource Card}" Margin="0,8,0,0">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource settings.database}" Style="{StaticResource CardHeader}" />
                                     <TextBlock x:Name="SettingsDatabasePathText" Style="{StaticResource MutedText}"
@@ -1216,7 +1223,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                            <Border Style="{StaticResource Card}" Margin="0,8,0,0">
                                 <StackPanel>
                                     <TextBlock Text="{DynamicResource settings.about}" Style="{StaticResource CardHeader}" />
                                     <TextBlock Text="{DynamicResource settings.version}" FontWeight="SemiBold" FontSize="12.5" />

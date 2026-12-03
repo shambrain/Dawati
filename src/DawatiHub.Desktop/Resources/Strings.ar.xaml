@@ -130,6 +130,7 @@
     <sys:String x:Key="documents.type">المستند</sys:String>
     <sys:String x:Key="documents.category">تصفية الفئة</sys:String>
     <sys:String x:Key="documents.preset">مقاس الملصقات</sys:String>
+    <sys:String x:Key="documents.labelDesign">تصميم الملصق</sys:String>
     <sys:String x:Key="documents.preview">معاينة PDF</sys:String>
     <sys:String x:Key="documents.pdf">تصدير PDF</sys:String>
     <sys:String x:Key="documents.docx">تصدير Word قابل للتعديل</sys:String>

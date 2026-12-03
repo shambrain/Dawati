@@ -1,5 +1,11 @@
 # Print parity report — legacy geometry vs produced PDF
 
+> **Phase 5 status.** This Phase 3 report remains the geometry/defect record. Exact
+> original-vs-new parity is still **BLOCKED** — no original PowerBuilder printout is available.
+> See `docs/PRINT-PARITY-MATRIX.md` and `docs/PHASE-5-PRINT-REPLICATION-REPORT.md` for the current
+> per-report status and the label-design implementation. Do not read the geometry matches below as
+> visual parity.
+
 **Question.** Does DawatiHub print the same physical pages the PowerBuilder application was
 configured to print, and where it does not, is the cause the generator, the viewer, the fonts
 or the geometry?

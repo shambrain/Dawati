@@ -56,6 +56,8 @@ public partial class MainWindow : Window
 
         DocumentPreset.ItemsSource = LabelPresets.All;
         DocumentPreset.SelectedIndex = 0;
+        DocumentLabelDesign.ItemsSource = LabelDesigns.Live;
+        DocumentLabelDesign.SelectedIndex = 0;
         DocumentType.SelectedIndex = 0;
 
         MainTabs.SelectedIndex = 0;
@@ -359,6 +361,16 @@ public partial class MainWindow : Window
         ThemeLightRadio.IsChecked = ThemeService.Current != "Dark";
         ThemeDarkRadio.IsChecked = ThemeService.Current == "Dark";
         UpdatePageHeader();
+
+        DocumentTypeMainList.Content = L("documents.mainList");
+        DocumentTypeIndex.Content = L("documents.index");
+        DocumentTypeLabels.Content = L("documents.labels");
+        DocumentTypeEnvelope.Content = L("documents.envelope");
+        DocumentTypeMissing.Content = L("documents.missing");
+
+        var selectedReport = DocumentType.SelectedIndex;
+        DocumentType.SelectedIndex = -1;
+        DocumentType.SelectedIndex = selectedReport;
 
         CategoryCountText.Text = _categories.Count.ToString(CultureInfo.InvariantCulture);
         FamilyCountText.Text = _families.Count.ToString(CultureInfo.InvariantCulture);
@@ -1376,6 +1388,8 @@ public partial class MainWindow : Window
         var visible = SelectedReportType() == ReportType.Labels;
         DocumentPreset.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         DocumentPresetLabel.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        DocumentLabelDesign.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        DocumentLabelDesignLabel.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
         var warningKey = SelectedReportType() switch
         {
@@ -1410,7 +1424,8 @@ public partial class MainWindow : Window
     {
         var categoryId = (DocumentCategory.SelectedItem as Category)?.Id;
         var preset = (DocumentPreset.SelectedItem as LabelPreset)?.Key;
-        return await _services.Reports.BuildAsync(new ReportRequest(SelectedReportType(), categoryId, preset));
+        var design = (DocumentLabelDesign.SelectedItem as LabelDesign)?.Key;
+        return await _services.Reports.BuildAsync(new ReportRequest(SelectedReportType(), categoryId, preset, design));
     }
 
     private async void PreviewDocument_Click(object sender, RoutedEventArgs e) => await RunAsync(async () =>

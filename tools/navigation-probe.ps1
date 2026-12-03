@@ -55,6 +55,17 @@ function Check-Destination($navigationId, $labelId) {
     $expected = if ($nav) { $nav.Current.Name } else { '' }
     $selected = Select-ById $navigationId
     $actual = Page-Title
+    $deadline = (Get-Date).AddSeconds(2)
+    while ($actual -ne $expected -and (Get-Date) -lt $deadline) {
+        Start-Sleep -Milliseconds 200
+        $actual = Page-Title
+    }
+    if ($actual -ne $expected -and $selected) {
+        # One retry covers a page whose data load delayed the title refresh.
+        Select-ById $navigationId | Out-Null
+        Start-Sleep -Milliseconds 500
+        $actual = Page-Title
+    }
     $steps.Add([ordered]@{
         destination = $navigationId
         label = $expected

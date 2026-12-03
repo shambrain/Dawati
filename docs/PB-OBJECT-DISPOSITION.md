@@ -46,16 +46,17 @@ Artifacts: `docs/PB-OBJECT-INVENTORY.csv` (297 rows, sizes and SHA-256 per objec
 
 | Disposition | Objects | Meaning |
 |---|---:|---|
-| REIMPLEMENTED | 201 | Behaviour exists in DawatiHub |
+| REIMPLEMENTED | 233 | Behaviour exists in DawatiHub |
 | REIMPLEMENTED-EXTENDED | 24 | Behaviour exists, deliberately made safer (archive instead of delete, diagnostics instead of a hang, localised errors) |
-| OPEN | 44 | Live legacy feature not rebuilt; all are label variants |
-| BLOCKED-OWNER | 16 | Dead code in the shipped build; must not be revived without owner confirmation |
+| OPEN | 0 | No live legacy feature remains unbuilt |
+| BLOCKED-OWNER | 28 | Dead code plus the unresolved two-up label pair; must not be guessed |
 | NOT-APPLICABLE | 12 | Application object, project file and OLE blob — no user-facing behaviour |
 | **Total** | **297** | |
 
-Per library: root 67 + 8 + 16 + 8 + 4, backup 67 + 8 + 12 + 0 + 4, newmariiage 67 + 8 + 16 + 8 + 4.
-The backup library predates the label variants, which is why it has fewer OPEN objects and no
-BLOCKED-OWNER ones.
+Per library: root 79 + 8 + 0 + 12 + 4, backup 75 + 8 + 0 + 4 + 4, newmariiage 79 + 8 + 0 + 12 + 4.
+The backup library predates the label variants. Six one-line live label designs are now
+implemented in the Documents selector; `dw_labelx2`/`w_label3` remain owner-blocked because their
+two-up geometry and physical stock are not recorded in the PBL.
 
 ## The 51 object stems
 
@@ -65,7 +66,7 @@ BLOCKED-OWNER ones.
 | `dw_ctg_select` | DataWindow | REIMPLEMENTED | Selection tab category filter |
 | `dw_delete_name` | DataWindow | REIMPLEMENTED-EXTENDED | NameService.SetArchivedAsync |
 | `dw_label2x7` | DataWindow | BLOCKED-OWNER | None |
-| `dw_labelx2` | DataWindow | OPEN | None |
+| `dw_labelx2` | DataWindow | BLOCKED-OWNER | None |
 | `dw_missing_sno` | DataWindow | REIMPLEMENTED-EXTENDED | SerialService.DiagnoseAsync + BuildMissingNumbersAsync |
 | `dw_name` | DataWindow | REIMPLEMENTED | NameRecord + NameService |
 | `dw_name_help` | DataWindow | REIMPLEMENTED | NameService.SearchAsync + names grid |
@@ -77,9 +78,9 @@ BLOCKED-OWNER ones.
 | `dwr_envelope1` | DataWindow | REIMPLEMENTED | ReportService.BuildEnvelopeAsync |
 | `dwr_index` | DataWindow | REIMPLEMENTED | ReportService.BuildIndexAsync + PageSetup.LegacyIndex |
 | `dwr_label1` | DataWindow | REIMPLEMENTED | LabelPresets.Laser5267 |
-| `dwr_label1x7` | DataWindow | OPEN | None |
-| `dwr_label2` | DataWindow | OPEN | None |
-| `dwr_label2_new` | DataWindow | OPEN | None |
+| `dwr_label1x7` | DataWindow | REIMPLEMENTED | LabelDesigns.Label1x7 |
+| `dwr_label2` | DataWindow | REIMPLEMENTED | LabelDesigns.Label2 |
+| `dwr_label2_new` | DataWindow | REIMPLEMENTED | LabelDesigns.Label2New |
 | `dwr_label2x8` | DataWindow | BLOCKED-OWNER | None |
 | `dwr_mainlist` | DataWindow | REIMPLEMENTED | ReportService.BuildMainListAsync + PageSetup.LegacyMainList |
 | `f_dberror` | Function | REIMPLEMENTED-EXTENDED | ValidationCodes + localized messages |
@@ -95,12 +96,12 @@ BLOCKED-OWNER ones.
 | `w_envelope1` | Window | REIMPLEMENTED | Documents tab envelope action |
 | `w_index` | Window | REIMPLEMENTED | Documents tab index action |
 | `w_label1` | Window | REIMPLEMENTED | Documents tab 5267 label action |
-| `w_label1x7` | Window | OPEN | None |
+| `w_label1x7` | Window | REIMPLEMENTED | Documents label design selector |
 | `w_label1x8` | Window | BLOCKED-OWNER | None |
-| `w_label2` | Window | OPEN | None |
-| `w_label2_new` | Window | OPEN | None |
+| `w_label2` | Window | REIMPLEMENTED | Documents label design selector |
+| `w_label2_new` | Window | REIMPLEMENTED | Documents label design selector |
 | `w_label2x7` | Window | BLOCKED-OWNER | None |
-| `w_label3` | Window | OPEN | None |
+| `w_label3` | Window | BLOCKED-OWNER | None |
 | `w_main` | Window | REIMPLEMENTED | MainWindow |
 | `w_maincat` | Window | REIMPLEMENTED | Categories tab |
 | `w_mainlist` | Window | REIMPLEMENTED | Documents tab main list action |
@@ -115,18 +116,22 @@ BLOCKED-OWNER ones.
 
 ## What is still not done
 
-**OPEN — eight live label variants (44 objects across the three libraries).**
-`w_label1x7`, `w_label2`, `w_label2_new`, `w_label3` and their DataWindows
-(`dwr_label1x7`, `dwr_label2`, `dwr_label2_new`, `dw_labelx2`). All are reachable from the
-recovered `m_main` menu and the `w_print` dispatcher, so they were usable features. DawatiHub
-ships the 97 decoded stock geometries and the absolute 5267 block, but **not** these variants'
-content layouts. Each one needs its own template and a golden test once the owner confirms which
-were actually used.
+**REIMPLEMENTED — six live one-line label designs.**
+`w_label1x7`, `w_label2` and `w_label2_new` and their DataWindows
+(`dwr_label1x7`, `dwr_label2`, `dwr_label2_new`) now have a label design in the Documents selector
+with the recovered font, size and alignment: MCS Arafat 24 pt, MCS Arafat 24 pt and Simplified
+Arabic 23 pt. The physical stock remains a print-time operator choice, exactly as it was in the
+legacy application; it is not recorded in the PBL. Print parity is still blocked on original output.
 
-**BLOCKED-OWNER — two dead windows and their DataWindows (16 objects).**
-`w_label1x8` has no dispatch case anywhere; `w_label2x7` has a dispatch case (`"LABEL2x7"`) but no
-menu item sends it. Both ship in the PBD. They must not be rebuilt as working features without
-asking the owner whether they were ever used.
+**BLOCKED-OWNER — 28 objects.**
+- `w_label1x8` has no dispatch case anywhere; `w_label2x7` has a dispatch case (`"LABEL2x7"`) but no
+  menu item sends it. Their DataWindows (`dwr_label2x8`, `dw_label2x7`) are dead code and must not
+  be revived without owner confirmation.
+- `dw_labelx2` / `w_label3` is live, but its recovered definition has **two compute objects side by
+  side** and `rows_per_detail=2`, and the physical stock is not recorded in the PBL. Its two-up
+  arrangement cannot be reconstructed without guessing. The exact owner question is: *which stock
+  and row/column arrangement did w_label3 print on?* Until that is answered it stays blocked rather
+  than being approximated as a one-line label.
 
 **NOT-APPLICABLE — 12 objects.** `marriage` (application object: bootstrap and the retired
 embedded credential), `marriage_pr` (PowerBuilder project file) and `w_main.bin` (OLE blob), in

@@ -82,7 +82,7 @@
                             BorderBrush="Transparent"
                             BorderThickness="1"
                             Padding="10,0"
-                            Height="64"
+                            Height="56"
                             SnapsToDevicePixels="True">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -141,7 +141,7 @@
                             BorderBrush="Transparent"
                             BorderThickness="1"
                             CornerRadius="8"
-                            Padding="12,6"
+                            Padding="10,4"
                             Margin="2,0"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />

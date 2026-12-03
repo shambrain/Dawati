@@ -108,7 +108,7 @@ dotnet build DawatiHub.sln -v q
 dotnet test  DawatiHub.sln --logger "console;verbosity=minimal"
 ```
 
-Last measured result: **build 0 warnings / 0 errors**, **100 test cases passed, 0 failed,
+Last measured result: **build 0 warnings / 0 errors**, **102 test cases passed, 0 failed,
 0 skipped** (see `docs/TEST-EVIDENCE.md`).
 
 ## 5a. Phase 4.1 desktop UI
@@ -120,6 +120,8 @@ Last measured result: **build 0 warnings / 0 errors**, **100 test cases passed, 
 | Navigation | five-area horizontal top bar with contextual sub-navigation |
 | Responsive captures | 1440 × 900, 1280 × 720, 1920 × 1080 and 1120 × 720 minimum (see `docs/screenshots/phase4.1/`) |
 | Theme | native WPF Light/Dark token dictionaries, selected in Settings and persisted |
+| Label fonts | Simplified Arabic, Arial and Segoe UI installed; **Monotype Koufi** and **MCS Arafat S_U normal.** are not installed |
+| Print catalogue | `tools/PrintCatalogue` → `docs/LEGACY-PRINT-REFERENCE-CATALOGUE.md` (24 DataWindows) |
 | Toolkit evaluation | WPF UI 4.3.0 (MIT, net10) in `tools/WpfUiSpike`; native WPF chosen (ADR 0005) |
 | Screenshot tool | `tools/capture-window.ps1`, per-monitor DPI aware |
 | Synthetic fixture | `tools/SyntheticData` (3 categories / 10 families / 23 names) |
@@ -152,6 +154,7 @@ Non-shipping evidence tools (not in `DawatiHub.sln`; see `tools/README.md`):
 | `tools/DwSpec` | parse `.srd` DataWindow print specification |
 | `tools/ObjectDisposition` | join inventory + rules; fail on an unaccounted object |
 | `tools/PdfDiagnostics` | structural `/ToUnicode` and font inspection |
+| `tools/PrintCatalogue` | recovered DataWindow metadata → print-reference catalogue |
 | `tools/PdfExtract` | independent PdfPig text extraction |
 | `tools/SyntheticData` | disposable synthetic SQLite fixture |
 | `tools/WpfUiSpike` | bounded WPF UI 4.3.0 evaluation (not shipped) |

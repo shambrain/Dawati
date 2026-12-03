@@ -133,6 +133,7 @@
     <sys:String x:Key="documents.type">Document</sys:String>
     <sys:String x:Key="documents.category">Category filter</sys:String>
     <sys:String x:Key="documents.preset">Label stock</sys:String>
+    <sys:String x:Key="documents.labelDesign">Label design</sys:String>
     <sys:String x:Key="documents.preview">Preview PDF</sys:String>
     <sys:String x:Key="documents.pdf">Export PDF</sys:String>
     <sys:String x:Key="documents.docx">Export editable Word</sys:String>

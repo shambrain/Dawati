@@ -3,7 +3,7 @@ dw_autosno_change,DataWindow,REIMPLEMENTED,SerialService + MainWindow numbering 
 dw_ctg_select,DataWindow,REIMPLEMENTED,Selection tab category filter,StoreTests.Range_selection_is_inclusive_and_scoped_to_the_chosen_category,Legacy dropdown of categories
 dw_delete_name,DataWindow,REIMPLEMENTED-EXTENDED,NameService.SetArchivedAsync,StoreTests.Family_archive_is_refused_while_names_exist_and_never_cascades,Legacy hard delete replaced by archive with impact preview
 dw_label2x7,DataWindow,BLOCKED-OWNER,None,Intake: w_label2x7 is dead code,No menu item sends LABEL2x7; do not revive without owner confirmation
-dw_labelx2,DataWindow,OPEN,None,Intake: w_label3 is live,Only the 97 stock geometries exist; the 2-up content layout is not rebuilt
+dw_labelx2,DataWindow,BLOCKED-OWNER,None,"Intake: w_label3 is live; recovered dw_labelx2 has two compute objects and rows_per_detail=2","Two-up content and stock mapping were not recorded; owner must confirm the stock and layout before rebuilding"
 dw_missing_sno,DataWindow,REIMPLEMENTED-EXTENDED,SerialService.DiagnoseAsync + BuildMissingNumbersAsync,Numbering_diagnostics_* and Missing_number_report_*,Legacy hang on duplicates replaced by explicit diagnostics
 dw_name,DataWindow,REIMPLEMENTED,NameRecord + NameService,DomainTests.ComposeFullName_* and StoreTests name round-trip,Five parts plus mr full_name and last_word preserved
 dw_name_help,DataWindow,REIMPLEMENTED,NameService.SearchAsync + names grid,StoreTests.Search_uses_the_normalized_key_but_returns_the_original_text,Legacy lookup list for w_namedetail
@@ -15,9 +15,9 @@ dw_subcat_only,DataWindow,REIMPLEMENTED,Selection tab family filter,StoreTests.S
 dwr_envelope1,DataWindow,REIMPLEMENTED,ReportService.BuildEnvelopeAsync,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Paper size A4-vs-C5 remains an owner decision
 dwr_index,DataWindow,REIMPLEMENTED,ReportService.BuildIndexAsync + PageSetup.LegacyIndex,DocumentTests margin and page-size tests,Page X of Y footer not yet asserted
 dwr_label1,DataWindow,REIMPLEMENTED,LabelPresets.Laser5267,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Only self-describing legacy label object
-dwr_label1x7,DataWindow,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt; stock presets only
-dwr_label2,DataWindow,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt; stock presets only
-dwr_label2_new,DataWindow,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt; stock presets only
+dwr_label1x7,DataWindow,REIMPLEMENTED,LabelDesigns.Label1x7 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,"Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice"
+dwr_label2,DataWindow,REIMPLEMENTED,LabelDesigns.Label2 + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,"Content and 24 pt MCS Arafat font implemented; stock remains a print-time operator choice"
+dwr_label2_new,DataWindow,REIMPLEMENTED,LabelDesigns.Label2New + ReportService.BuildLabelsAsync,DocumentTests.Label_design_fonts_reach_the_html_and_the_docx,"Content and 23 pt Simplified Arabic font implemented; stock remains a print-time operator choice"
 dwr_label2x8,DataWindow,BLOCKED-OWNER,None,Intake: w_label1x8 is dead code,No dispatch case; do not revive without owner confirmation
 dwr_mainlist,DataWindow,REIMPLEMENTED,ReportService.BuildMainListAsync + PageSetup.LegacyMainList,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Group by family with newpage=yes
 f_dberror,Function,REIMPLEMENTED-EXTENDED,ValidationCodes + localized messages,StoreTests.Audit_records_the_operations_without_storing_record_contents,Structured log file still missing
@@ -33,12 +33,12 @@ w_autosno_change,Window,REIMPLEMENTED,MainWindow numbering tab,StoreTests.Renumb
 w_envelope1,Window,REIMPLEMENTED,Documents tab envelope action,DocumentTests.Envelope_report_uses_the_legacy_single_print_line,Envelope size still owner-dependent
 w_index,Window,REIMPLEMENTED,Documents tab index action,DocumentTests margin and page-size tests,Page footer assertion still missing
 w_label1,Window,REIMPLEMENTED,Documents tab 5267 label action,DocumentTests.Label_report_uses_the_exact_5267_stock_geometry,Absolute stock rebuilt
-w_label1x7,Window,OPEN,None,Intake: w_label1x7 is live,Content layout not rebuilt
+w_label1x7,Window,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
 w_label1x8,Window,BLOCKED-OWNER,None,Intake: dead code,No dispatch case; owner must confirm it was never used
-w_label2,Window,OPEN,None,Intake: w_label2 is live,Content layout not rebuilt
-w_label2_new,Window,OPEN,None,Intake: w_label2_new is live,Content layout not rebuilt
+w_label2,Window,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
+w_label2_new,Window,REIMPLEMENTED,Documents tab label design selector,DocumentTests.Label_designs_expose_only_the_live_recovered_variants,Content design implemented; stock owner-dependent
 w_label2x7,Window,BLOCKED-OWNER,None,Intake: dead code,Dispatch case exists but no menu item sends it
-w_label3,Window,OPEN,None,Intake: w_label3 is live,2-up layout not rebuilt
+w_label3,Window,BLOCKED-OWNER,None,"Intake: live; dw_labelx2 has two compute objects and rows_per_detail=2","Owner must confirm the stock and two-up arrangement before rebuilding"
 w_main,Window,REIMPLEMENTED,MainWindow,FEATURE-PARITY-MATRIX row 1,Legacy MDI frame replaced by tabs
 w_maincat,Window,REIMPLEMENTED,Categories tab,StoreTests.Duplicate_category_code_is_rejected,Category maintenance
 w_mainlist,Window,REIMPLEMENTED,Documents tab main list action,DocumentTests.Main_list_report_contains_one_page_per_selected_family,Preview plus PDF and DOCX
