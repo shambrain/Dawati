@@ -93,6 +93,9 @@ dotnet build DawatiHub.sln  -> 0 warnings, 0 errors
 dotnet test  DawatiHub.sln  -> 100 passed, 0 failed, 0 skipped
 ```
 
+Clean clone at `1a81e80`: build 0 warnings / 0 errors, 100/100 tests, and all seven non-shipping
+tools build.
+
 The 100-test suite is unchanged. `UiStructureTests` was updated for the new structure:
 
 - 5 primary `PrimaryNav` items with area tags and accessible names;

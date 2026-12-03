@@ -27,7 +27,7 @@ Build succeeded.
 ```
 
 The current tree was cloned from the local repository into a clean temporary directory
-(`D:\DawatiForensics\working\clean-clone-phase4`) at commit `eb9ac9a` and built and tested
+(`D:\DawatiForensics\working\clean-clone-phase4.1`) at commit `1a81e80` and built and tested
 there: `Build succeeded, 0 warnings, 0 errors`, and `100/100` tests passed. All seven
 non-shipping tools (`PblInventory`, `DwSpec`, `ObjectDisposition`, `PdfDiagnostics`, `PdfExtract`,
 `SyntheticData`, `WpfUiSpike`) built with 0 errors in the clone, `ObjectDisposition` regenerated
