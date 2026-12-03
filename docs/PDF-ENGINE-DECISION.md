@@ -48,6 +48,16 @@ The application must produce A4, index, label, envelope and missing-number outpu
 
 ## Measured limitation — Arabic PDF text layer
 
+> **Update 2026-12-03.** The defect is real but **mixed, not total**, and a working alternative
+> was found on this machine. Full measurements: `docs/PDF-TEXT-LAYER-DIAGNOSIS.md`.
+>
+> - Edge main-list PDF: **69 / 120** glyph mappings to presentation forms, **29 / 120** to base
+>   letters.
+> - Edge label PDF: 25 / 25 stored names were **not findable in either reading order**.
+> - Microsoft Word 2021 `DOCX → PDF`: **53 / 53** mappings to base letters, **0** presentation
+>   forms, A4 landscape preserved; extraction order is visual (19/19 names found reversed,
+>   0/19 logical). It requires desktop Word and has **not** been adopted.
+
 The PDF looks correct but its text layer is **not text-faithful**. Inspecting the `/ToUnicode` CMap of a PDF produced by Edge 158 gives:
 
 ```
@@ -75,21 +85,31 @@ so that any future renderer improvement is noticed rather than silently masked.
 
 ### Why it is still the print path
 
-No alternative available on this machine produced both correct Arabic shaping **and** a logical
-text layer: QuestPDF failed the extraction check outright, PDFsharp/iText require a commercial
-shaping add-on, LaTeX needs a full TeX distribution, and Word/LibreOffice are not installed.
-The PDF is therefore treated as the **print master**, and the **DOCX / HTML exports are the
-text-faithful artifacts** (both store the exact logical Unicode string).
+At the time of the original decision no available engine produced both correct Arabic shaping
+**and** a logical text layer: QuestPDF failed the extraction check outright, PDFsharp/iText
+require a commercial shaping add-on, and LaTeX needs a full TeX distribution.
+
+**That premise has since changed.** Microsoft Word 2021 is installed on this machine, and its
+`DOCX → PDF` export was measured on 2026-12-03 to map 53/53 Arabic glyphs to base letters with
+0 presentation forms, while keeping A4 landscape. It was **not adopted** in this phase because it
+requires a licensed desktop Word installation and out-of-process COM automation on every machine,
+and because the phase is evidence closure rather than redesign. The current PDF therefore remains
+the Edge **print master**, and the **DOCX / HTML exports remain the text-faithful artifacts**
+(both store the exact logical Unicode string).
 
 ### Follow-up options (owner decision required)
 
-1. Accept the limitation: PDF for printing, DOCX/HTML for searching and editing.
-2. Add a text-faithful PDF writer (HarfBuzz shaping + cluster-level `ToUnicode`) — a real
+1. Accept the limitation: Edge PDF for printing, DOCX/HTML for searching and editing.
+2. Adopt Word `DOCX → PDF` as an optional text-faithful backend when Word is installed, with the
+   Edge path as fallback. Measured to pass the character test; not yet adopted.
+3. Add a text-faithful PDF writer (HarfBuzz shaping + cluster-level `ToUnicode`) — a real
    project, not a tweak.
-3. Add LibreOffice (portable) as a second PDF backend and measure its text layer.
+4. Add LibreOffice (portable) as a second PDF backend and measure its text layer. Not installed
+   on this machine, so **NOT TESTED**.
 
 ## Consequences and limits
 
 - Printing requires Microsoft Edge (Chromium) on the machine. It is present on Windows 10/11 by default and its version is recorded at run time. If Edge is missing, PDF export fails with a clear message; DOCX export still works.
-- DOCX fidelity is verified structurally (OpenXML assertions) and visually in Word **by the owner** — Word is not installed on the build machine, so visual Word round-trip is **not yet tested**.
+- DOCX fidelity is verified structurally (OpenXML assertions) and by opening/exporting it with Word 2021 without repair. The **owner's visual review in Word is still pending**.
+- The Edge PDF text layer is defective (see above). The Word path is measured but not adopted.
 - Fonts: the PDF uses the fonts available to Edge. Arabic-capable system fonts are assumed; embedding depends on the browser's font handling and has not been licence-audited.

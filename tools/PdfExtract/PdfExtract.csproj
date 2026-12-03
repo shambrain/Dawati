@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Independent PDF text extractor used only for forensic measurement. NOT part of
+    DawatiHub.sln and never referenced by the shipped application. PdfPig is deliberately a
+    different codebase from the Edge/Skia renderer so its reading of the text layer is an
+    independent check, not a restatement of the producer's own data.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DawatiHub.PdfExtract</RootNamespace>
+    <AssemblyName>PdfExtract</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+role,report,file,bytes,sha256,note
+new,main-list,diag-mainlist.pdf,109761,1C50CDDF7AC754A97AE41CB21BF55DDA347219A52E4DDB04DC0C4BB00D2AF781,Edge print-to-PDF from the current build
+new,labels,diag-labels.pdf,223391,62FC6E9061B0A752CACA762C38FE5DD4A6B222FE1FAF407612F932564A00E0A0,Edge print-to-PDF
+new,index-docx,diag-index.docx,23454,B0E795760EC355AE58B459C6BBE4BF0D08F2E19B6F0A89E6CB67A8BE0D687AE1,editable Word artifact
+new,index-word-pdf,word-index.pdf,612537,17E07173FAA38F55F1D50AF8D402B87AE200112B0FCE3B73FC6A25E34EEB3BEC,Word 2021 DOCX to PDF
+new,labels-pdf-import,pdf-import.docx,118592,2BE4A9E212DA5911BA6C3B25751310C31F748F88BD24F872D71832687C8B5675,Word PDF import of diag-labels.pdf
+original,main-list,,,,"BLOCKED - no original artifact"
+original,index,,,,"BLOCKED - no original artifact"
+original,labels,,,,"BLOCKED - no original artifact"
+original,envelope,,,,"BLOCKED - no original artifact"
+original,missing-numbers,,,,"BLOCKED - no original artifact"
